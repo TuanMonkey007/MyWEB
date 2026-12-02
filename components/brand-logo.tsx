@@ -2,28 +2,32 @@ import { cn } from "@/lib/utils";
 
 /**
  * Logo TuanDepTrai.io.vn — bộ file SVG trong public/brand/.
- *  - Bản động (logo-animated*.svg): chữ thở nhẹ, huy hiệu phát sáng, sao lấp lánh.
+ *  - Bản động (logo-animated*.svg): chữ thở nhẹ, lửa bập bùng sau huy hiệu T và trên
+ *    đầu chữ, tàn lửa bay, sao lấp lánh.
  *  - Máy bật "giảm chuyển động" thì <picture> đổi sang bản tĩnh logo-horizontal-*.svg.
  *  - Nền sáng/tối theo lớp .dark của next-themes: render cả hai, ẩn bằng dark:.
  */
 
-// Tỉ lệ khung SVG gốc (viewBox 556 x 100)
+// Tỉ lệ khung SVG (viewBox 556 x 130 — phần trên 30 là chỗ cho ngọn lửa).
+// Sinh lại bằng scripts/brand/build_logo.py; đổi khung ở đó thì đổi cả ở đây.
 const W = 556;
-const H = 100;
+const H = 130;
+// Tăng khi sinh lại logo để trình duyệt không giữ bản cũ trong cache
+const V = "?v=2";
 
 type Size = "sm" | "md" | "lg";
 
 const HEIGHT: Record<Size, string> = {
-  sm: "h-7",
-  md: "h-8 sm:h-10",
-  lg: "h-12 sm:h-16",
+  sm: "h-9",
+  md: "h-10 sm:h-12",
+  lg: "h-16 sm:h-20",
 };
 
 function Wordmark({ theme, size, className }: { theme: "dark" | "light"; size: string; className?: string }) {
-  const animated = theme === "dark" ? "/brand/logo-animated.svg" : "/brand/logo-animated-light.svg";
+  const animated = theme === "dark" ? `/brand/logo-animated.svg${V}` : `/brand/logo-animated-light.svg${V}`;
   return (
     <picture className={cn("shrink-0", className)}>
-      <source media="(prefers-reduced-motion: reduce)" srcSet={`/brand/logo-horizontal-${theme}.svg`} />
+      <source media="(prefers-reduced-motion: reduce)" srcSet={`/brand/logo-horizontal-${theme}.svg${V}`} />
       <img src={animated} alt="" width={W} height={H} draggable={false} className={cn("block w-auto", size)} />
     </picture>
   );
@@ -34,7 +38,7 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/brand/logo-mark.svg"
+      src={`/brand/logo-mark.svg${V}`}
       alt=""
       width={128}
       height={128}

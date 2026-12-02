@@ -80,12 +80,12 @@ export async function generateMetadata(): Promise<Metadata> {
       ? { icon: customIcon, shortcut: customIcon, apple: customIcon }
       : {
           icon: [
-            { url: "/brand/logo-mark.svg", type: "image/svg+xml" },
-            { url: "/brand/logo-mark-32.png", sizes: "32x32", type: "image/png" },
-            { url: "/brand/logo-mark-16.png", sizes: "16x16", type: "image/png" },
+            { url: "/brand/logo-mark.svg?v=2", type: "image/svg+xml" },
+            { url: "/brand/logo-mark-32.png?v=2", sizes: "32x32", type: "image/png" },
+            { url: "/brand/logo-mark-16.png?v=2", sizes: "16x16", type: "image/png" },
           ],
-          shortcut: "/brand/logo-mark-32.png",
-          apple: { url: "/brand/logo-mark-180.png", sizes: "180x180" },
+          shortcut: "/brand/logo-mark-32.png?v=2",
+          apple: { url: "/brand/logo-mark-180.png?v=2", sizes: "180x180" },
         },
     openGraph: {
       type: "website",
