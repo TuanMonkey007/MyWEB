@@ -43,12 +43,13 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings().catch(() => null);
   const platformName = settings?.platformName || "Minh Tuấn";
-  const iconUrl = settings?.faviconPath
+  const customIcon = settings?.faviconPath
     ? `/api/branding/favicon?v=${encodeURIComponent(settings.faviconPath)}`
-    : "/favicon.ico";
+    : null;
 
   const siteTitle = `${platformName} · Không gian làm việc số & Kết nối`;
   const siteDesc =
@@ -74,11 +75,18 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     authors: [{ name: "Nguyễn Minh Tuấn", url: siteUrl }],
     creator: "Nguyễn Minh Tuấn",
-    icons: {
-      icon: iconUrl,
-      shortcut: iconUrl,
-      apple: iconUrl,
-    },
+    // Favicon tải lên trong Cài đặt được ưu tiên; chưa có thì dùng bộ logo TD trong public/brand
+    icons: customIcon
+      ? { icon: customIcon, shortcut: customIcon, apple: customIcon }
+      : {
+          icon: [
+            { url: "/brand/logo-mark.svg", type: "image/svg+xml" },
+            { url: "/brand/logo-mark-32.png", sizes: "32x32", type: "image/png" },
+            { url: "/brand/logo-mark-16.png", sizes: "16x16", type: "image/png" },
+          ],
+          shortcut: "/brand/logo-mark-32.png",
+          apple: { url: "/brand/logo-mark-180.png", sizes: "180x180" },
+        },
     openGraph: {
       type: "website",
       locale: "vi_VN",

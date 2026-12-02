@@ -8,6 +8,7 @@ import { ArrowLeft, KeyRound, Loader2, Lock, ShieldCheck, User } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BrandLogo } from "@/components/brand-logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -39,15 +40,7 @@ export default function LoginPage() {
       <header className="border-b border-border bg-muted/40 dark:bg-card shadow-sm">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
-              HNF
-            </div>
-            <div>
-              <span className="block font-display text-sm font-bold tracking-tight text-foreground sm:text-base">
-                HỮU NGHỊ FOOD
-              </span>
-              <p className="hidden text-xs font-semibold text-muted-foreground sm:block">Cổng quản trị DMS & dữ liệu tập trung</p>
-            </div>
+            <BrandLogo tagline="Cổng quản trị DMS & dữ liệu tập trung" />
           </div>
           <Link
             href="/"

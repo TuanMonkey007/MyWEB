@@ -55,16 +55,9 @@ export async function GET() {
     }
   }
 
-  // 3. Fallback: Icon cam tối giản của MyWEB nếu chưa cài đặt favicon
-  const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="6" fill="#F25C2B"/>
-    <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="900" fill="#FFFFFF" text-anchor="middle">M</text>
-  </svg>`;
-
-  return new NextResponse(fallbackSvg, {
-    headers: {
-      "Content-Type": "image/svg+xml",
-      "Cache-Control": "public, max-age=3600",
-    },
+  // 3. Fallback: huy hiệu TD trong bộ logo (public/brand)
+  return new NextResponse(null, {
+    status: 307,
+    headers: { Location: "/brand/logo-mark-32.png", "Cache-Control": "public, max-age=3600" },
   });
 }

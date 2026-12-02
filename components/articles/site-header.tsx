@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Clock, LayoutDashboard, LogIn, PenLine, TrendingUp } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandLogo } from "@/components/brand-logo";
 
 function dangKy(callback: () => void) {
   const id = setInterval(callback, 1000);
@@ -13,10 +14,10 @@ const giayHienTai = () => Math.floor(Date.now() / 1000);
 const khongCoOServer = () => null;
 
 export function SiteHeader({
-  platformName,
   isLoggedIn,
 }: {
-  platformName: string;
+  /** Không còn hiển thị (header dùng logo tuandeptrai.io.vn) — giữ để nơi gọi không phải đổi */
+  platformName?: string;
   isLoggedIn: boolean;
 }) {
   const giay = useSyncExternalStore(dangKy, giayHienTai, khongCoOServer);
@@ -31,17 +32,7 @@ export function SiteHeader({
             href="/"
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
-              HNF
-            </div>
-            <div>
-              <span className="block font-display text-sm sm:text-base font-bold leading-tight text-foreground tracking-tight">
-                {platformName}
-              </span>
-              <span className="hidden text-xs font-semibold leading-tight text-muted-foreground sm:block">
-                Hệ thống Quản trị & Điều hành Dữ liệu Tập trung
-              </span>
-            </div>
+            <BrandLogo markOnMobile tagline="Bài viết & hướng dẫn kỹ thuật" />
           </Link>
         </div>
 

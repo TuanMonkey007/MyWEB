@@ -28,6 +28,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
+import { BrandLogo } from "@/components/brand-logo";
 
 // Danh mục filter bộ công cụ
 const TOOL_CATEGORIES = [
@@ -272,17 +273,7 @@ export default function PersonalLandingPage() {
         <nav className="mx-auto max-w-6xl rounded-lg border border-border bg-muted/40 px-4 py-3 sm:px-5 shadow-card transition-all flex flex-wrap items-center justify-between gap-x-3 gap-y-2 dark:bg-card">
           {/* Brand Logo */}
           <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
-            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
-              T
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display text-xl font-bold tracking-tight text-foreground leading-none">
-                TUANNM
-              </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Data & DMS Solutions
-              </span>
-            </div>
+            <BrandLogo />
           </Link>
 
           {/* Nav links */}
@@ -918,17 +909,7 @@ export default function PersonalLandingPage() {
       <footer className="border-t border-border bg-[#070B20] text-slate-100 py-10 px-4 sm:px-6">
         <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-3">
-            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
-              HNF
-            </div>
-            <div>
-              <div className="font-display text-lg font-bold tracking-tight text-white">
-                TUANNM · DIGITAL SOLUTIONS
-              </div>
-              <div className="text-xs font-bold text-muted-foreground">
-                Phòng DMS & CNTT — Công ty Cổ phần Thực phẩm Hữu Nghị
-              </div>
-            </div>
+            <BrandLogo onDark taglineBelow tagline="Phòng DMS & CNTT — Công ty Cổ phần Thực phẩm Hữu Nghị" />
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-slate-300">

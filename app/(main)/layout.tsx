@@ -8,6 +8,7 @@ import { getSettings } from "@/lib/settings";
 import { PermissionsProvider } from "@/components/permissions-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LogoutButton } from "@/components/logout-button";
+import { BrandLogo } from "@/components/brand-logo";
 
 export default async function MainLayout({
   children,
@@ -29,17 +30,7 @@ export default async function MainLayout({
           <div className="flex h-full w-full items-center justify-between px-4 sm:px-6">
             <div className="flex items-center gap-3">
               <Link href="/" className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
-                  HNF
-                </div>
-                <div>
-                  <span className="block font-display text-sm sm:text-base font-bold leading-tight tracking-tight text-foreground">
-                    {settings.platformName}
-                  </span>
-                  <span className="hidden text-xs font-semibold leading-tight text-muted-foreground sm:block">
-                    Hệ thống Quản trị & Điều hành Dữ liệu Tập trung
-                  </span>
-                </div>
+                <BrandLogo tagline="Hệ thống Quản trị & Điều hành Dữ liệu Tập trung" />
               </Link>
             </div>
 
