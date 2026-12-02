@@ -12,17 +12,17 @@ export default async function MarketsLayout({
   ]);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#FAF7F0] dark:bg-[#18110B] text-foreground">
+    <div className="flex min-h-dvh flex-col bg-muted/40 dark:bg-background text-foreground">
       <SiteHeader platformName={settings.platformName} isLoggedIn={!!user} />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 py-6 sm:py-8">
         {children}
       </main>
-      <footer className="border-t-2 border-[#1C1917] bg-[#140D07] py-6 text-xs text-[#FAF7F0] dark:border-stone-800">
+      <footer className="border-t border-border bg-[#070B20] py-6 text-xs text-slate-100">
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 text-center sm:text-left">
           <span>
             {settings.platformName} · Hệ thống theo dõi biểu đồ & giá thị trường trực tiếp
           </span>
-          <div className="flex items-center gap-4 text-stone-300">
+          <div className="flex items-center gap-4 text-slate-300">
             <Link href="/" className="underline-offset-2 hover:underline hover:text-primary">
               Trang chủ
             </Link>

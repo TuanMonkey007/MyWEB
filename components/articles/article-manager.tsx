@@ -95,9 +95,9 @@ export function ArticleManager({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Quản lý bài viết & Hướng dẫn
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">

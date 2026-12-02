@@ -131,7 +131,7 @@ export function TodosView({ todos: serverTodos }: { todos: TodoDTO[] }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Việc cần làm
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -230,10 +230,10 @@ function ChecklistView({
         ({ status, todos: items }) =>
           items.length > 0 && (
             <div key={status}>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <h2 className="mb-2 text-xs font-semibold text-muted-foreground">
                 {TODO_STATUS_LABELS[status]} ({items.length})
               </h2>
-              <ul className="divide-y-2 divide-border/60 rounded-sm border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card">
+              <ul className="divide-y divide-border/60 rounded-xl border border-border bg-card shadow-card">
                 {items.map((t) => (
                   <li
                     key={t.id}
@@ -302,8 +302,8 @@ function KanbanView({
           <div
             key={status}
             className={cn(
-              "rounded-sm border-2 border-[#1C1917] bg-[#F5EFEB] dark:bg-[#140D07] p-3 shadow-neo transition-all",
-              dragOver === status && "border-[#F25C2B] bg-[#FDF1EA]"
+              "rounded-xl border border-border bg-muted dark:bg-card p-3 shadow-card transition-all",
+              dragOver === status && "border-primary bg-accent"
             )}
             onDragOver={(e) => {
               e.preventDefault();
@@ -318,7 +318,7 @@ function KanbanView({
               if (todo) onMove(todo, status);
             }}
           >
-            <h2 className="px-1 pb-2 pt-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h2 className="px-1 pb-2 pt-0.5 text-xs font-semibold text-muted-foreground">
               {TODO_STATUS_LABELS[status]}{" "}
               <span className="font-normal text-muted-foreground">({items.length})</span>
             </h2>

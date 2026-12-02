@@ -60,7 +60,7 @@ export function DmsImeiConfigCard({ config }: { config: DmsImeiView }) {
       </CardHeader>
       <CardContent className="space-y-3">
         {config.broken.length > 0 && (
-          <p className="text-xs font-semibold text-red-600">
+          <p className="text-xs font-semibold text-destructive">
             Không giải mã được ({config.broken.join(", ")}) — nhập lại mật khẩu.
           </p>
         )}

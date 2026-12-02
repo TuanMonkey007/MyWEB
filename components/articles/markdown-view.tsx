@@ -43,7 +43,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
         aria-label="Sao chép đoạn mã"
         className="absolute right-2 top-2 z-10 flex items-center gap-1 rounded-md border bg-background/90 px-2 py-1 text-xs text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover/code:opacity-100"
       >
-        {copied ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+        {copied ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}
         {copied ? "Đã chép" : "Chép"}
       </button>
       <pre className="overflow-x-auto rounded-lg border bg-muted/60 p-4 text-[13px] leading-relaxed">

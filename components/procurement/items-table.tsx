@@ -102,7 +102,7 @@ export function ItemsTable({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-editorial text-lg font-bold uppercase tracking-tight text-foreground">
+        <h2 className="font-display text-lg font-bold tracking-tight text-foreground">
           Hạng mục chi tiết ({items.length})
         </h2>
         {sorting ? (
@@ -148,7 +148,7 @@ export function ItemsTable({
       </div>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-sm border-2 border-dashed border-[#1C1917] bg-white py-12 text-center text-sm font-semibold text-muted-foreground shadow-neo dark:bg-card">
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-card py-12 text-center text-sm font-semibold text-muted-foreground shadow-card">
           Chưa có hạng mục nào trong đợt này.
           <span className="text-xs font-medium">
             Mua lại hàng của tháng trước? Kế thừa để khỏi nhập lại từ đầu.
@@ -158,23 +158,23 @@ export function ItemsTable({
       ) : (
         <div
           className={cn(
-            "overflow-x-auto rounded-sm border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card",
-            sorting && "ring-2 ring-[#F25C2B] ring-offset-2 ring-offset-background"
+            "overflow-x-auto rounded-xl border border-border bg-card shadow-card",
+            sorting && "ring-2 ring-primary ring-offset-2 ring-offset-background"
           )}
         >
           <Table className="border-0 shadow-none">
             <TableHeader>
-              <TableRow className="border-b-2 border-[#1C1917] bg-[#F5EFEB] dark:bg-[#2C1F15]">
-                <TableHead className="w-10 py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">#</TableHead>
-                <TableHead className="min-w-52 py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">Nội dung</TableHead>
-                <TableHead className="hidden lg:table-cell py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">Quỹ</TableHead>
-                <TableHead className="text-right py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">SL</TableHead>
-                <TableHead className="text-right py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">Đề xuất</TableHead>
-                <TableHead className="text-right py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">Thực tế (VAT)</TableHead>
-                <TableHead className="py-2.5 px-3.5 text-xs font-black uppercase text-[#1C1917] dark:text-[#FAF7F0]">Trạng thái</TableHead>
+              <TableRow className="border-b border-border bg-muted">
+                <TableHead className="w-10 py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">#</TableHead>
+                <TableHead className="min-w-52 py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">Nội dung</TableHead>
+                <TableHead className="hidden lg:table-cell py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">Quỹ</TableHead>
+                <TableHead className="text-right py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">SL</TableHead>
+                <TableHead className="text-right py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">Đề xuất</TableHead>
+                <TableHead className="text-right py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">Thực tế (VAT)</TableHead>
+                <TableHead className="py-2.5 px-3.5 text-xs font-semibold uppercase text-muted-foreground">Trạng thái</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody className="divide-y-2 divide-border/60">
+            <TableBody className="divide-y divide-border/60">
               {rows.map((it, i) => (
                 <TableRow
                   key={it.id}
@@ -195,9 +195,9 @@ export function ItemsTable({
                   className={cn(
                     "transition-colors",
                     sorting
-                      ? "cursor-grab active:cursor-grabbing hover:bg-[#FDF1EA] dark:hover:bg-[#2C1F15]"
-                      : "cursor-pointer hover:bg-[#FAF7F0] dark:hover:bg-[#2C1F15]",
-                    dragId === it.id && "bg-[#FDF1EA] opacity-60 dark:bg-[#2C1F15]"
+                      ? "cursor-grab active:cursor-grabbing hover:bg-accent dark:hover:bg-muted"
+                      : "cursor-pointer hover:bg-muted/60 dark:hover:bg-muted",
+                    dragId === it.id && "bg-accent opacity-60 dark:bg-muted"
                   )}
                   onClick={() => {
                     if (sorting) return;
@@ -205,7 +205,7 @@ export function ItemsTable({
                     setDialogOpen(true);
                   }}
                 >
-                  <TableCell className="text-muted-foreground font-bold py-2 px-3.5 text-xs border-r-2 border-[#1C1917]">
+                  <TableCell className="text-muted-foreground font-bold py-2 px-3.5 text-xs">
                     {sorting ? (
                       <div className="flex items-center gap-1">
                         <GripVertical className="hidden size-4 text-muted-foreground sm:block" aria-hidden />
@@ -216,7 +216,7 @@ export function ItemsTable({
                             aria-label={`Đưa "${it.name}" lên`}
                             disabled={i === 0}
                             onClick={() => move(it.id, i - 1)}
-                            className="rounded-xs p-0.5 hover:bg-muted disabled:opacity-25"
+                            className="rounded-lg p-0.5 hover:bg-muted disabled:opacity-25"
                           >
                             <ArrowUp className="size-3.5" />
                           </button>
@@ -225,7 +225,7 @@ export function ItemsTable({
                             aria-label={`Đưa "${it.name}" xuống`}
                             disabled={i === rows.length - 1}
                             onClick={() => move(it.id, i + 1)}
-                            className="rounded-xs p-0.5 hover:bg-muted disabled:opacity-25"
+                            className="rounded-lg p-0.5 hover:bg-muted disabled:opacity-25"
                           >
                             <ArrowDown className="size-3.5" />
                           </button>
@@ -235,7 +235,7 @@ export function ItemsTable({
                       i + 1
                     )}
                   </TableCell>
-                  <TableCell className="py-2 px-3.5 text-xs border-r-2 border-[#1C1917]">
+                  <TableCell className="py-2 px-3.5 text-xs">
                     <div className="flex items-center gap-1.5 font-bold text-foreground">
                       <span className="whitespace-pre-line">{it.name}</span>
                       {it.attachments.length > 0 && (
@@ -249,17 +249,17 @@ export function ItemsTable({
                       <div className="mt-0.5 text-xs font-medium text-muted-foreground">{it.reason}</div>
                     )}
                   </TableCell>
-                  <TableCell className="hidden max-w-56 truncate text-muted-foreground font-semibold lg:table-cell py-2 px-3.5 text-xs border-r-2 border-[#1C1917]">
+                  <TableCell className="hidden max-w-56 truncate text-muted-foreground font-semibold lg:table-cell py-2 px-3.5 text-xs">
                     {fundName(it.fundId)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums py-2 px-3.5 text-xs font-bold border-r-2 border-[#1C1917]">{it.quantity}</TableCell>
-                  <TableCell className="text-right tabular-nums py-2 px-3.5 text-xs font-bold text-foreground border-r-2 border-[#1C1917]">
+                  <TableCell className="text-right tabular-nums py-2 px-3.5 text-xs font-bold">{it.quantity}</TableCell>
+                  <TableCell className="text-right tabular-nums py-2 px-3.5 text-xs font-bold text-foreground">
                     {formatVND(it.proposedAmount)}
                   </TableCell>
                   <TableCell
                     className={cn(
-                      "text-right tabular-nums py-2 px-3.5 text-xs font-black border-r-2 border-[#1C1917]",
-                      it.status === "PURCHASED" ? "text-[#F25C2B]" : "text-muted-foreground"
+                      "text-right tabular-nums py-2 px-3.5 text-xs font-bold border-r border-border",
+                      it.status === "PURCHASED" ? "text-primary" : "text-muted-foreground"
                     )}
                   >
                     {it.actualAmount != null ? formatVND(it.actualAmount) : "—"}

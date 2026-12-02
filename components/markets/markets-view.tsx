@@ -68,17 +68,17 @@ export function MarketsView({
       />
 
       {/* 3. Navigation View Mode Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#1C1917] pb-3 dark:border-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => setActiveTab("split")}
             className={cn(
-              "cursor-pointer rounded-xs border-2 text-xs font-black uppercase tracking-wider transition-all",
+              "cursor-pointer rounded-lg border text-xs font-bold uppercase tracking-wider transition-all",
               activeTab === "split"
-                ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm dark:border-white/80"
-                : "border-[#1C1917] bg-white text-stone-700 hover:bg-stone-100 shadow-neo-sm dark:bg-card dark:border-white/80 dark:text-stone-300"
+                ? "border-border bg-primary text-primary-foreground shadow-sm"
+                : "border-border bg-card text-foreground hover:bg-muted shadow-sm"
             )}
           >
             <LayoutGrid className="mr-1.5 size-3.5" />
@@ -90,10 +90,10 @@ export function MarketsView({
             size="sm"
             onClick={() => setActiveTab("gold")}
             className={cn(
-              "cursor-pointer rounded-xs border-2 text-xs font-black uppercase tracking-wider transition-all",
+              "cursor-pointer rounded-lg border text-xs font-bold uppercase tracking-wider transition-all",
               activeTab === "gold"
-                ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm dark:border-white/80"
-                : "border-[#1C1917] bg-white text-stone-700 hover:bg-stone-100 shadow-neo-sm dark:bg-card dark:border-white/80 dark:text-stone-300"
+                ? "border-border bg-primary text-primary-foreground shadow-sm"
+                : "border-border bg-card text-foreground hover:bg-muted shadow-sm"
             )}
           >
             <Coins className="mr-1.5 size-3.5 text-amber-500" />
@@ -105,10 +105,10 @@ export function MarketsView({
             size="sm"
             onClick={() => setActiveTab("btc")}
             className={cn(
-              "cursor-pointer rounded-xs border-2 text-xs font-black uppercase tracking-wider transition-all",
+              "cursor-pointer rounded-lg border text-xs font-bold uppercase tracking-wider transition-all",
               activeTab === "btc"
-                ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm dark:border-white/80"
-                : "border-[#1C1917] bg-white text-stone-700 hover:bg-stone-100 shadow-neo-sm dark:bg-card dark:border-white/80 dark:text-stone-300"
+                ? "border-border bg-primary text-primary-foreground shadow-sm"
+                : "border-border bg-card text-foreground hover:bg-muted shadow-sm"
             )}
           >
             <span className="mr-1.5 font-mono text-sm text-orange-500 font-bold">
@@ -122,10 +122,10 @@ export function MarketsView({
             size="sm"
             onClick={() => setActiveTab("technical")}
             className={cn(
-              "cursor-pointer rounded-xs border-2 text-xs font-black uppercase tracking-wider transition-all",
+              "cursor-pointer rounded-lg border text-xs font-bold uppercase tracking-wider transition-all",
               activeTab === "technical"
-                ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm dark:border-white/80"
-                : "border-[#1C1917] bg-white text-stone-700 hover:bg-stone-100 shadow-neo-sm dark:bg-card dark:border-white/80 dark:text-stone-300"
+                ? "border-border bg-primary text-primary-foreground shadow-sm"
+                : "border-border bg-card text-foreground hover:bg-muted shadow-sm"
             )}
           >
             <Gauge className="mr-1.5 size-3.5" />
@@ -134,7 +134,7 @@ export function MarketsView({
         </div>
 
         <div className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
-          <Info className="size-3.5 text-stone-500" />
+          <Info className="size-3.5 text-muted-foreground" />
           <span>Biểu đồ tương tác đầy đủ công cụ kỹ thuật</span>
         </div>
       </div>
@@ -145,11 +145,11 @@ export function MarketsView({
       {activeTab === "split" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Left: Gold Chart */}
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:border-white/80 dark:bg-card">
-            <div className="mb-2 flex items-center justify-between border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+          <div className="rounded-lg border border-border bg-card p-3 shadow-card">
+            <div className="mb-2 flex items-center justify-between border-b border-dashed border-border pb-2 dark:border-white/20">
               <div className="flex items-center gap-2">
                 <Coins className="size-4 text-amber-500" />
-                <span className="font-editorial text-base font-bold text-foreground">
+                <span className="font-display text-base font-bold text-foreground">
                   Biểu Đồ Vàng (XAU/USD)
                 </span>
               </div>
@@ -171,13 +171,13 @@ export function MarketsView({
           </div>
 
           {/* Right: Bitcoin Chart */}
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:border-white/80 dark:bg-card">
-            <div className="mb-2 flex items-center justify-between border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+          <div className="rounded-lg border border-border bg-card p-3 shadow-card">
+            <div className="mb-2 flex items-center justify-between border-b border-dashed border-border pb-2 dark:border-white/20">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-base font-black text-orange-500">
+                <span className="font-mono text-base font-bold text-orange-500">
                   ₿
                 </span>
-                <span className="font-editorial text-base font-bold text-foreground">
+                <span className="font-display text-base font-bold text-foreground">
                   Biểu Đồ Bitcoin (BTC/USDT)
                 </span>
               </div>
@@ -203,11 +203,11 @@ export function MarketsView({
       {/* TAB 2: GOLD FOCUS (Toàn màn hình Vàng + Phân tích kỹ thuật) */}
       {activeTab === "gold" && (
         <div className="space-y-6">
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:border-white/80 dark:bg-card">
-            <div className="mb-2 flex items-center justify-between border-b-2 border-[#1C1917]/20 pb-2 dark:border-white/20">
+          <div className="rounded-lg border border-border bg-card p-3 shadow-card">
+            <div className="mb-2 flex items-center justify-between border-b border-border pb-2 dark:border-white/20">
               <div className="flex items-center gap-2">
                 <Coins className="size-4 text-amber-500" />
-                <span className="font-editorial text-lg font-bold text-foreground">
+                <span className="font-display text-lg font-bold text-foreground">
                   Vàng Giao Ngay Thế Giới (XAU/USD) - Đa khung thời gian
                 </span>
               </div>
@@ -220,22 +220,22 @@ export function MarketsView({
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo dark:border-white/80 dark:bg-card">
-              <div className="mb-3 flex items-center gap-2 border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+            <div className="rounded-lg border border-border bg-card p-4 shadow-card">
+              <div className="mb-3 flex items-center gap-2 border-b border-dashed border-border pb-2 dark:border-white/20">
                 <Gauge className="size-4 text-primary" />
-                <h4 className="font-editorial text-base font-bold">
+                <h4 className="font-display text-base font-bold">
                   Đồng Hồ Đo Xu Hướng Kỹ Thuật (XAU/USD)
                 </h4>
               </div>
               <TradingViewTechnical symbol="OANDA:XAUUSD" height={420} />
             </div>
 
-            <div className="flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:border-white/80 dark:bg-card">
+            <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 shadow-card">
               <div>
-                <h4 className="font-editorial text-lg font-bold text-foreground">
+                <h4 className="font-display text-lg font-bold text-foreground">
                   Thông Tin Cần Biết Về Giá Vàng
                 </h4>
-                <div className="mt-3 space-y-3 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                <div className="mt-3 space-y-3 text-sm text-foreground leading-relaxed">
                   <p>
                     <strong>Tỷ giá & Đơn vị đo lường:</strong> 1 Troy Ounce (oz)
                     tương đương <strong>31.1035 grams</strong>. Một lượng vàng
@@ -257,7 +257,7 @@ export function MarketsView({
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xs border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-300">
+              <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-300">
                 <span className="font-bold">Mẹo:</span> Bạn có thể đổi khung
                 thời gian (15m, 1h, 4h, 1D, 1W) hoặc bấm vào góc biểu đồ để thêm
                 các đường MA, RSI, MACD trực tiếp trên TradingView.
@@ -270,13 +270,13 @@ export function MarketsView({
       {/* TAB 3: BITCOIN FOCUS (Toàn màn hình BTC + Phân tích kỹ thuật) */}
       {activeTab === "btc" && (
         <div className="space-y-6">
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:border-white/80 dark:bg-card">
-            <div className="mb-2 flex items-center justify-between border-b-2 border-[#1C1917]/20 pb-2 dark:border-white/20">
+          <div className="rounded-lg border border-border bg-card p-3 shadow-card">
+            <div className="mb-2 flex items-center justify-between border-b border-border pb-2 dark:border-white/20">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-base font-black text-orange-500">
+                <span className="font-mono text-base font-bold text-orange-500">
                   ₿
                 </span>
-                <span className="font-editorial text-lg font-bold text-foreground">
+                <span className="font-display text-lg font-bold text-foreground">
                   Bitcoin (BTC/USDT) - Dữ liệu sàn Binance
                 </span>
               </div>
@@ -289,22 +289,22 @@ export function MarketsView({
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo dark:border-white/80 dark:bg-card">
-              <div className="mb-3 flex items-center gap-2 border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+            <div className="rounded-lg border border-border bg-card p-4 shadow-card">
+              <div className="mb-3 flex items-center gap-2 border-b border-dashed border-border pb-2 dark:border-white/20">
                 <Gauge className="size-4 text-primary" />
-                <h4 className="font-editorial text-base font-bold">
+                <h4 className="font-display text-base font-bold">
                   Đồng Hồ Đo Xu Hướng Kỹ Thuật (BTC/USDT)
                 </h4>
               </div>
               <TradingViewTechnical symbol="BINANCE:BTCUSDT" height={420} />
             </div>
 
-            <div className="flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:border-white/80 dark:bg-card">
+            <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 shadow-card">
               <div>
-                <h4 className="font-editorial text-lg font-bold text-foreground">
+                <h4 className="font-display text-lg font-bold text-foreground">
                   Thông Tin Trọng Yếu Về Bitcoin
                 </h4>
-                <div className="mt-3 space-y-3 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                <div className="mt-3 space-y-3 text-sm text-foreground leading-relaxed">
                   <p>
                     <strong>Cặp giao dịch phổ biến:</strong> BTC/USDT trên sàn
                     Binance là cặp giao dịch có thanh khoản và khối lượng lớn
@@ -325,7 +325,7 @@ export function MarketsView({
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xs border border-orange-300 bg-orange-50 p-3 text-xs text-orange-900 dark:border-orange-900/50 dark:bg-orange-950/20 dark:text-orange-300">
+              <div className="mt-4 rounded-lg border border-orange-300 bg-orange-50 p-3 text-xs text-orange-900 dark:border-orange-900/50 dark:bg-orange-950/20 dark:text-orange-300">
                 <span className="font-bold">Lưu ý:</span> Thị trường Crypto hoạt
                 động 24/7 không có ngày nghỉ lễ hay đóng phiên cuối tuần như thị
                 trường vàng truyền thống.
@@ -338,11 +338,11 @@ export function MarketsView({
       {/* TAB 4: TECHNICAL ANALYSIS COMPARISON */}
       {activeTab === "technical" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:border-white/80 dark:bg-card">
-            <div className="mb-3 flex items-center justify-between border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+          <div className="rounded-lg border border-border bg-card p-5 shadow-card">
+            <div className="mb-3 flex items-center justify-between border-b border-dashed border-border pb-2 dark:border-white/20">
               <div className="flex items-center gap-2">
                 <Coins className="size-4 text-amber-500" />
-                <h3 className="font-editorial text-base font-bold">
+                <h3 className="font-display text-base font-bold">
                   Phân Tích Kỹ Thuật Vàng (XAU/USD)
                 </h3>
               </div>
@@ -353,13 +353,13 @@ export function MarketsView({
             <TradingViewTechnical symbol="OANDA:XAUUSD" height={450} />
           </div>
 
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:border-white/80 dark:bg-card">
-            <div className="mb-3 flex items-center justify-between border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+          <div className="rounded-lg border border-border bg-card p-5 shadow-card">
+            <div className="mb-3 flex items-center justify-between border-b border-dashed border-border pb-2 dark:border-white/20">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-base font-black text-orange-500">
+                <span className="font-mono text-base font-bold text-orange-500">
                   ₿
                 </span>
-                <h3 className="font-editorial text-base font-bold">
+                <h3 className="font-display text-base font-bold">
                   Phân Tích Kỹ Thuật Bitcoin (BTC/USDT)
                 </h3>
               </div>

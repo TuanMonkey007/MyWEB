@@ -38,6 +38,28 @@ const TOOL_CATEGORIES = [
   "Tiện ích & Bảo mật",
 ] as const;
 
+// Ô trang trí quanh hero: vị trí, cỡ, độ nghiêng, nhịp trôi lệch nhau;
+// ô "xa" thì nhỏ, mờ và nhoè để tạo chiều sâu
+const HERO_TILES = [
+  { icon: FileSpreadsheet, tone: "tile-cyan", pos: "left-[1%] top-[10%]", size: "size-14", tilt: "-8deg", delay: "0s", depth: "opacity-60" },
+  { icon: ScanFace, tone: "tile-pink", pos: "left-[2%] top-[44%]", size: "size-11", tilt: "6deg", delay: "-2s", depth: "opacity-35 blur-[1px]" },
+  { icon: PiggyBank, tone: "tile-orange", pos: "left-[0.75%] top-[76%]", size: "size-12", tilt: "-4deg", delay: "-4s", depth: "opacity-60" },
+  { icon: Wallet, tone: "tile-emerald", pos: "right-[1%] top-[8%]", size: "size-12", tilt: "8deg", delay: "-1s", depth: "opacity-60" },
+  { icon: Lock, tone: "tile-amber", pos: "right-[2%] top-[42%]", size: "size-11", tilt: "-6deg", delay: "-3s", depth: "opacity-35 blur-[1px]" },
+  { icon: HardDrive, tone: "tile-blue", pos: "right-[0.75%] top-[74%]", size: "size-14", tilt: "5deg", delay: "-5s", depth: "opacity-60" },
+];
+
+// Màu ô biểu tượng theo công cụ — trùng màu module ở thanh bên của Workspace
+const TOOL_TONE: Record<string, string> = {
+  dms: "tile-cyan",
+  faceid: "tile-pink",
+  procurement: "tile-orange",
+  finance: "tile-emerald",
+  passwords: "tile-amber",
+  todos: "tile-violet",
+  drive: "tile-blue",
+};
+
 type ToolCategory = (typeof TOOL_CATEGORIES)[number];
 
 interface ToolItem {
@@ -109,7 +131,7 @@ const TOOLS_DATA: ToolItem[] = [
     title: "Quản lý công việc & Kanban",
     category: "Tiện ích & Bảo mật",
     description:
-      "Bảng Kanban kéo thả trực quan kèm danh sách việc cần làm, phân loại mức độ ưu tiên Cao - Vừa - Thấp, theo dõi hạn chót deadline hiệu quả.",
+      "Bảng Kanban kéo thả trực quan kèm danh sách việc cần làm, phân loại mức độ ưu tiên Cao - Vừa Thấp, theo dõi hạn chót deadline hiệu quả.",
     icon: Layers,
     href: "/todos",
     tag: "Năng suất",
@@ -119,7 +141,7 @@ const TOOLS_DATA: ToolItem[] = [
     title: "Kho lưu trữ file chống trùng",
     category: "Tiện ích & Bảo mật",
     description:
-      "Lưu trữ file và tài liệu nội bộ theo cây thư mục phân cấp. Cơ chế băm SHA-256 chống trùng lặp, chia sẻ file an toàn tốc độ cao.",
+      "Lưu trữ file và tài liệu nội bộ theo cây thư mục phân cấp. Cơ chế băm SHA-256 chống trùng lặp, chia sẻ an toàn tốc độ cao.",
     icon: HardDrive,
     href: "/drive",
     tag: "Lưu trữ số",
@@ -219,9 +241,9 @@ export default function PersonalLandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] text-[#1C1917] selection:bg-primary selection:text-white dark:bg-[#18110B] dark:text-[#FAF7F0]">
+    <div className="min-h-screen bg-muted/40 text-foreground selection:bg-primary selection:text-white dark:bg-background">
       {/* ── TOP UTILITY STRIP ── */}
-      <div className="border-b-2 border-[#1C1917] bg-[#1E140C] text-xs text-[#FAF7F0] py-2 px-4 sm:px-8">
+      <div className="border-b border-border bg-[#070B20] text-xs text-slate-100 py-2 px-4 sm:px-8">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-xs">
@@ -234,7 +256,7 @@ export default function PersonalLandingPage() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-stone-400">Email:</span>
+            <span className="text-muted-foreground">Email:</span>
             <a
               href="mailto:tuannm@huunghi.com.vn"
               className="font-bold text-primary hover:underline flex items-center gap-1"
@@ -247,24 +269,24 @@ export default function PersonalLandingPage() {
 
       {/* ── FLOATING NAVIGATION BAR (Warm Neo-Brutalism) ── */}
       <header className="sticky top-4 z-50 px-4 sm:px-6">
-        <nav className="mx-auto max-w-6xl rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] px-4 py-3 sm:px-5 shadow-neo transition-all flex flex-wrap items-center justify-between gap-x-3 gap-y-2 dark:bg-[#22170F]">
+        <nav className="mx-auto max-w-6xl rounded-lg border border-border bg-muted/40 px-4 py-3 sm:px-5 shadow-card transition-all flex flex-wrap items-center justify-between gap-x-3 gap-y-2 dark:bg-card">
           {/* Brand Logo */}
           <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary text-xs font-black tracking-wide text-primary-foreground shadow-neo-sm">
+            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
               T
             </div>
             <div className="flex flex-col">
-              <span className="font-editorial text-xl font-bold tracking-tight text-[#1C1917] leading-none dark:text-[#FAF7F0]">
+              <span className="font-display text-xl font-bold tracking-tight text-foreground leading-none">
                 TUANNM
               </span>
-              <span className="text-xs font-black uppercase tracking-wider text-primary">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 Data & DMS Solutions
               </span>
             </div>
           </Link>
 
           {/* Nav links */}
-          <div className="hidden md:flex items-center gap-7 text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">
+          <div className="hidden md:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-foreground">
             <a href="#hero" className="hover:text-primary transition-colors">
               Trang chủ
             </a>
@@ -286,20 +308,20 @@ export default function PersonalLandingPage() {
           <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:flex-nowrap">
             <Link
               href="/markets"
-              className="inline-flex items-center gap-1.5 rounded-xs border-2 border-[#1C1917] bg-amber-400 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-stone-900 shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo transition-all"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-amber-400 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-foreground shadow-sm hover:shadow-glow transition-all"
             >
-              <TrendingUp className="size-3.5 text-stone-900" />
+              <TrendingUp className="size-3.5 text-foreground" />
               <span>Giá Vàng & BTC</span>
             </Link>
             <Link
               href="/bai-viet"
-              className="hidden sm:inline-flex items-center gap-1 rounded-xs border-2 border-[#1C1917] bg-white px-3 py-1.5 text-xs font-bold text-[#1C1917] shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all dark:bg-card dark:text-foreground"
+              className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground shadow-sm transition-all"
             >
               Tài liệu
             </Link>
             <Link
               href="/finance"
-              className="inline-flex cursor-pointer items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary px-4 py-1.5 text-xs font-black uppercase tracking-wider text-primary-foreground shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+              className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-sm hover:shadow-glow transition-all"
             >
               Vào Workspace <ArrowRight className="ml-1 size-3.5" />
             </Link>
@@ -308,24 +330,37 @@ export default function PersonalLandingPage() {
       </header>
 
       {/* ── HERO SECTION ── */}
+      <div className="relative overflow-x-clip">
+      {/* Ô biểu tượng trôi lơ lửng hai bên hero — chỉ trang trí, ẩn với trình đọc màn hình */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+        {HERO_TILES.map(({ icon: Icon, tone, pos, size, tilt, delay, depth }) => (
+          <span
+            key={tone + pos}
+            className={`icon-tile animate-sway tile-shine absolute ${tone} ${pos} ${size} ${depth}`}
+            style={{ "--tilt": tilt, animationDelay: delay } as React.CSSProperties}
+          >
+            <Icon className="size-1/2" />
+          </span>
+        ))}
+      </div>
       <section id="hero" className="mx-auto max-w-7xl px-4 sm:px-6 pt-12 pb-16">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Personal Introduction & Tagline */}
           <div className="space-y-6 lg:col-span-7">
             {/* Status pill badge */}
-            <div className="inline-flex items-center gap-2 rounded-xs border-2 border-[#1C1917] bg-white px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#1C1917] shadow-neo-sm dark:bg-card dark:text-foreground">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground shadow-sm">
               <Sparkles className="size-3.5 text-primary" />
               Kỹ sư Dữ liệu & Giải pháp DMS · Hữu Nghị Food
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#1C1917] leading-[1.08] dark:text-[#FAF7F0]">
-              TỰ ĐỘNG HÓA QUY TRÌNH &
-              <span className="block text-primary">GIẢI PHÁP SỐ HÓA DỮ LIỆU</span>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.08]">
+              Tự động hóa quy trình &
+              <span className="block text-gradient pb-1">giải pháp số hóa dữ liệu</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-stone-700 font-medium dark:text-stone-300">
+            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-foreground font-medium">
               Chào bạn, tôi là <b>Nguyễn Minh Tuấn (Tuannm)</b>. Đây là không gian làm việc số và cổng
               truy cập các tiện ích nội bộ: tự động hóa dữ liệu tuyến bán hàng DMS, làm sạch log FaceID,
               quản trị ngân sách mua sắm và tài chính cá nhân.
@@ -335,20 +370,20 @@ export default function PersonalLandingPage() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#tools"
-                className="inline-flex cursor-pointer items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary px-7 py-3 text-sm font-black uppercase tracking-wider text-primary-foreground shadow-neo hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-primary px-7 py-3 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-card hover:shadow-glow transition-all"
               >
                 Khám phá Bộ Tools ({TOOLS_DATA.length})
               </a>
               <Link
                 href="/login"
-                className="inline-flex cursor-pointer items-center justify-center rounded-xs border-2 border-[#1C1917] bg-white px-6 py-3 text-sm font-bold text-[#1C1917] shadow-neo hover:bg-[#FDF9F3] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all dark:bg-card dark:text-foreground"
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-bold text-foreground shadow-card hover:bg-accent hover:shadow-glow transition-all"
               >
                 Đăng nhập Workspace
               </Link>
             </div>
 
             {/* Meta info row */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-bold text-stone-700 dark:text-stone-300">
+            <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-bold text-foreground">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 text-primary" />
                 <span>100% Chạy Offline / Local Server</span>
@@ -368,15 +403,15 @@ export default function PersonalLandingPage() {
           <div className="relative lg:col-span-5">
             <div className="grid grid-cols-2 gap-3.5">
               {/* Box 1: DMS Route Automation */}
-              <div className="rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo flex flex-col justify-between aspect-square dark:bg-card">
-                <div className="flex size-10 items-center justify-center rounded-xs border border-[#1C1917] bg-[#FDF1EA] text-primary shadow-neo-sm">
+              <div className="rounded-lg border border-border bg-card p-4 shadow-card flex flex-col justify-between aspect-square">
+                <div className="icon-tile tile-shine size-11 tile-cyan" style={{ animationDelay: "0s" }}>
                   <FileSpreadsheet className="size-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     DMS Tool
                   </div>
-                  <div className="font-editorial text-base font-bold text-foreground leading-snug mt-1">
+                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
                     Chuyển tuyến NPP thần tốc
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
@@ -386,15 +421,15 @@ export default function PersonalLandingPage() {
               </div>
 
               {/* Box 2: FaceID Log Clean */}
-              <div className="rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-4 shadow-neo flex flex-col justify-between aspect-square dark:bg-[#22170F]">
-                <div className="flex size-10 items-center justify-center rounded-xs border border-[#1C1917] bg-white text-primary shadow-neo-sm dark:bg-card">
+              <div className="rounded-lg border border-border bg-muted/40 p-4 shadow-card flex flex-col justify-between aspect-square dark:bg-card">
+                <div className="icon-tile tile-shine size-11 tile-pink" style={{ animationDelay: "-0.9s" }}>
                   <ScanFace className="size-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Nhân sự
                   </div>
-                  <div className="font-editorial text-base font-bold text-foreground leading-snug mt-1">
+                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
                     Lọc dữ liệu FaceID
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
@@ -404,15 +439,15 @@ export default function PersonalLandingPage() {
               </div>
 
               {/* Box 3: Procurement & Budget */}
-              <div className="rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-4 shadow-neo flex flex-col justify-between aspect-square dark:bg-[#22170F]">
-                <div className="flex size-10 items-center justify-center rounded-xs border border-[#1C1917] bg-white text-primary shadow-neo-sm dark:bg-card">
+              <div className="rounded-lg border border-border bg-muted/40 p-4 shadow-card flex flex-col justify-between aspect-square dark:bg-card">
+                <div className="icon-tile tile-shine size-11 tile-orange" style={{ animationDelay: "-1.8s" }}>
                   <PiggyBank className="size-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Ngân sách
                   </div>
-                  <div className="font-editorial text-base font-bold text-foreground leading-snug mt-1">
+                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
                     Quản trị quỹ mua hàng
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
@@ -422,15 +457,15 @@ export default function PersonalLandingPage() {
               </div>
 
               {/* Box 4: Finance */}
-              <div className="rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo flex flex-col justify-between aspect-square dark:bg-card">
-                <div className="flex size-10 items-center justify-center rounded-xs border border-[#1C1917] bg-[#FDF1EA] text-primary shadow-neo-sm">
+              <div className="rounded-lg border border-border bg-card p-4 shadow-card flex flex-col justify-between aspect-square">
+                <div className="icon-tile tile-shine size-11 tile-emerald" style={{ animationDelay: "-2.7s" }}>
                   <Wallet className="size-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Dòng tiền
                   </div>
-                  <div className="font-editorial text-base font-bold text-foreground leading-snug mt-1">
+                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
                     Sổ thu chi đa ví
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
@@ -441,8 +476,8 @@ export default function PersonalLandingPage() {
             </div>
 
             {/* Floating orange badge */}
-            <div className="absolute -bottom-5 right-4 z-10 rounded-xs border-2 border-[#1C1917] bg-primary px-4 py-2.5 text-center text-primary-foreground shadow-neo">
-              <div className="font-editorial text-xl font-black leading-none">5+ NĂM</div>
+            <div className="absolute -bottom-5 right-4 z-10 rounded-lg border border-border bg-primary px-4 py-2.5 text-center text-primary-foreground shadow-card">
+              <div className="font-display text-xl font-bold leading-none">5+ NĂM</div>
               <div className="mt-0.5 text-xs font-bold uppercase tracking-wider">
                 Vận hành & Số hóa DMS
               </div>
@@ -450,14 +485,15 @@ export default function PersonalLandingPage() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* ── SECTION DIVIDER ── */}
       <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-6">
-        <div className="h-0.5 flex-1 bg-stone-300 dark:bg-stone-800" />
+        <div className="h-0.5 flex-1 bg-muted" />
         <div className="mx-4 text-primary">
           <Terminal className="size-5" />
         </div>
-        <div className="h-0.5 flex-1 bg-stone-300 dark:bg-stone-800" />
+        <div className="h-0.5 flex-1 bg-muted" />
       </div>
 
       {/* ── GIỚI THIỆU (ABOUT ME & PHILOSOPHY) ── */}
@@ -465,13 +501,13 @@ export default function PersonalLandingPage() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left: Bio card & Philosophy Quote */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="rounded-xs border-2 border-[#1C1917] bg-white p-6 sm:p-8 shadow-neo dark:bg-card">
+            <div className="rounded-lg border border-border bg-card p-6 sm:p-8 shadow-card">
               <div className="flex items-center gap-3">
-                <div className="flex size-12 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm font-editorial text-2xl font-black">
+                <div className="icon-tile size-12 tile-brand font-display text-2xl font-bold">
                   T
                 </div>
                 <div>
-                  <h3 className="font-editorial text-xl font-bold uppercase tracking-tight text-foreground">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
                     Nguyễn Minh Tuấn
                   </h3>
                   <p className="text-xs font-bold text-primary">
@@ -480,10 +516,10 @@ export default function PersonalLandingPage() {
                 </div>
               </div>
 
-              <div className="my-5 border-t-2 border-[#1C1917] dark:border-stone-800" />
+              <div className="my-5 border-t border-border" />
 
               <div className="font-serif text-3xl font-bold leading-none text-primary">“</div>
-              <p className="font-serif italic text-sm sm:text-base leading-relaxed text-stone-800 dark:text-stone-200 mt-1">
+              <p className="font-serif italic text-sm sm:text-base leading-relaxed text-foreground mt-1">
                 &ldquo;Mọi quy trình thủ công lặp đi lặp lại hàng ngày trên bảng tính đều xứng đáng được tự động hóa.
                 Khi dữ liệu được chuẩn hóa ngay từ gốc, quyết định kinh doanh sẽ chính xác và áp lực vận hành
                 sẽ được giải tỏa hoàn toàn.&rdquo;
@@ -497,22 +533,22 @@ export default function PersonalLandingPage() {
 
             {/* 3 Stat boxes */}
             <div className="grid grid-cols-3 gap-3.5">
-              <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3.5 text-center shadow-neo-sm dark:bg-card">
-                <div className="font-editorial text-2xl sm:text-3xl font-bold text-primary">10+</div>
+              <div className="rounded-lg border border-border bg-card p-3.5 text-center shadow-sm">
+                <div className="font-display text-2xl sm:text-3xl font-bold text-primary">10+</div>
                 <div className="mt-1 text-xs font-bold uppercase tracking-wider text-foreground">
                   Tools thực chiến
                 </div>
               </div>
 
-              <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3.5 text-center shadow-neo-sm dark:bg-card">
-                <div className="font-editorial text-2xl sm:text-3xl font-bold text-primary">100%</div>
+              <div className="rounded-lg border border-border bg-card p-3.5 text-center shadow-sm">
+                <div className="font-display text-2xl sm:text-3xl font-bold text-primary">100%</div>
                 <div className="mt-1 text-xs font-bold uppercase tracking-wider text-foreground">
                   Tự động hóa
                 </div>
               </div>
 
-              <div className="rounded-xs border-2 border-[#1C1917] bg-white p-3.5 text-center shadow-neo-sm dark:bg-card">
-                <div className="font-editorial text-2xl sm:text-3xl font-bold text-primary">50K+</div>
+              <div className="rounded-lg border border-border bg-card p-3.5 text-center shadow-sm">
+                <div className="font-display text-2xl sm:text-3xl font-bold text-primary">50K+</div>
                 <div className="mt-1 text-xs font-bold uppercase tracking-wider text-foreground">
                   Dòng dữ liệu/ngày
                 </div>
@@ -523,22 +559,22 @@ export default function PersonalLandingPage() {
           {/* Right: Narrative Story & Core Tech Stack */}
           <div className="space-y-6 lg:col-span-6 lg:pl-4">
             <div className="space-y-2">
-              <div className="text-xs font-black uppercase tracking-widest text-primary">
+              <div className="text-xs font-bold uppercase tracking-widest text-primary">
                 Về bản thân & Chuyên môn
               </div>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
                 Xây dựng nền tảng giải quyết các bài toán vận hành phân phối
               </h2>
             </div>
 
-            <p className="text-sm leading-relaxed text-stone-700 font-medium dark:text-stone-300">
+            <p className="text-sm leading-relaxed text-foreground font-medium">
               Với hơn 5 năm gắn bó cùng hệ thống phân phối và dữ liệu DMS tại <b>Hữu Nghị Food</b>, tôi
               thấu hiểu sâu sắc những điểm nghẽn mà đội ngũ vận hành gặp phải: lỗi sai dữ liệu khi chuyển giao
               nhà phân phối, thời gian đối soát chương trình khuyến mại (CTKM) kéo dài, bảng tính Excel dung lượng
               khổng lồ thường xuyên bị treo đơ, hay dữ liệu chấm công FaceID phức tạp.
             </p>
 
-            <p className="text-sm leading-relaxed text-stone-700 font-medium dark:text-stone-300">
+            <p className="text-sm leading-relaxed text-foreground font-medium">
               Hệ thống website này ra đời với mục tiêu tích hợp toàn bộ các công cụ giải quyết triệt để từng bài
               toán cụ thể đó: từ chuyển tuyến, gộp báo cáo, đối soát 5.2 & 6.4.4 cho đến quản lý dòng tiền, theo
               dõi ngân sách mua hàng và chia sẻ tài liệu hướng dẫn kỹ thuật.
@@ -563,7 +599,7 @@ export default function PersonalLandingPage() {
                 ].map((skill) => (
                   <span
                     key={skill}
-                    className="inline-flex items-center rounded-xs border-2 border-[#1C1917] bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow-neo-sm dark:bg-card"
+                    className="inline-flex items-center rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-bold text-foreground shadow-sm"
                   >
                     <Code2 className="mr-1 size-3 text-primary" />
                     {skill}
@@ -578,13 +614,13 @@ export default function PersonalLandingPage() {
       {/* ── BỘ CÔNG CỤ (TOOLS & APPLICATIONS SHOWCASE) ── */}
       <section id="tools" className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
         <div className="text-center space-y-3 mb-10">
-          <div className="text-xs font-black uppercase tracking-widest text-primary">
+          <div className="text-xs font-bold uppercase tracking-widest text-primary">
             Hệ sinh thái tiện ích số
           </div>
-          <h2 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
-            BỘ CÔNG CỤ NỘI BỘ & TỰ ĐỘNG HÓA
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+            Bộ công cụ nội bộ & tự động hóa
           </h2>
-          <p className="max-w-xl mx-auto text-xs sm:text-sm text-stone-600 font-medium dark:text-stone-400">
+          <p className="max-w-xl mx-auto text-xs sm:text-sm text-muted-foreground font-medium">
             Các công cụ được thiết kế chuyên biệt để tự động hóa hoàn toàn các tác vụ dữ liệu thường ngày
           </p>
 
@@ -595,10 +631,10 @@ export default function PersonalLandingPage() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`cursor-pointer rounded-xs border-2 border-[#1C1917] px-4 py-1.5 text-xs font-black uppercase tracking-wider transition-all ${
+                className={`cursor-pointer rounded-lg border border-border px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all ${
                   activeCategory === cat
-                    ? "bg-primary text-primary-foreground shadow-neo-sm"
-                    : "bg-white text-[#1C1917] hover:bg-[#FAF7F0] dark:bg-card dark:text-foreground dark:hover:bg-muted"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "bg-card text-foreground hover:bg-muted/60 dark:hover:bg-muted"
                 }`}
               >
                 {cat}
@@ -609,39 +645,39 @@ export default function PersonalLandingPage() {
 
         {/* Tools Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredTools.map((tool) => {
+          {filteredTools.map((tool, i) => {
             const Icon = tool.icon;
             return (
               <div
                 key={tool.id}
-                className="group flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-5 shadow-neo transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-neo-lg dark:bg-card"
+                className="group flex flex-col justify-between rounded-lg border border-border bg-card p-5 shadow-card transition-all hover:shadow-glow"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3.5">
-                    <div className="flex size-11 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] text-primary shadow-neo-sm dark:bg-[#22170F]">
-                      <Icon className="size-5 stroke-[2.5]" />
+                    <div style={{ animationDelay: `${-i * 0.6}s` }} className={`icon-tile tile-shine size-12 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg] motion-reduce:transform-none ${TOOL_TONE[tool.id] ?? "tile-blue"}`}>
+                      <Icon className="size-6" />
                     </div>
-                    <span className="rounded-xs border border-[#1C1917] bg-[#FDF1EA] px-2 py-0.5 text-xs font-black uppercase text-primary shadow-neo-sm dark:bg-[#2C1F15]">
+                    <span className="rounded-lg border border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-primary shadow-sm dark:bg-muted">
                       {tool.tag}
                     </span>
                   </div>
 
-                  <h3 className="font-editorial text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                  <h3 className="font-display text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
                     {tool.title}
                   </h3>
 
-                  <p className="mt-2 text-xs leading-relaxed text-stone-600 font-medium dark:text-stone-400">
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground font-medium">
                     {tool.description}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3.5 border-t-2 border-dashed border-stone-200 dark:border-stone-800 flex items-center justify-between">
+                <div className="mt-5 pt-3.5 border-t border-dashed border-border flex items-center justify-between">
                   <span className="text-xs font-bold text-muted-foreground uppercase">
                     {tool.category}
                   </span>
                   <Link
                     href={tool.href}
-                    className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
                   >
                     Mở công cụ <ArrowUpRight className="size-3.5" />
                   </Link>
@@ -653,23 +689,23 @@ export default function PersonalLandingPage() {
       </section>
 
       {/* ── BÀI VIẾT & HƯỚNG DẪN KỸ THUẬT (ARTICLES & KNOWLEDGE BASE) ── */}
-      <section id="articles" className="border-t-2 border-[#1C1917] bg-[#F5EFEB] dark:bg-[#1E140C] py-16 px-4 sm:px-6">
+      <section id="articles" className="border-t border-border bg-muted dark:bg-card py-16 px-4 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="text-xs font-black uppercase tracking-widest text-primary">
+              <div className="text-xs font-bold uppercase tracking-widest text-primary">
                 Kho kiến thức & Tài liệu
               </div>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-bold uppercase tracking-tight text-foreground mt-1">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground mt-1">
                 BÀI VIẾT & HƯỚNG DẪN KỸ THUẬT
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 font-medium dark:text-stone-400 mt-1">
+              <p className="text-xs sm:text-sm text-muted-foreground font-medium mt-1">
                 Tổng hợp tài liệu vận hành DMS, thủ thuật xử lý dữ liệu lớn và các tiêu chuẩn bảo mật.
               </p>
             </div>
             <Link
               href="/bai-viet"
-              className="inline-flex items-center gap-1.5 rounded-xs border-2 border-[#1C1917] bg-white px-4 py-2 text-xs font-black uppercase tracking-wider text-foreground shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all dark:bg-card"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-bold uppercase tracking-wider text-foreground shadow-sm transition-all"
             >
               Xem toàn bộ thư viện bài viết <ArrowRight className="size-3.5 text-primary" />
             </Link>
@@ -679,12 +715,12 @@ export default function PersonalLandingPage() {
             {(featuredArticles.length > 0 ? featuredArticles : ARTICLES_DATA).map((article) => (
               <div
                 key={article.id || article.slug}
-                className="group flex flex-col justify-between overflow-hidden rounded-xs border-2 border-[#1C1917] bg-white shadow-neo transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-neo-lg dark:bg-card"
+                className="group flex flex-col justify-between overflow-hidden rounded-lg border border-border bg-card shadow-card transition-all hover:shadow-glow"
               >
                 <div>
                   {/* Ảnh bìa bài viết nếu có */}
                   {article.coverImage ? (
-                    <Link href={`/bai-viet/${article.slug}`} className="block aspect-video w-full overflow-hidden border-b-2 border-[#1C1917] bg-stone-100 dark:bg-stone-900">
+                    <Link href={`/bai-viet/${article.slug}`} className="block aspect-video w-full overflow-hidden border-b border-border bg-muted">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={`/api/anh-bai-viet/${article.coverImage}`}
@@ -693,8 +729,8 @@ export default function PersonalLandingPage() {
                       />
                     </Link>
                   ) : (
-                    <Link href={`/bai-viet/${article.slug}`} className="flex aspect-video w-full items-center justify-center border-b-2 border-[#1C1917] bg-[#F5EFEB] p-4 text-center dark:bg-[#2C1F15]">
-                      <span className="font-editorial text-base font-bold text-muted-foreground group-hover:text-primary transition-colors">
+                    <Link href={`/bai-viet/${article.slug}`} className="flex aspect-video w-full items-center justify-center border-b border-border bg-muted p-4 text-center">
+                      <span className="font-display text-base font-bold text-muted-foreground group-hover:text-primary transition-colors">
                         {typeof article.category === "string" ? article.category : article.category?.name || "Tài liệu kỹ thuật"}
                       </span>
                     </Link>
@@ -702,24 +738,24 @@ export default function PersonalLandingPage() {
 
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="rounded-xs border border-[#1C1917] bg-[#FDF1EA] px-2 py-0.5 text-xs font-black uppercase text-primary shadow-neo-sm dark:bg-[#2C1F15]">
+                      <span className="rounded-lg border border-border bg-accent px-2 py-0.5 text-xs font-bold uppercase text-primary shadow-sm dark:bg-muted">
                         {typeof article.category === "string" ? article.category : article.category?.name ?? "Tài liệu"}
                       </span>
                       {article.pinned && (
-                        <span className="inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-amber-400 px-1.5 py-0.5 text-xs font-black uppercase text-stone-900 shadow-neo-sm">
-                          <Sparkles className="size-2.5 text-stone-900" /> Nổi bật
+                        <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-amber-400 px-1.5 py-0.5 text-xs font-bold uppercase text-foreground shadow-sm">
+                          <Sparkles className="size-2.5 text-foreground" /> Nổi bật
                         </span>
                       )}
                     </div>
 
                     <Link href={`/bai-viet/${article.slug}`}>
-                      <h3 className="font-editorial text-lg sm:text-xl font-bold text-foreground leading-snug hover:text-primary transition-colors line-clamp-2">
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-foreground leading-snug hover:text-primary transition-colors line-clamp-2">
                         {article.title}
                       </h3>
                     </Link>
 
                     {article.summary && (
-                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600 font-medium dark:text-stone-400 line-clamp-2">
+                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground font-medium line-clamp-2">
                         {article.summary}
                       </p>
                     )}
@@ -727,7 +763,7 @@ export default function PersonalLandingPage() {
                 </div>
 
                 <div className="p-5 pt-0">
-                  <div className="pt-3.5 border-t-2 border-[#1C1917] flex items-center justify-between dark:border-stone-800">
+                  <div className="pt-3.5 border-t border-border flex items-center justify-between">
                     <span className="text-xs font-bold text-muted-foreground font-mono">
                       {article.publishedAt
                         ? new Date(article.publishedAt).toLocaleDateString("vi-VN")
@@ -736,7 +772,7 @@ export default function PersonalLandingPage() {
                     </span>
                     <Link
                       href={`/bai-viet/${article.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
                     >
                       Đọc tiếp <ArrowRight className="size-3.5" />
                     </Link>
@@ -749,7 +785,7 @@ export default function PersonalLandingPage() {
       </section>
 
       {/* ── LIÊN HỆ & KẾT NỐI (CONTACT & SUPPORT SECTION) ── */}
-      <section id="contact" className="border-t-2 border-[#1C1917] bg-[#1E140C] text-[#FAF7F0] py-16 px-4 sm:px-6">
+      <section id="contact" className="border-t border-border bg-[#070B20] text-slate-100 py-16 px-4 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left Column: Direct contact info */}
@@ -761,22 +797,22 @@ export default function PersonalLandingPage() {
                 </span>
               </div>
 
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
                 GỬI LỜI NHẮN HOẶC YÊU CẦU CÔNG CỤ
               </h2>
 
-              <p className="text-xs sm:text-sm leading-relaxed text-stone-300 max-w-md font-medium">
+              <p className="text-xs sm:text-sm leading-relaxed text-slate-300 max-w-md font-medium">
                 Bạn cần tùy chỉnh thêm công cụ xử lý dữ liệu DMS, tối ưu báo cáo chi trả CTKM, sửa lỗi file
                 chấm công FaceID hoặc đề xuất tính năng mới? Hãy để lại lời nhắn, tôi luôn sẵn sàng hỗ trợ!
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-3.5 rounded-xs border-2 border-stone-800 bg-[#291B11] p-3.5">
-                  <div className="flex size-10 items-center justify-center rounded-xs bg-primary text-primary-foreground">
+                <div className="flex items-center gap-3.5 rounded-lg border border-border bg-card p-3.5">
+                  <div className="icon-tile size-10 tile-brand">
                     <Mail className="size-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                    <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Email công việc
                     </div>
                     <a href="mailto:tuannm@huunghi.com.vn" className="font-mono text-sm font-bold text-white hover:text-primary transition-colors">
@@ -785,12 +821,12 @@ export default function PersonalLandingPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3.5 rounded-xs border-2 border-stone-800 bg-[#291B11] p-3.5">
-                  <div className="flex size-10 items-center justify-center rounded-xs bg-primary text-primary-foreground">
+                <div className="flex items-center gap-3.5 rounded-lg border border-border bg-card p-3.5">
+                  <div className="icon-tile size-10 tile-brand">
                     <MapPin className="size-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                    <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Địa điểm công tác
                     </div>
                     <div className="text-xs font-bold text-white">
@@ -803,8 +839,8 @@ export default function PersonalLandingPage() {
 
             {/* Right Column: Contact Message Form */}
             <div className="lg:col-span-6">
-              <div className="mx-auto max-w-lg rounded-xs border-2 border-[#1C1917] bg-white p-6 sm:p-8 text-[#1C1917] shadow-neo-lg dark:bg-card dark:text-foreground">
-                <h3 className="font-editorial text-2xl font-bold uppercase tracking-wide pb-4 border-b-2 border-stone-200 dark:border-stone-800">
+              <div className="mx-auto max-w-lg rounded-lg border border-border bg-card p-6 sm:p-8 text-foreground shadow-card-lg">
+                <h3 className="font-display text-2xl font-bold tracking-wide pb-4 border-b border-border">
                   GỬI TIN NHẮN TRỰC TIẾP
                 </h3>
 
@@ -819,7 +855,7 @@ export default function PersonalLandingPage() {
                       value={contactForm.name}
                       onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                       placeholder="Nguyễn Văn A"
-                      className="w-full rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-[#18110B]"
+                      className="w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-background"
                     />
                   </div>
 
@@ -833,7 +869,7 @@ export default function PersonalLandingPage() {
                       value={contactForm.emailOrPhone}
                       onChange={(e) => setContactForm({ ...contactForm, emailOrPhone: e.target.value })}
                       placeholder="email@huunghi.com.vn hoặc 09xx..."
-                      className="w-full rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-[#18110B]"
+                      className="w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-background"
                     />
                   </div>
 
@@ -846,7 +882,7 @@ export default function PersonalLandingPage() {
                       value={contactForm.subject}
                       onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
                       placeholder="Vd: Chuyển tuyến NPP, Lỗi FaceID, Góp ý tool..."
-                      className="w-full rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-[#18110B]"
+                      className="w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-background"
                     />
                   </div>
 
@@ -860,14 +896,14 @@ export default function PersonalLandingPage() {
                       value={contactForm.message}
                       onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
                       placeholder="Mô tả cụ thể yêu cầu hoặc thắc mắc của bạn..."
-                      className="w-full rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-[#18110B]"
+                      className="w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary dark:bg-background"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-2 w-full cursor-pointer rounded-xs border-2 border-[#1C1917] bg-primary py-3 text-xs font-black uppercase tracking-widest text-primary-foreground shadow-neo hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
+                    className="mt-2 w-full cursor-pointer rounded-lg border border-border bg-primary py-3 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-card hover:shadow-glow transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
                   >
                     <Send className="size-3.5" /> {submitting ? "Đang gửi..." : "Gửi lời nhắn ngay"}
                   </button>
@@ -879,23 +915,23 @@ export default function PersonalLandingPage() {
       </section>
 
       {/* ── FOOTER (Warm Neo-Brutalist) ── */}
-      <footer className="border-t-2 border-[#1C1917] bg-[#140D07] text-[#FAF7F0] py-10 px-4 sm:px-6">
+      <footer className="border-t border-border bg-[#070B20] text-slate-100 py-10 px-4 sm:px-6">
         <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary text-sm font-black text-white shadow-neo-sm">
+            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
               HNF
             </div>
             <div>
-              <div className="font-editorial text-lg font-bold tracking-tight text-white">
+              <div className="font-display text-lg font-bold tracking-tight text-white">
                 TUANNM · DIGITAL SOLUTIONS
               </div>
-              <div className="text-xs font-bold text-stone-400">
+              <div className="text-xs font-bold text-muted-foreground">
                 Phòng DMS & CNTT — Công ty Cổ phần Thực phẩm Hữu Nghị
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-stone-300">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-slate-300">
             <a href="#hero" className="hover:text-primary transition-colors">
               Trang chủ
             </a>
@@ -913,7 +949,7 @@ export default function PersonalLandingPage() {
             </Link>
           </div>
 
-          <div className="text-xs font-mono text-stone-500">
+          <div className="text-xs font-mono text-muted-foreground">
             © 2026 TUANNM. Xây dựng cho hiệu suất tối đa.
           </div>
         </div>

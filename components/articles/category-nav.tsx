@@ -16,17 +16,17 @@ export function CategoryNav({
   const oTrangChu = pathname === "/";
 
   return (
-    <nav aria-label="Chuyên mục" className="border-b-2 border-[#1C1917] bg-[#FAF7F0] dark:bg-[#1E140C] dark:border-stone-800">
+    <nav aria-label="Chuyên mục" className="border-b border-border bg-muted/40 dark:bg-card">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Link
           href="/"
           aria-label="Trang chủ"
           aria-current={oTrangChu && !dangChon ? "page" : undefined}
           className={cn(
-            "flex shrink-0 items-center justify-center size-8 rounded-xs border-2 transition-all duration-150",
+            "flex shrink-0 items-center justify-center size-8 rounded-lg border transition-all duration-150",
             oTrangChu && !dangChon
-              ? "border-[#1C1917] bg-primary text-primary-foreground font-semibold shadow-neo-sm"
-              : "border-transparent text-muted-foreground hover:border-[#1C1917] hover:bg-white hover:text-foreground"
+              ? "border-border bg-primary text-primary-foreground font-semibold shadow-sm"
+              : "border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
           )}
         >
           <Home className="size-4" />
@@ -36,10 +36,10 @@ export function CategoryNav({
           href="/bai-viet"
           aria-current={pathname === "/bai-viet" && !dangChon ? "page" : undefined}
           className={cn(
-            "flex shrink-0 items-center gap-1.5 rounded-xs border-2 px-3 py-1 text-xs font-bold uppercase tracking-wider transition-all duration-150",
+            "flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-bold uppercase tracking-wider transition-all duration-150",
             pathname === "/bai-viet" && !dangChon
-              ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm"
-              : "border-transparent text-muted-foreground hover:border-[#1C1917] hover:bg-white hover:text-foreground"
+              ? "border-border bg-primary text-primary-foreground shadow-sm"
+              : "border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
           )}
         >
           <Compass className="size-3.5" />
@@ -54,10 +54,10 @@ export function CategoryNav({
               href={`/bai-viet?chuyen-muc=${encodeURIComponent(c.slug)}`}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "shrink-0 whitespace-nowrap rounded-xs border-2 px-3 py-1 text-xs font-bold transition-all duration-150",
+                "shrink-0 whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-bold transition-all duration-150",
                 active
-                  ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm"
-                  : "border-transparent text-muted-foreground hover:border-[#1C1917] hover:bg-white hover:text-foreground"
+                  ? "border-border bg-primary text-primary-foreground shadow-sm"
+                  : "border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
               )}
             >
               {c.name}

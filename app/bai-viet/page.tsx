@@ -73,11 +73,11 @@ export default async function BaiVietPage({
     >
       <div className="space-y-6">
         {/* Banner tiêu đề trang */}
-        <div className="rounded-xs border-2 border-[#1C1917] bg-white p-5 sm:p-6 shadow-neo dark:bg-card">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary">
+        <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-card">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
             <BookOpen className="size-4" /> Tài liệu & Hướng dẫn kỹ thuật
           </div>
-          <h1 className="mt-1 font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             {currentCategory ? `Chuyên mục: ${currentCategory.name}` : "Thư viện bài viết & Hướng dẫn"}
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground leading-relaxed max-w-2xl">
@@ -88,16 +88,16 @@ export default async function BaiVietPage({
           </p>
 
           {/* Thanh lọc nhanh chuyên mục */}
-          <div className="mt-4 pt-3 border-t-2 border-[#1C1917] flex flex-wrap items-center gap-2">
+          <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-muted-foreground uppercase mr-1">
               Lọc theo:
             </span>
             <Link
               href="/bai-viet"
-              className={`rounded-xs border border-[#1C1917] px-2.5 py-1 text-xs font-bold transition-all shadow-neo-sm ${
+              className={`rounded-lg border border-border px-2.5 py-1 text-xs font-bold transition-all shadow-sm ${
                 !chuyenMuc
-                  ? "bg-primary text-primary-foreground font-black"
-                  : "bg-[#FAF7F0] text-foreground hover:bg-white dark:bg-[#22170F]"
+                  ? "bg-primary text-primary-foreground font-bold"
+                  : "bg-muted/40 text-foreground hover:bg-card dark:bg-card"
               }`}
             >
               Tất cả ({sidebarData.featuredArticles.length})
@@ -106,10 +106,10 @@ export default async function BaiVietPage({
               <Link
                 key={c.id}
                 href={`/bai-viet?chuyen-muc=${c.slug}`}
-                className={`rounded-xs border border-[#1C1917] px-2.5 py-1 text-xs font-bold transition-all shadow-neo-sm ${
+                className={`rounded-lg border border-border px-2.5 py-1 text-xs font-bold transition-all shadow-sm ${
                   chuyenMuc === c.slug
-                    ? "bg-primary text-primary-foreground font-black"
-                    : "bg-white text-foreground hover:bg-[#FDF1EA] dark:bg-card"
+                    ? "bg-primary text-primary-foreground font-bold"
+                    : "bg-card text-foreground hover:bg-accent"
                 }`}
               >
                 {c.name}
@@ -122,9 +122,9 @@ export default async function BaiVietPage({
         </div>
 
         {groups.length === 0 && (
-          <div className="rounded-xs border-2 border-dashed border-[#1C1917] bg-white py-16 text-center shadow-neo dark:bg-card">
+          <div className="rounded-lg border border-dashed border-border bg-card py-16 text-center shadow-card">
             <MessageSquareText className="mx-auto size-8 text-muted-foreground" />
-            <p className="mt-2 font-editorial text-lg font-bold text-foreground">
+            <p className="mt-2 font-display text-lg font-bold text-foreground">
               Chưa có bài viết nào được đăng.
             </p>
             <p className="mt-0.5 text-xs font-semibold text-muted-foreground">
@@ -138,26 +138,26 @@ export default async function BaiVietPage({
           {groups.map((g) => (
             <section
               key={g.id}
-              className="overflow-hidden rounded-xs border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card transition-colors"
+              className="overflow-hidden rounded-lg border border-border bg-card shadow-card transition-colors"
             >
-              <header className="border-b-2 border-[#1C1917] bg-[#F5EFEB] dark:bg-[#2C1F15] px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <header className="border-b border-border bg-muted px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <div>
-                  <h2 className="font-editorial text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
-                    <span className="size-2.5 rounded-full bg-primary border border-[#1C1917]" />
+                  <h2 className="font-display text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
+                    <span className="size-2.5 rounded-full bg-primary border border-border" />
                     {g.name}
                   </h2>
                   {g.description && (
                     <p className="mt-0.5 text-xs text-muted-foreground font-medium">{g.description}</p>
                   )}
                 </div>
-                <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   {g.items.length} bài viết
                 </span>
               </header>
 
-              <div className="divide-y-2 divide-border/60">
+              <div className="divide-y divide-border/60">
                 {g.items.map((a) => (
-                  <article key={a.id} className="group p-4 sm:p-5 hover:bg-[#FAF7F0] dark:hover:bg-[#22170F] transition-colors">
+                  <article key={a.id} className="group p-4 sm:p-5 hover:bg-muted/60 dark:hover:bg-muted transition-colors">
                     <Link
                       href={`/bai-viet/${a.slug}`}
                       className="flex flex-col sm:flex-row gap-4 items-start"
@@ -176,12 +176,12 @@ export default async function BaiVietPage({
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           {a.pinned && (
-                            <span className="inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-amber-300 px-1.5 py-0.5 text-xs font-black uppercase text-stone-900 shadow-neo-sm">
+                            <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-amber-300 px-1.5 py-0.5 text-xs font-bold uppercase text-foreground shadow-sm">
                               <Pin className="size-3" /> Ghim
                             </span>
                           )}
                           {a.visibility !== "PUBLIC" && (
-                            <span className="inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-[#FAF7F0] px-1.5 py-0.5 text-xs font-bold text-stone-700 shadow-neo-sm dark:bg-card dark:text-stone-300">
+                            <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/40 px-1.5 py-0.5 text-xs font-bold text-foreground shadow-sm dark:bg-card">
                               <Lock className="size-3" />
                               {a.visibility === "DRAFT" ? "Bản nháp" : "Nội bộ"}
                             </span>
@@ -193,7 +193,7 @@ export default async function BaiVietPage({
                           )}
                         </div>
 
-                        <h3 className="font-editorial text-base sm:text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+                        <h3 className="font-display text-base sm:text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
                           {a.title}
                         </h3>
 
@@ -219,7 +219,7 @@ export default async function BaiVietPage({
                             </span>
                           </div>
 
-                          <span className="inline-flex items-center gap-1 text-xs font-black uppercase text-primary group-hover:translate-x-1 transition-transform">
+                          <span className="inline-flex items-center gap-1 text-xs font-bold uppercase text-primary group-hover:translate-x-1 transition-transform">
                             Đọc bài viết <ArrowRight className="size-3.5" />
                           </span>
                         </div>

@@ -42,14 +42,14 @@ export default async function ProposalDetailPage({ params }: { params: Params })
     <div className="space-y-6">
       <Link
         href="/procurement/proposals"
-        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground border-2 border-transparent hover:border-[#1C1917] px-2 py-1 rounded-xs transition-all"
+        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground border border-transparent hover:border-border px-2 py-1 rounded-lg transition-all"
       >
         <ArrowLeft className="size-4" /> Các đợt đề xuất
       </Link>
 
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-start justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Đợt đề xuất #{proposal.number} — {formatDate(proposal.proposedAt)}
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -76,29 +76,29 @@ export default async function ProposalDetailPage({ params }: { params: Params })
       <Card>
         <CardContent className="space-y-4 pt-5">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            <div className="rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-3.5 shadow-neo-sm dark:bg-card">
-              <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">Tổng tiền đề xuất</div>
-              <div className="font-editorial text-xl font-bold tabular-nums text-foreground mt-1">
+            <div className="rounded-lg border border-border bg-muted/40 p-3.5 shadow-sm dark:bg-card">
+              <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Tổng tiền đề xuất</div>
+              <div className="font-display text-xl font-bold tabular-nums text-foreground mt-1">
                 {formatVND(totalProposed)}
               </div>
             </div>
-            <div className="rounded-xs border-2 border-[#1C1917] bg-[#FDF1EA] p-3.5 shadow-neo-sm dark:bg-card">
-              <div className="text-xs font-black uppercase tracking-wider text-[#F25C2B]">Đã chi thực tế (VAT)</div>
-              <div className="font-editorial text-xl font-bold tabular-nums text-[#F25C2B] mt-1">
+            <div className="rounded-lg border border-border bg-accent p-3.5 shadow-sm dark:bg-card">
+              <div className="text-xs font-bold uppercase tracking-wider text-primary">Đã chi thực tế (VAT)</div>
+              <div className="font-display text-xl font-bold tabular-nums text-primary mt-1">
                 {formatVND(totalActual)}
               </div>
             </div>
-            <div className="rounded-xs border-2 border-[#1C1917] bg-stone-100 p-3.5 shadow-neo-sm dark:bg-stone-800">
-              <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">Hạng mục</div>
-              <div className="font-editorial text-xl font-bold tabular-nums text-foreground mt-1">
+            <div className="rounded-lg border border-border bg-muted p-3.5 shadow-sm">
+              <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Hạng mục</div>
+              <div className="font-display text-xl font-bold tabular-nums text-foreground mt-1">
                 {proposal.items.length} hạng mục
               </div>
             </div>
           </div>
           {proposal.notes && (
-            <p className="text-xs sm:text-sm font-medium text-muted-foreground bg-muted p-3 rounded-xs border border-[#1C1917]">{proposal.notes}</p>
+            <p className="text-xs sm:text-sm font-medium text-muted-foreground bg-muted p-3 rounded-lg border border-border">{proposal.notes}</p>
           )}
-          <Separator className="border-t-2 border-[#1C1917]" />
+          <Separator className="border-t border-border" />
           <AttachmentList
             attachments={proposal.attachments.map((a) => ({
               id: a.id,

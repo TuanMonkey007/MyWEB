@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Playfair_Display } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { STRIP_EXTENSION_ATTRS_SCRIPT } from "@/lib/strip-extension-attrs";
 import { themeStyleVars } from "@/lib/theme-color";
@@ -33,15 +33,13 @@ const roboto = localFont({
   weight: "100 900",
 });
 
-// Font tiêu đề (tiện ích .font-editorial). Trước đây nạp bằng @import Google
-// Fonts trong globals.css: chặn render, và kéo cả Plus Jakarta Sans không ai
-// dùng. next/font tải lúc build rồi tự host, nên runtime không còn request
-// nào ra ngoài. Chỉ lấy 700 và 900 — đúng hai mức dùng kèm font-bold và
-// font-black; bản Next này không nhận dải "700 900" cho Playfair.
-const playfair = Playfair_Display({
+// Font tiêu đề (tiện ích font-display, h1–h3) — Space Grotesk như bản demo
+// fintech; có bộ ký tự tiếng Việt. next/font tải lúc build rồi tự host, nên
+// runtime không có request nào ra Google Fonts.
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin", "latin-ext", "vietnamese"],
-  weight: ["700", "900"],
-  variable: "--font-editorial",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -118,7 +116,7 @@ export default async function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${inter.variable} ${beVietnam.variable} ${roboto.variable} ${playfair.variable} h-full antialiased`}
+      className={`${inter.variable} ${beVietnam.variable} ${roboto.variable} ${spaceGrotesk.variable} h-full antialiased`}
       style={
         {
           fontSize: `${settings.fontSize}px`,

@@ -24,7 +24,7 @@ export default async function ProcurementPage({
 
   if (!selected) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-sm border-2 border-dashed border-[#1C1917] bg-white py-20 text-center shadow-neo dark:bg-card">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-border bg-card py-20 text-center shadow-card">
         <PiggyBank className="size-10 text-muted-foreground" />
         <p className="text-sm font-semibold text-muted-foreground">
           Chưa có năm ngân sách nào. Tạo năm đầu tiên để bắt đầu.
@@ -39,17 +39,17 @@ export default async function ProcurementPage({
   const overview = await getBudgetOverview(selected.id);
 
   const cards = [
-    { label: "Tổng ngân sách năm", value: overview.total, icon: PiggyBank, cls: "text-foreground" },
-    { label: "Đã chi (VAT)", value: overview.spent, icon: CheckCircle2, cls: "text-primary font-black" },
-    { label: "Chờ mua (đề xuất)", value: overview.pending, icon: Hourglass, cls: "text-[#E65100] font-black" },
-    { label: "Còn lại", value: overview.remaining, icon: ShoppingCart, cls: "text-emerald-700 dark:text-emerald-400 font-black" },
+    { label: "Tổng ngân sách năm", value: overview.total, icon: PiggyBank, tone: "tile-blue", cls: "text-foreground" },
+    { label: "Đã chi (VAT)", value: overview.spent, icon: CheckCircle2, tone: "tile-violet", cls: "text-primary font-bold" },
+    { label: "Chờ mua (đề xuất)", value: overview.pending, icon: Hourglass, tone: "tile-amber", cls: "text-warning font-bold" },
+    { label: "Còn lại", value: overview.remaining, icon: ShoppingCart, tone: "tile-emerald", cls: "text-emerald-700 dark:text-emerald-400 font-bold" },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Ngân sách mua hàng
           </h1>
           <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -65,15 +65,18 @@ export default async function ProcurementPage({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map(({ label, value, icon: Icon, cls }) => (
-          <Card key={label} className="transition-all hover:translate-x-[-1px] hover:translate-y-[-1px]">
+        {cards.map(({ label, value, icon: Icon, tone, cls }) => (
+          <Card key={label} className="group transition-all">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-muted-foreground">
-                <Icon className="size-4 text-[#F25C2B]" /> {label}
+              <CardTitle className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <span aria-hidden className={`icon-tile tile-shine-hover size-8 ${tone}`}>
+                  <Icon className="size-4" />
+                </span>
+                {label}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className={`font-editorial text-2xl font-bold tabular-nums ${cls}`}>
+              <div className={`font-display text-2xl font-bold tabular-nums ${cls}`}>
                 {formatVND(value)}
               </div>
             </CardContent>

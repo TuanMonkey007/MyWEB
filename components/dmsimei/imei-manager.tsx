@@ -166,7 +166,7 @@ export function ImeiManager() {
           </div>
 
           {staff && (
-            <div className="rounded-sm border p-3 text-sm">
+            <div className="rounded-xl border p-3 text-sm">
               <div className="font-bold">
                 {staff.staffCode} — {staff.staffName}
               </div>
@@ -265,7 +265,7 @@ export function ImeiManager() {
                 {a.ok ? (
                   <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-600" />
                 ) : (
-                  <XCircle className="mt-0.5 size-4 shrink-0 text-red-600" />
+                  <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                 )}
                 <div>
                   <span className="text-xs text-muted-foreground">{a.at}</span>{" "}

@@ -14,8 +14,8 @@ export default async function AccessPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:bg-card">
-        <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Phân quyền người dùng
         </h1>
         <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">

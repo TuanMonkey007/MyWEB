@@ -11,6 +11,7 @@ export type ThemePreset = { id: string; label: string; hex: string };
 
 // Sắc gợi ý sẵn — vẫn đi qua đúng đường tính toán như màu tự nhập
 export const THEME_PRESETS: ThemePreset[] = [
+  { id: "fintech", label: "Xanh fintech (mặc định)", hex: "#0080FF" },
   { id: "indigo", label: "Chàm", hex: "#4F46E5" },
   { id: "blue", label: "Lam", hex: "#2563EB" },
   { id: "sky", label: "Xanh trời", hex: "#0284C7" },
@@ -22,7 +23,7 @@ export const THEME_PRESETS: ThemePreset[] = [
   { id: "slate", label: "Xám đá (trung tính)", hex: "#475569" },
 ];
 
-export const DEFAULT_THEME_COLOR = "#4F46E5";
+export const DEFAULT_THEME_COLOR = "#0080FF";
 
 export function isValidHex(value: string): boolean {
   return /^#[0-9a-fA-F]{6}$/.test(value.trim());
@@ -78,8 +79,8 @@ export function contrast(a: Oklch, b: Oklch): number {
 }
 
 const WHITE: Oklch = { l: 1, c: 0, h: 0 };
-const LIGHT_BG: Oklch = { l: 0.984, c: 0.003, h: 247.86 }; // nền sáng #F8FAFC
-const DARK_BG: Oklch = { l: 0.18, c: 0.032, h: 266.62 }; // nền tối #0B1120
+const LIGHT_BG: Oklch = hexToOklch("#F4F6FB"); // nền sáng
+const DARK_BG: Oklch = hexToOklch("#0A0E27"); // nền tối xanh đêm
 
 const fmt = (o: Oklch) => `oklch(${o.l.toFixed(3)} ${o.c.toFixed(3)} ${o.h.toFixed(2)})`;
 

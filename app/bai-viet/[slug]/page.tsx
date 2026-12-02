@@ -83,11 +83,11 @@ export default async function ArticleDetailPage({ params }: Props) {
     >
       <article className="space-y-6">
         {/* Thanh điều hướng quay lại & hành động */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1C1917] pb-3 dark:border-stone-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
           <div className="flex items-center gap-2 text-xs">
             <Link
               href="/bai-viet"
-              className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition-all rounded-xs border border-transparent hover:border-[#1C1917] px-2 py-1"
+              className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition-all rounded-lg border border-transparent hover:border-border px-2 py-1"
             >
               <ArrowLeft className="size-3.5" /> Thư viện bài viết
             </Link>
@@ -108,7 +108,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             {canEdit(user, article) && (
               <Link
                 href={`/articles/${article.id}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 transition-all rounded-xs border-2 border-[#1C1917] px-3 py-1 shadow-neo-sm"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 transition-all rounded-lg border border-border px-3 py-1 shadow-sm"
               >
                 <Pencil className="size-3" /> Sửa bài viết
               </Link>
@@ -117,37 +117,37 @@ export default async function ArticleDetailPage({ params }: Props) {
         </div>
 
         {/* Tiêu đề & Metadata bài viết */}
-        <header className="space-y-4 rounded-xs border-2 border-[#1C1917] bg-white p-5 sm:p-7 shadow-neo dark:bg-card">
+        <header className="space-y-4 rounded-lg border border-border bg-card p-5 sm:p-7 shadow-card">
           <div className="flex flex-wrap items-center gap-2">
             {article.category && (
-              <span className="inline-flex items-center rounded-xs border border-[#1C1917] bg-primary px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-primary-foreground shadow-neo-sm">
+              <span className="inline-flex items-center rounded-lg border border-border bg-primary px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-sm">
                 {article.category.name}
               </span>
             )}
             {article.pinned && (
-              <span className="inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-amber-300 px-2 py-0.5 text-xs font-black uppercase text-stone-900 shadow-neo-sm">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-amber-300 px-2 py-0.5 text-xs font-bold uppercase text-foreground shadow-sm">
                 <Sparkles className="size-3" /> Nổi bật
               </span>
             )}
             {article.visibility !== "PUBLIC" && (
-              <span className="inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-stone-100 px-2 py-0.5 text-xs font-bold text-stone-800 shadow-neo-sm dark:bg-stone-800 dark:text-stone-200">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted px-2 py-0.5 text-xs font-bold text-foreground shadow-sm">
                 <Lock className="size-3" />
                 {VISIBILITY_LABELS[article.visibility as Visibility]}
               </span>
             )}
           </div>
 
-          <h1 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-[1.15]">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-[1.15]">
             {article.title}
           </h1>
 
           {article.summary && (
-            <div className="rounded-xs border-l-4 border-primary bg-[#FAF7F0] p-3 text-xs sm:text-sm font-medium text-stone-700 leading-relaxed dark:bg-[#22170F] dark:text-stone-300">
+            <div className="rounded-lg border-l-4 border-primary bg-muted/40 p-3 text-xs sm:text-sm font-medium text-foreground leading-relaxed dark:bg-card">
               {article.summary}
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t-2 border-[#1C1917] text-xs text-muted-foreground dark:border-stone-800">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-border text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5 font-bold text-foreground">
               <UserIcon className="size-3.5 text-primary" />
               {article.author.displayName || article.author.username}
@@ -173,7 +173,7 @@ export default async function ArticleDetailPage({ params }: Props) {
 
         {/* Ảnh bìa bài viết nếu có */}
         {article.coverImage && (
-          <div className="overflow-hidden rounded-xs border-2 border-[#1C1917] bg-stone-100 shadow-neo dark:bg-stone-900">
+          <div className="overflow-hidden rounded-lg border border-border bg-muted shadow-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`/api/anh-bai-viet/${article.coverImage}`}
@@ -184,7 +184,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         )}
 
         {/* Nội dung chi tiết bài viết */}
-        <div className="rounded-xs border-2 border-[#1C1917] bg-white p-6 sm:p-8 md:p-10 shadow-neo dark:bg-card">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8 md:p-10 shadow-card">
           <ArticleContent content={article.content} format={article.format} />
         </div>
 
@@ -194,12 +194,12 @@ export default async function ArticleDetailPage({ params }: Props) {
             {nextPrev.prev ? (
               <Link
                 href={`/bai-viet/${nextPrev.prev.slug}`}
-                className="group flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo-sm hover:shadow-neo hover:bg-[#FAF7F0] dark:bg-card dark:hover:bg-[#22170F] transition-all"
+                className="group flex flex-col justify-between rounded-lg border border-border bg-card p-4 shadow-sm hover:shadow-glow hover:bg-muted/60 dark:hover:bg-muted transition-all"
               >
-                <div className="flex items-center gap-1 text-xs font-black uppercase tracking-wider text-muted-foreground group-hover:text-primary">
+                <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-primary">
                   <ArrowLeft className="size-3" /> Bài trước
                 </div>
-                <div className="mt-1 font-editorial font-bold text-sm text-foreground group-hover:text-primary line-clamp-2">
+                <div className="mt-1 font-display font-bold text-sm text-foreground group-hover:text-primary line-clamp-2">
                   {nextPrev.prev.title}
                 </div>
               </Link>
@@ -208,12 +208,12 @@ export default async function ArticleDetailPage({ params }: Props) {
             {nextPrev.next ? (
               <Link
                 href={`/bai-viet/${nextPrev.next.slug}`}
-                className="group flex flex-col justify-between text-right rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo-sm hover:shadow-neo hover:bg-[#FAF7F0] dark:bg-card dark:hover:bg-[#22170F] transition-all"
+                className="group flex flex-col justify-between text-right rounded-lg border border-border bg-card p-4 shadow-sm hover:shadow-glow hover:bg-muted/60 dark:hover:bg-muted transition-all"
               >
-                <div className="flex items-center justify-end gap-1 text-xs font-black uppercase tracking-wider text-muted-foreground group-hover:text-primary">
+                <div className="flex items-center justify-end gap-1 text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-primary">
                   Bài tiếp theo <ArrowRight className="size-3" />
                 </div>
-                <div className="mt-1 font-editorial font-bold text-sm text-foreground group-hover:text-primary line-clamp-2">
+                <div className="mt-1 font-display font-bold text-sm text-foreground group-hover:text-primary line-clamp-2">
                   {nextPrev.next.title}
                 </div>
               </Link>

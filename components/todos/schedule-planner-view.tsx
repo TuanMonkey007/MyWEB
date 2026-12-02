@@ -174,20 +174,20 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
   return (
     <div className="space-y-5">
       {/* ── BANNER HEADER THỜI GIAN BIỂU & LỊCH TRÌNH ── */}
-      <div className="rounded-xs border-2 border-[#1C1917] bg-white p-5 sm:p-6 shadow-neo dark:bg-card">
+      <div className="rounded-lg border border-border bg-card p-5 sm:p-6 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm">
+              <span className="icon-tile size-8 tile-violet">
                 <CalendarClock className="size-4.5" />
               </span>
-              <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                 Thời gian biểu &amp; Lịch trình
               </h1>
             </div>
             <p className="mt-1.5 text-xs sm:text-sm font-semibold text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>Mỗi ngày có lịch trình &amp; ghi chú công việc riêng biệt, hỗ trợ xem theo dòng thời gian, tuần, tháng và năm.</span>
-              <span className="inline-flex items-center gap-1.5 rounded-xs border border-[#1C1917] bg-[#FDF1EA] px-2 py-0.5 text-xs font-black text-primary shadow-neo-sm dark:bg-[#2C1F15]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-accent px-2 py-0.5 text-xs font-bold text-primary shadow-sm dark:bg-muted">
                 <Clock className="size-3 text-primary animate-pulse" />
                 Hôm nay: {DAYS_OF_WEEK.find((d) => d.day === todayDow)?.full} ({formatDateVN(today)}) &bull; {currentTimeStr}
               </span>
@@ -196,14 +196,14 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Chuyển đổi 5 chế độ xem */}
-            <div className="flex rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-0.5 shadow-neo-sm dark:bg-[#22170F] overflow-x-auto max-w-full">
+            <div className="flex rounded-lg border border-border bg-muted/40 p-0.5 shadow-sm dark:bg-card overflow-x-auto max-w-full">
               <button
                 type="button"
                 onClick={() => setViewMode("timeline")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
+                  "cursor-pointer rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
                   viewMode === "timeline"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -213,9 +213,9 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 type="button"
                 onClick={() => setViewMode("grid")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
+                  "cursor-pointer rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
                   viewMode === "grid"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -225,9 +225,9 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 type="button"
                 onClick={() => setViewMode("month")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
+                  "cursor-pointer rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
                   viewMode === "month"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -237,9 +237,9 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 type="button"
                 onClick={() => setViewMode("year")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
+                  "cursor-pointer rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
                   viewMode === "year"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -249,9 +249,9 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 type="button"
                 onClick={() => setViewMode("list")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
+                  "cursor-pointer rounded-lg px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap",
                   viewMode === "list"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -266,7 +266,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 size="sm"
                 onClick={handleSeedSample}
                 disabled={seeding || !canCreate}
-                className="text-xs gap-1.5 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+                className="text-xs gap-1.5 border border-border shadow-sm hover:shadow-glow"
               >
                 <RotateCcw className="size-3.5 text-primary" />
                 {seeding ? "Đang nạp..." : "Nạp lịch mẫu"}
@@ -286,7 +286,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                   initialDayOfWeek: currentDow,
                 })
               }
-              className="text-xs gap-1.5 shadow-neo-sm hover:shadow-neo"
+              className="text-xs gap-1.5 shadow-sm hover:shadow-glow"
             >
               <Plus className="size-3.5" /> Thêm lịch trình
             </Button>
@@ -294,14 +294,14 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
         </div>
 
         {/* Thống kê nhanh */}
-        <div className="mt-4 pt-3.5 border-t-2 border-[#1C1917] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="mt-4 pt-3.5 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <span className="font-bold text-foreground">
-              Tổng số khung lịch đã lưu: <b className="text-primary font-black font-mono">{items.length}</b>
+              Tổng số khung lịch đã lưu: <b className="text-primary font-bold font-mono">{items.length}</b>
             </span>
             <span className="text-muted-foreground">&bull;</span>
             <span className="font-bold text-foreground">
-              Hôm nay ({formatDateVN(today)}): <b className="text-emerald-600 font-black font-mono">{todayItems.length} hoạt động</b>
+              Hôm nay ({formatDateVN(today)}): <b className="text-success font-bold font-mono">{todayItems.length} hoạt động</b>
             </span>
           </div>
 
@@ -327,13 +327,13 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
       {viewMode === "timeline" && (
         <div className="space-y-4">
           {/* Thanh điều hướng ngày: Hôm trước - Hôm nay - Hôm sau & Datepicker */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 shadow-card">
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={goToPrevDay}
-                className="h-8 border-2 border-[#1C1917] shadow-neo-sm font-bold gap-1 text-xs"
+                className="h-8 border border-border shadow-sm font-bold gap-1 text-xs"
               >
                 <ChevronLeft className="size-3.5" /> Hôm trước
               </Button>
@@ -342,8 +342,8 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 size="sm"
                 onClick={goToToday}
                 className={cn(
-                  "h-8 border-2 border-[#1C1917] shadow-neo-sm font-black text-xs",
-                  currentDateStr === todayISO ? "bg-primary text-primary-foreground" : "bg-white dark:bg-card"
+                  "h-8 border border-border shadow-sm font-bold text-xs",
+                  currentDateStr === todayISO ? "bg-primary text-primary-foreground" : "bg-card"
                 )}
               >
                 Hôm nay
@@ -352,7 +352,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 variant="outline"
                 size="sm"
                 onClick={goToNextDay}
-                className="h-8 border-2 border-[#1C1917] shadow-neo-sm font-bold gap-1 text-xs"
+                className="h-8 border border-border shadow-sm font-bold gap-1 text-xs"
               >
                 Hôm sau <ChevronRight className="size-3.5" />
               </Button>
@@ -365,13 +365,13 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 type="date"
                 value={currentDateStr}
                 onChange={(e) => e.target.value && setCurrentDateStr(e.target.value)}
-                className="h-8 w-40 text-xs font-mono font-bold bg-[#FAF7F0] dark:bg-[#1E1712] border-[#1C1917]"
+                className="h-8 w-40 text-xs font-mono font-bold bg-muted/40 dark:bg-card border-border"
               />
             </div>
           </div>
 
           {/* Dải 7 ngày của tuần chứa ngày đang xem (kèm ngày tháng thực tế) */}
-          <div className="grid grid-cols-7 gap-1.5 sm:gap-2 rounded-xs border-2 border-[#1C1917] bg-white p-2 sm:p-2.5 shadow-neo dark:bg-card">
+          <div className="grid grid-cols-7 gap-1.5 sm:gap-2 rounded-lg border border-border bg-card p-2 sm:p-2.5 shadow-card">
             {weekOfCurrentDate.map((w) => {
               const count = items.filter((it) => isItemForDate(it, w.dateStr, w.dayOfWeek)).length;
               const isSelected = w.dateStr === currentDateStr;
@@ -383,16 +383,16 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                   type="button"
                   onClick={() => setCurrentDateStr(w.dateStr)}
                   className={cn(
-                    "cursor-pointer rounded-xs border-2 py-2 sm:py-2.5 text-center transition-all",
+                    "cursor-pointer rounded-lg border py-2 sm:py-2.5 text-center transition-all",
                     isSelected
-                      ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm font-black"
-                      : "border-transparent bg-[#FAF7F0] text-foreground hover:border-[#1C1917] dark:bg-[#22170F]"
+                      ? "border-border bg-primary text-primary-foreground shadow-sm font-bold"
+                      : "border-transparent bg-muted/40 text-foreground hover:border-border dark:bg-card"
                   )}
                 >
                   <div className="text-xs sm:text-sm font-bold flex items-center justify-center gap-1">
                     <span>{w.dayShort}</span>
                     {isToday && (
-                      <span className="size-2 rounded-full bg-amber-400 ring-1 ring-[#1C1917]" title="Hôm nay" />
+                      <span className="size-2 rounded-full bg-amber-400 ring-1 ring-border" title="Hôm nay" />
                     )}
                   </div>
                   <div className="text-xs font-mono mt-0.5 font-semibold opacity-95">
@@ -407,13 +407,13 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
           </div>
 
           {/* Dòng thời gian chi tiết của ngày đang chọn */}
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-5 sm:p-7 shadow-neo dark:bg-card">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#1C1917] pb-3 mb-6">
+          <div className="rounded-lg border border-border bg-card p-5 sm:p-7 shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3 mb-6">
               <div>
-                <h2 className="font-editorial text-xl sm:text-2xl font-bold uppercase text-foreground flex items-center gap-2">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
                   <span>{currentDayInfo?.full}, ngày {formatDateVN(currentDateObj)}</span>
                   {currentDateStr === todayISO && (
-                    <span className="rounded-xs border border-[#1C1917] bg-amber-400 px-2 py-0.5 text-xs font-black text-stone-900 shadow-neo-sm">
+                    <span className="rounded-lg border border-border bg-amber-400 px-2 py-0.5 text-xs font-bold text-foreground shadow-sm">
                       HÔM NAY
                     </span>
                   )}
@@ -435,7 +435,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                       initialDayOfWeek: currentDow,
                     })
                   }
-                  className="text-xs gap-1 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+                  className="text-xs gap-1 border border-border shadow-sm hover:shadow-glow"
                 >
                   <Plus className="size-3.5 text-primary" /> Thêm lịch ngày {formatDateVN(currentDateObj)}
                 </Button>
@@ -443,9 +443,9 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
             </div>
 
             {currentDayItems.length === 0 ? (
-              <div className="rounded-xs border-2 border-dashed border-[#1C1917] py-16 text-center text-muted-foreground space-y-2">
+              <div className="rounded-lg border border-dashed border-border py-16 text-center text-muted-foreground space-y-2">
                 <Calendar className="size-8 mx-auto text-muted-foreground/60" />
-                <p className="font-editorial text-base font-bold text-foreground">
+                <p className="font-display text-base font-bold text-foreground">
                   Chưa có lịch trình ghi chú cho ngày {formatDateVN(currentDateObj)}
                 </p>
                 <p className="text-xs text-muted-foreground">
@@ -469,7 +469,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 )}
               </div>
             ) : (
-              <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#1C1917]/25 dark:before:bg-stone-700">
+              <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-border dark:before:bg-muted">
                 {currentDayItems.map((item) => {
                   const cfg = COLOR_CONFIGS[item.color] || COLOR_CONFIGS.orange;
 
@@ -484,35 +484,35 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                     <div key={item.id} className="relative group">
                       <div
                         className={cn(
-                          "absolute -left-6 sm:-left-8 top-3 flex size-4 sm:size-5 items-center justify-center rounded-full border-2 border-[#1C1917] shadow-neo-sm transition-all",
+                          "absolute -left-6 sm:-left-8 top-3 flex size-4 sm:size-5 items-center justify-center rounded-full border border-border shadow-sm transition-all",
                           isCurrentTimeSlot
                             ? "bg-red-500 ring-4 ring-red-400/40 animate-pulse"
                             : cfg.badgeBg
                         )}
                       >
-                        <span className="size-1 rounded-full bg-white" />
+                        <span className="size-1 rounded-full bg-card" />
                       </div>
 
                       <div
                         onClick={canEdit ? () => setDialogState({ open: true, item, initialDateStr: currentDateStr }) : undefined}
                         className={cn(
-                          "rounded-xs border-2 p-4 shadow-neo-sm transition-all text-left",
+                          "rounded-lg border p-4 shadow-sm transition-all text-left",
                           cfg.border,
                           cfg.bgClass,
-                          isCurrentTimeSlot && "ring-2 ring-red-500 shadow-neo",
-                          canEdit && "cursor-pointer hover:shadow-neo hover:-translate-y-0.5 active:translate-y-0"
+                          isCurrentTimeSlot && "ring-2 ring-red-500 shadow-card",
+                          canEdit && "cursor-pointer hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0"
                         )}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-black text-foreground">
+                            <span className="inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold text-foreground">
                               <Clock className="size-3.5 text-primary" />
                               {item.startTime ? `${item.startTime} – ${item.endTime || ""}` : "Cả buổi"}
                             </span>
 
                             <span
                               className={cn(
-                                "rounded-xs border border-[#1C1917] px-2 py-0.2 text-xs font-black uppercase shadow-neo-sm",
+                                "rounded-lg border border-border px-2 py-0.2 text-xs font-bold uppercase shadow-sm",
                                 cfg.badgeBg,
                                 cfg.badgeText
                               )}
@@ -525,31 +525,31 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                             </span>
 
                             {item.isRecurring && (
-                              <span className="inline-flex items-center gap-0.5 text-xs font-bold text-muted-foreground bg-white/70 dark:bg-card px-1.5 py-0.2 rounded-xs border border-[#1C1917]/30">
+                              <span className="inline-flex items-center gap-0.5 text-xs font-bold text-muted-foreground bg-white/70 dark:bg-card px-1.5 py-0.2 rounded-lg border border-border">
                                 <Repeat className="size-2.5" /> Lặp lại
                               </span>
                             )}
                           </div>
 
                           {isCurrentTimeSlot && (
-                            <span className="inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-red-500 px-2 py-0.5 text-xs font-black text-white shadow-neo-sm animate-pulse">
+                            <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-red-500 px-2 py-0.5 text-xs font-bold text-white shadow-sm animate-pulse">
                               <Sparkles className="size-3" /> ĐANG DIỄN RA
                             </span>
                           )}
                         </div>
 
-                        <h3 className="font-editorial text-base sm:text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                        <h3 className="font-display text-base sm:text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
                           {item.subject}
                         </h3>
 
                         {item.note && (
-                          <p className="mt-1.5 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-medium">
+                          <p className="mt-1.5 text-xs sm:text-sm text-foreground leading-relaxed font-medium">
                             {item.note}
                           </p>
                         )}
 
                         {item.location && (
-                          <div className="mt-3 pt-2 border-t border-[#1C1917]/15 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                          <div className="mt-3 pt-2 border-t border-border flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
                             <MapPin className="size-3.5 text-primary shrink-0" />
                             <span>{item.location}</span>
                           </div>
@@ -568,13 +568,13 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
       {viewMode === "grid" && (
         <div className="space-y-4">
           {/* Thanh điều hướng Tuần */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-3 shadow-card">
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={goToPrevWeek}
-                className="h-8 border-2 border-[#1C1917] shadow-neo-sm font-bold gap-1 text-xs"
+                className="h-8 border border-border shadow-sm font-bold gap-1 text-xs"
               >
                 <ChevronLeft className="size-3.5" /> Tuần trước
               </Button>
@@ -582,7 +582,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 variant="outline"
                 size="sm"
                 onClick={goToCurrentWeek}
-                className="h-8 border-2 border-[#1C1917] shadow-neo-sm font-bold text-xs"
+                className="h-8 border border-border shadow-sm font-bold text-xs"
               >
                 Tuần này
               </Button>
@@ -590,13 +590,13 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                 variant="outline"
                 size="sm"
                 onClick={goToNextWeek}
-                className="h-8 border-2 border-[#1C1917] shadow-neo-sm font-bold gap-1 text-xs"
+                className="h-8 border border-border shadow-sm font-bold gap-1 text-xs"
               >
                 Tuần sau <ChevronRight className="size-3.5" />
               </Button>
             </div>
 
-            <div className="font-editorial text-sm sm:text-base font-black text-foreground">
+            <div className="font-display text-sm sm:text-base font-bold text-foreground">
               Tuần: {formatDateVN(currentWeekStart)} – {formatDateVN(new Date(currentWeekStart.getTime() + 6 * 86400000))}
             </div>
           </div>
@@ -614,19 +614,19 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                   <div
                     key={w.dateStr}
                     className={cn(
-                      "flex flex-col rounded-xs border-2 bg-white shadow-neo transition-all dark:bg-card",
+                      "flex flex-col rounded-lg border bg-card shadow-card transition-all",
                       isToday
-                        ? "border-primary ring-2 ring-primary/40 dark:border-primary"
-                        : "border-[#1C1917]"
+                        ? "border-primary ring-2 ring-primary/40"
+                        : "border-border"
                     )}
                   >
                     {/* Header ngày */}
                     <div
                       className={cn(
-                        "flex items-center justify-between border-b-2 border-[#1C1917] px-3 py-2 text-xs font-black uppercase tracking-wider",
+                        "flex items-center justify-between border-b border-border px-3 py-2 text-xs font-bold uppercase tracking-wider",
                         isToday
                           ? "bg-primary text-primary-foreground"
-                          : "bg-[#F5EFEB] text-foreground dark:bg-[#22170F]"
+                          : "bg-muted text-foreground dark:bg-card"
                       )}
                     >
                       <div className="flex flex-col">
@@ -634,7 +634,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                         <span className="text-xs font-mono opacity-85">{w.date.getDate()}/{w.date.getMonth() + 1}</span>
                       </div>
                       {isToday ? (
-                        <span className="rounded-xs bg-[#1C1917] px-1 py-0.2 text-xs font-black text-amber-300">
+                        <span className="rounded-lg bg-[#0A0E27] px-1 py-0.2 text-xs font-bold text-amber-300">
                           HÔM NAY
                         </span>
                       ) : (
@@ -643,7 +643,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                     </div>
 
                     {/* Danh sách các khối lịch trình riêng của ngày */}
-                    <div className="flex-1 space-y-2 p-2 min-h-[420px] bg-[#FAF7F0]/40 dark:bg-transparent">
+                    <div className="flex-1 space-y-2 p-2 min-h-[420px] bg-muted/40 dark:bg-transparent">
                       {dayItems.length === 0 ? (
                         <div className="flex h-36 flex-col items-center justify-center text-center text-xs text-muted-foreground/60">
                           <span className="text-xs">Không có lịch</span>
@@ -684,7 +684,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
 
                     {/* Nút thêm nhanh dưới chân cột */}
                     {canCreate && (
-                      <div className="border-t border-border/60 p-1.5 text-center bg-white dark:bg-card">
+                      <div className="border-t border-border/60 p-1.5 text-center bg-card">
                         <button
                           type="button"
                           onClick={() =>
@@ -695,7 +695,7 @@ export function SchedulePlannerView({ items: initialItems }: { items: TimetableI
                               initialDayOfWeek: w.dayOfWeek,
                             })
                           }
-                          className="w-full rounded-xs py-1 text-xs font-bold text-muted-foreground hover:bg-[#FAF7F0] hover:text-primary transition-all dark:hover:bg-[#22170F]"
+                          className="w-full rounded-lg py-1 text-xs font-bold text-muted-foreground hover:bg-muted/60 hover:text-primary transition-all dark:hover:bg-muted"
                         >
                           + Thêm lịch
                         </button>
@@ -866,11 +866,11 @@ function MonthCalendarView({
   }
 
   return (
-    <div className="rounded-xs border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card overflow-hidden">
+    <div className="rounded-lg border border-border bg-card shadow-card overflow-hidden">
       {/* Header điều hướng Tháng */}
-      <div className="border-b-2 border-[#1C1917] bg-[#F5EFEB] px-5 py-3.5 dark:bg-[#22170F] flex flex-wrap items-center justify-between gap-3">
+      <div className="border-b border-border bg-muted px-5 py-3.5 dark:bg-card flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h2 className="font-editorial text-xl sm:text-2xl font-bold uppercase tracking-tight text-foreground flex items-center gap-2">
+          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <CalendarDays className="size-5 text-primary" />
             Tháng {month + 1}, {year}
           </h2>
@@ -878,7 +878,7 @@ function MonthCalendarView({
             variant="outline"
             size="sm"
             onClick={onCurrentMonth}
-            className="h-7 text-xs border border-[#1C1917] shadow-neo-sm font-bold"
+            className="h-7 text-xs border border-border shadow-sm font-bold"
           >
             Tháng này
           </Button>
@@ -889,7 +889,7 @@ function MonthCalendarView({
             variant="outline"
             size="icon"
             onClick={onPrevMonth}
-            className="size-8 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+            className="size-8 border border-border shadow-sm hover:shadow-glow"
             title="Tháng trước"
           >
             <ChevronLeft className="size-4" />
@@ -898,7 +898,7 @@ function MonthCalendarView({
             variant="outline"
             size="icon"
             onClick={onNextMonth}
-            className="size-8 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+            className="size-8 border border-border shadow-sm hover:shadow-glow"
             title="Tháng sau"
           >
             <ChevronRight className="size-4" />
@@ -907,9 +907,9 @@ function MonthCalendarView({
       </div>
 
       {/* Lưới các cột thứ trong tuần */}
-      <div className="grid grid-cols-7 border-b-2 border-[#1C1917] bg-[#FAF7F0] text-center text-xs font-black uppercase text-foreground dark:bg-[#1A120B]">
+      <div className="grid grid-cols-7 border-b border-border bg-muted/40 text-center text-xs font-bold uppercase text-foreground dark:bg-[#1A120B]">
         {DAYS_OF_WEEK.map((d) => (
-          <div key={d.day} className="py-2.5 border-r border-[#1C1917]/20 last:border-r-0">
+          <div key={d.day} className="py-2.5 border-r border-border last:border-r-0">
             <span className="hidden sm:inline">{d.full}</span>
             <span className="sm:hidden">{d.short}</span>
           </div>
@@ -917,7 +917,7 @@ function MonthCalendarView({
       </div>
 
       {/* Lưới các ô ngày trong tháng */}
-      <div className="grid grid-cols-7 divide-x divide-y divide-[#1C1917]/20">
+      <div className="grid grid-cols-7 divide-x divide-y divide-border">
         {cells.map((cell) => {
           // Lọc đúng các item của riêng ngày cell.dateStr
           const dayItems = items.filter((it) => isItemForDate(it, cell.dateStr, cell.dayOfWeek));
@@ -928,8 +928,8 @@ function MonthCalendarView({
               className={cn(
                 "group relative min-h-[105px] sm:min-h-[130px] p-1.5 sm:p-2 flex flex-col justify-between transition-colors",
                 cell.isCurrentMonth
-                  ? "bg-white dark:bg-card hover:bg-[#FAF7F0]/60 dark:hover:bg-[#22170F]/50"
-                  : "bg-stone-50/70 text-muted-foreground/50 dark:bg-stone-900/30",
+                  ? "bg-card hover:bg-muted/60 dark:hover:bg-muted/50"
+                  : "bg-muted/70 text-muted-foreground/50 dark:bg-muted/30",
                 cell.isToday && "ring-2 ring-primary ring-inset bg-primary/5 dark:bg-primary/10"
               )}
             >
@@ -938,9 +938,9 @@ function MonthCalendarView({
                 <span
                   onClick={() => onSelectDate(cell.dateStr)}
                   className={cn(
-                    "flex size-6 sm:size-7 items-center justify-center rounded-xs text-xs font-bold transition-all",
+                    "flex size-6 sm:size-7 items-center justify-center rounded-lg text-xs font-bold transition-all",
                     cell.isToday
-                      ? "border border-[#1C1917] bg-primary font-black text-white shadow-neo-sm"
+                      ? "border border-border bg-primary font-bold text-white shadow-sm"
                       : cell.isCurrentMonth
                       ? "text-foreground font-mono cursor-pointer hover:bg-muted"
                       : "text-muted-foreground/40 font-mono"
@@ -972,7 +972,7 @@ function MonthCalendarView({
                         if (canEdit) onEditItem(item, cell.dateStr);
                       }}
                       className={cn(
-                        "cursor-pointer truncate rounded-xs border px-1.5 py-0.5 text-xs font-bold transition-all hover:scale-[1.02]",
+                        "cursor-pointer truncate rounded-lg border px-1.5 py-0.5 text-xs font-bold transition-all hover:scale-[1.02]",
                         cfg.tagBg,
                         cfg.border
                       )}
@@ -999,7 +999,7 @@ function MonthCalendarView({
                 <button
                   type="button"
                   onClick={() => onAddForDate(cell.dateStr, cell.dayOfWeek)}
-                  className="w-full rounded-xs py-0.5 text-xs font-bold text-muted-foreground/0 group-hover:text-primary group-hover:bg-[#FAF7F0] dark:group-hover:bg-[#22170F] transition-all text-center"
+                  className="w-full rounded-lg py-0.5 text-xs font-bold text-muted-foreground/0 group-hover:text-primary group-hover:bg-muted/60 dark:group-hover:bg-muted transition-all text-center"
                 >
                   + Thêm lịch
                 </button>
@@ -1037,9 +1037,9 @@ function YearCalendarView({
   return (
     <div className="space-y-4">
       {/* Header điều hướng Năm */}
-      <div className="rounded-xs border-2 border-[#1C1917] bg-white p-4 sm:p-5 shadow-neo dark:bg-card flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-lg border border-border bg-card p-4 sm:p-5 shadow-card flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h2 className="font-editorial text-xl sm:text-3xl font-bold uppercase tracking-tight text-foreground flex items-center gap-2">
+          <h2 className="font-display text-xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <CalendarRange className="size-6 text-primary" />
             Năm {viewYear}
           </h2>
@@ -1047,7 +1047,7 @@ function YearCalendarView({
             variant="outline"
             size="sm"
             onClick={onCurrentYear}
-            className="h-7 text-xs border border-[#1C1917] shadow-neo-sm font-bold"
+            className="h-7 text-xs border border-border shadow-sm font-bold"
           >
             Năm nay
           </Button>
@@ -1058,7 +1058,7 @@ function YearCalendarView({
             variant="outline"
             size="icon"
             onClick={onPrevYear}
-            className="size-8 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+            className="size-8 border border-border shadow-sm hover:shadow-glow"
             title="Năm trước"
           >
             <ChevronLeft className="size-4" />
@@ -1067,7 +1067,7 @@ function YearCalendarView({
             variant="outline"
             size="icon"
             onClick={onNextYear}
-            className="size-8 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+            className="size-8 border border-border shadow-sm hover:shadow-glow"
             title="Năm sau"
           >
             <ChevronRight className="size-4" />
@@ -1085,14 +1085,14 @@ function YearCalendarView({
           return (
             <div
               key={mIndex}
-              className="rounded-xs border-2 border-[#1C1917] bg-white p-3.5 shadow-neo transition-all hover:border-primary dark:bg-card"
+              className="rounded-lg border border-border bg-card p-3.5 shadow-card transition-all hover:border-primary"
             >
               {/* Header Tháng */}
-              <div className="flex items-center justify-between border-b border-[#1C1917]/20 pb-2 mb-2">
+              <div className="flex items-center justify-between border-b border-border pb-2 mb-2">
                 <button
                   type="button"
                   onClick={() => onSelectMonth(mIndex)}
-                  className="font-editorial text-sm font-bold uppercase text-foreground hover:text-primary transition-colors flex items-center gap-1"
+                  className="font-display text-sm font-bold text-foreground hover:text-primary transition-colors flex items-center gap-1"
                 >
                   <span>Tháng {mIndex + 1}</span>
                   <span className="text-xs text-muted-foreground font-sans font-normal">&rarr;</span>
@@ -1111,7 +1111,7 @@ function YearCalendarView({
                 <span>T5</span>
                 <span>T6</span>
                 <span>T7</span>
-                <span className="text-primary font-black">CN</span>
+                <span className="text-primary font-bold">CN</span>
               </div>
 
               {/* Lưới các ngày trong tháng */}
@@ -1134,14 +1134,14 @@ function YearCalendarView({
                       type="button"
                       onClick={() => onSelectDate(dateStr)}
                       className={cn(
-                        "group relative flex flex-col items-center justify-center rounded-xs py-1 transition-all",
+                        "group relative flex flex-col items-center justify-center rounded-lg py-1 transition-all",
                         isToday
-                          ? "bg-primary font-black text-white shadow-neo-sm"
-                          : "hover:bg-[#FAF7F0] dark:hover:bg-[#22170F]"
+                          ? "bg-primary font-bold text-white shadow-sm"
+                          : "hover:bg-muted/60 dark:hover:bg-muted"
                       )}
                       title={`Ngày ${d}/${mIndex + 1}/${viewYear}: ${dayItemsCount} hoạt động`}
                     >
-                      <span className={cn("text-xs font-mono", isToday ? "font-black" : "text-foreground")}>
+                      <span className={cn("text-xs font-mono", isToday ? "font-bold" : "text-foreground")}>
                         {d}
                       </span>
                       {dayItemsCount > 0 && !isToday && (
@@ -1189,9 +1189,9 @@ function ListView({
   const sortedDateKeys = Object.keys(groupedByDate).sort();
 
   return (
-    <div className="rounded-xs border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card overflow-hidden space-y-4 p-4 sm:p-6">
-      <div className="border-b-2 border-[#1C1917] pb-3">
-        <h3 className="font-editorial text-lg sm:text-xl font-bold uppercase tracking-wider text-foreground">
+    <div className="rounded-lg border border-border bg-card shadow-card overflow-hidden space-y-4 p-4 sm:p-6">
+      <div className="border-b border-border pb-3">
+        <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
           Toàn bộ lịch trình &amp; ghi chú ({items.length} hoạt động)
         </h3>
       </div>
@@ -1215,7 +1215,7 @@ function ListView({
             return (
               <div key={dateKey} className="space-y-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-xs border-2 border-[#1C1917] bg-primary px-2.5 py-0.5 text-xs font-black text-primary-foreground shadow-neo-sm">
+                  <span className="rounded-lg border border-border bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground shadow-sm">
                     {headerLabel}
                   </span>
                   <span className="text-xs font-bold text-muted-foreground font-mono">
@@ -1239,9 +1239,9 @@ function ListView({
 
           {/* Nhóm lịch lặp lại hàng tuần nếu có */}
           {recurringItems.length > 0 && (
-            <div className="pt-4 border-t-2 border-dashed border-[#1C1917]/20 space-y-2.5">
+            <div className="pt-4 border-t border-dashed border-border space-y-2.5">
               <div className="flex items-center gap-2">
-                <span className="rounded-xs border-2 border-[#1C1917] bg-stone-800 text-white px-2.5 py-0.5 text-xs font-black shadow-neo-sm">
+                <span className="rounded-lg border border-border bg-slate-800 text-white px-2.5 py-0.5 text-xs font-bold shadow-sm">
                   Lặp lại cố định các tuần
                 </span>
                 <span className="text-xs font-bold text-muted-foreground font-mono">
@@ -1283,28 +1283,28 @@ function ScheduleCard({
     <div
       onClick={canEdit ? onClick : undefined}
       className={cn(
-        "group relative flex flex-col justify-between rounded-xs border-2 p-3 shadow-neo-sm transition-all text-left",
+        "group relative flex flex-col justify-between rounded-lg border p-3 shadow-sm transition-all text-left",
         cfg.border,
         cfg.bgClass,
-        canEdit && "cursor-pointer hover:shadow-neo hover:-translate-y-0.5 active:translate-y-0"
+        canEdit && "cursor-pointer hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0"
       )}
     >
       <div>
         <div className="flex items-center justify-between gap-1 mb-1.5">
-          <span className="flex items-center gap-1 text-xs font-black font-mono text-foreground">
+          <span className="flex items-center gap-1 text-xs font-bold font-mono text-foreground">
             <Clock className="size-3 text-primary shrink-0" />
             {item.startTime ? `${item.startTime} - ${item.endTime || ""}` : "Cả buổi"}
           </span>
 
           <div className="flex items-center gap-1">
             {item.isRecurring && (
-              <span className="text-xs font-black uppercase rounded-xs bg-white/80 dark:bg-card px-1 py-0.2 border border-[#1C1917]/20 text-muted-foreground" title="Lặp lại hàng tuần">
+              <span className="text-xs font-bold uppercase rounded-lg bg-white/80 dark:bg-card px-1 py-0.2 border border-border text-muted-foreground" title="Lặp lại hàng tuần">
                 <Repeat className="size-2.5 inline" />
               </span>
             )}
             <span
               className={cn(
-                "rounded-xs border border-[#1C1917] px-1.5 py-0.2 text-xs font-black uppercase shadow-neo-sm",
+                "rounded-lg border border-border px-1.5 py-0.2 text-xs font-bold uppercase shadow-sm",
                 cfg.badgeBg,
                 cfg.badgeText
               )}
@@ -1314,7 +1314,7 @@ function ScheduleCard({
           </div>
         </div>
 
-        <h4 className="font-editorial text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+        <h4 className="font-display text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors">
           {item.subject}
         </h4>
 
@@ -1326,7 +1326,7 @@ function ScheduleCard({
       </div>
 
       {item.location && (
-        <div className="mt-2.5 pt-1.5 border-t border-[#1C1917]/15 flex items-center gap-1 text-xs font-semibold text-muted-foreground truncate">
+        <div className="mt-2.5 pt-1.5 border-t border-border flex items-center gap-1 text-xs font-semibold text-muted-foreground truncate">
           <MapPin className="size-3 text-primary shrink-0" />
           <span className="truncate">{item.location}</span>
         </div>

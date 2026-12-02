@@ -106,7 +106,7 @@ export function MailConfigCard({ config }: { config: MailConfigView }) {
       <CardContent className="space-y-4">
         {config.broken.length > 0 && (
           <div className="flex items-start gap-2 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-red-600" />
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" />
             <span>
               Không giải mã được:{" "}
               <b>{config.broken.map((f) => FIELD_META[f as MailField].label).join(", ")}</b>.

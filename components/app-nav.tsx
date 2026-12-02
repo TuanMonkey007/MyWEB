@@ -36,14 +36,17 @@ type NavItem = {
   label: string;
   icon: typeof Wallet;
   exact?: boolean;
+  /** Màu ô biểu tượng (lớp tile-*), mặc định theo module */
+  tone?: string;
 };
 
-type ModuleGroup = { id: string; label: string; items: NavItem[] };
+type ModuleGroup = { id: string; label: string; tone: string; items: NavItem[] };
 
 const MODULES: ModuleGroup[] = [
   {
     id: "finance",
     label: "Tài chính cá nhân",
+    tone: "tile-emerald",
     items: [
       { href: "/finance", label: "Tổng quan", icon: LayoutDashboard, exact: true },
       { href: "/finance/wallets", label: "Ví tiền", icon: Wallet },
@@ -53,6 +56,7 @@ const MODULES: ModuleGroup[] = [
   {
     id: "procurement",
     label: "Đề xuất mua hàng",
+    tone: "tile-orange",
     items: [
       { href: "/procurement", label: "Ngân sách", icon: PiggyBank, exact: true },
       { href: "/procurement/proposals", label: "Đề xuất", icon: FileText },
@@ -62,6 +66,7 @@ const MODULES: ModuleGroup[] = [
   {
     id: "todos",
     label: "Công việc",
+    tone: "tile-violet",
     items: [
       { href: "/todos", label: "Việc cần làm", icon: ClipboardList, exact: true },
       { href: "/todos/schedule", label: "Thời gian biểu", icon: CalendarClock },
@@ -70,43 +75,50 @@ const MODULES: ModuleGroup[] = [
   {
     id: "drive",
     label: "Kho file",
+    tone: "tile-blue",
     items: [{ href: "/drive", label: "Tất cả file", icon: HardDrive }],
   },
   {
     id: "faceid",
     label: "Lọc dữ liệu FaceID",
+    tone: "tile-pink",
     items: [{ href: "/faceid", label: "Xử lý dữ liệu", icon: ScanFace }],
   },
   {
     id: "passwords",
     label: "Kho mật khẩu",
+    tone: "tile-amber",
     items: [{ href: "/passwords", label: "Mật khẩu", icon: KeyRound }],
   },
   {
     id: "dms",
     label: "DMS",
+    tone: "tile-cyan",
     items: [{ href: "/dms", label: "Chuyển tuyến NPP", icon: ArrowRightLeft }],
   },
   {
     id: "mailtest",
     label: "Test Mail Relay",
+    tone: "tile-red",
     items: [{ href: "/mailtest", label: "Gửi mail thử", icon: Mail }],
   },
   {
     id: "articles",
     label: "Bài hướng dẫn",
+    tone: "tile-indigo",
     items: [{ href: "/articles", label: "Quản lý bài viết", icon: BookOpen }],
   },
   {
     id: "dmsimei",
     label: "Reset IMEI DMS",
+    tone: "tile-slate",
     items: [{ href: "/dms-imei", label: "Reset IMEI", icon: Smartphone }],
   },
 ];
 
 const adminItems: NavItem[] = [
-  { href: "/access", label: "Phân quyền", icon: ShieldCheck },
-  { href: "/settings", label: "Cài đặt", icon: Settings },
+  { href: "/access", label: "Phân quyền", icon: ShieldCheck, tone: "tile-sky" },
+  { href: "/settings", label: "Cài đặt", icon: Settings, tone: "tile-slate" },
 ];
 
 type NavProps = {
@@ -140,7 +152,7 @@ function currentModule(pathname: string, mods: ModuleGroup[]): ModuleGroup | nul
   );
 }
 
-function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
+function SidebarLink({ item, pathname, tone }: { item: NavItem; pathname: string; tone?: string }) {
   const Icon = item.icon;
   const active = isActive(pathname, item);
   return (
@@ -148,13 +160,22 @@ function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group flex min-h-9 items-center gap-3 rounded-xs px-3 py-2 text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring cursor-pointer",
+        "group relative flex min-h-10 items-center gap-3 rounded-xl border px-2 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring cursor-pointer",
         active
-          ? "border-2 border-[#1C1917] bg-primary font-bold text-primary-foreground shadow-neo-sm dark:border-white/80"
-          : "border-2 border-transparent font-bold text-stone-700 hover:border-[#1C1917] hover:bg-white hover:text-[#1C1917] hover:shadow-neo-sm dark:text-stone-300 dark:hover:border-white/80 dark:hover:bg-card dark:hover:text-white"
+          ? "border-primary/30 bg-primary/10 font-semibold text-foreground shadow-glow before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-primary"
+          : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
       )}
     >
-      <Icon className={cn("size-4 shrink-0", active ? "text-primary-foreground" : "text-stone-600 group-hover:text-[#1C1917] dark:text-stone-400 dark:group-hover:text-white")} />
+      <span
+        aria-hidden
+        className={cn(
+          "icon-tile tile-shine-hover size-7 transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none",
+          item.tone ?? tone ?? "tile-blue",
+          !active && "opacity-85 group-hover:opacity-100"
+        )}
+      >
+        <Icon className="size-4" />
+      </span>
       <span className="truncate">{item.label}</span>
     </Link>
   );
@@ -172,22 +193,22 @@ export function AppSidebar({
   const mods = visibleModules(allowedModules, moduleOrder);
 
   return (
-    <aside className="hidden w-64 shrink-0 select-none flex-col border-r-2 border-[#1C1917] bg-[#F5EFEB] text-foreground dark:border-stone-800 dark:bg-[#140D07] md:flex">
+    <aside className="hidden w-64 shrink-0 select-none flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground backdrop-blur-md md:flex">
       <nav aria-label="Điều hướng chính" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
         {mods.map((mod) => (
           <div key={mod.id} className="mt-3 space-y-1 first:mt-0">
-            <div className="px-3 pb-0.5 text-xs font-black uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/80">
               {mod.label}
             </div>
             {mod.items.map((item) => (
-              <SidebarLink key={item.href} item={item} pathname={pathname} />
+              <SidebarLink key={item.href} item={item} pathname={pathname} tone={mod.tone} />
             ))}
           </div>
         ))}
 
         {isAdmin && (
-          <div className="mt-4 space-y-1 border-t-2 border-[#1C1917] pt-4 dark:border-stone-800">
-            <div className="px-3 pb-0.5 text-xs font-black uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <div className="mt-4 space-y-1 border-t border-border pt-4">
+            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/80">
               Quản trị
             </div>
             {adminItems.map((item) => (
@@ -211,7 +232,7 @@ export function AppBottomNav({
 
   return (
     <>
-      <nav aria-label="Điều hướng nhanh" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-sidebar-border bg-sidebar/95 shadow-[0_-4px_16px_rgba(16,24,40,0.08)] backdrop-blur md:hidden">
+      <nav aria-label="Điều hướng nhanh" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-sidebar-border bg-sidebar shadow-[0_-8px_24px_rgba(0,0,0,0.12)] backdrop-blur-md md:hidden">
         {(mod?.items ?? []).map((item) => {
           const Icon = item.icon;
           const active = isActive(pathname, item);
@@ -221,7 +242,7 @@ export function AppBottomNav({
               href={item.href}
               className={cn(
                 "flex min-h-15 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring",
-                active ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-muted-foreground hover:text-sidebar-accent-foreground"
+                active ? "text-primary font-semibold" : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Icon className="size-4" />
@@ -241,7 +262,7 @@ export function AppBottomNav({
       </nav>
 
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent side="bottom" className="max-h-[80dvh] overflow-y-auto rounded-t-lg p-4">
+        <SheetContent side="bottom" className="max-h-[80dvh] overflow-y-auto rounded-t-2xl p-4">
           <SheetHeader className="pb-3 border-b border-border">
             <SheetTitle className="text-base font-bold text-foreground">Tất cả module</SheetTitle>
           </SheetHeader>
@@ -261,13 +282,15 @@ export function AppBottomNav({
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
                         className={cn(
-                          "flex min-h-22 flex-col items-center justify-center gap-1.5 rounded-md border p-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "flex min-h-22 flex-col items-center justify-center gap-1.5 rounded-xl border p-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           active
                             ? "border-primary/30 bg-primary/10 text-primary"
                             : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
                         )}
                       >
-                        <Icon className="size-5" />
+                        <span aria-hidden className={cn("icon-tile tile-shine size-10", item.tone ?? m.tone)}>
+                          <Icon className="size-5" />
+                        </span>
                         <span className="truncate text-center">{item.label}</span>
                       </Link>
                     );

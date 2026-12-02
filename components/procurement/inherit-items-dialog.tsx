@@ -240,7 +240,7 @@ function InheritDialog({
         </DialogHeader>
 
         {loadError ? (
-          <p className="rounded-sm border-2 border-destructive p-4 text-sm font-semibold text-destructive">
+          <p className="rounded-xl border border-destructive p-4 text-sm font-semibold text-destructive">
             {loadError}
           </p>
         ) : sources === null ? (
@@ -280,7 +280,7 @@ function InheritDialog({
               <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-muted-foreground">
                 <input
                   type="checkbox"
-                  className="size-3.5 accent-[#F25C2B]"
+                  className="size-3.5 accent-primary"
                   checked={showPending}
                   onChange={(e) => setShowPending(e.target.checked)}
                 />
@@ -288,7 +288,7 @@ function InheritDialog({
               </label>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-auto rounded-sm border-2 border-[#1C1917]">
+            <div className="min-h-0 flex-1 overflow-auto rounded-xl border border-border">
               {visible.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 py-12 text-center text-sm font-semibold text-muted-foreground">
                   {pendingHidden > 0 && !query.trim() ? (
@@ -304,13 +304,13 @@ function InheritDialog({
                 </div>
               ) : (
                 <table className="w-full text-xs">
-                  <thead className="sticky top-0 z-10 bg-[#F5EFEB] dark:bg-[#2C1F15]">
-                    <tr className="border-b-2 border-[#1C1917] text-left font-black uppercase tracking-wider">
+                  <thead className="sticky top-0 z-10 bg-muted">
+                    <tr className="border-b border-border text-left font-bold uppercase tracking-wider">
                       <th className="w-9 px-2.5 py-2">
                         <input
                           type="checkbox"
                           aria-label="Chọn tất cả"
-                          className="size-3.5 accent-[#F25C2B]"
+                          className="size-3.5 accent-primary"
                           checked={allVisiblePicked}
                           onChange={toggleAll}
                         />
@@ -330,14 +330,14 @@ function InheritDialog({
                           key={it.id}
                           className={cn(
                             "align-top transition-colors",
-                            pick ? "bg-[#FDF1EA] dark:bg-[#2C1F15]" : "hover:bg-muted/40"
+                            pick ? "bg-accent dark:bg-muted" : "hover:bg-muted/40"
                           )}
                         >
                           <td className="px-2.5 py-2">
                             <input
                               type="checkbox"
                               aria-label={`Chọn ${it.name}`}
-                              className="mt-0.5 size-3.5 accent-[#F25C2B]"
+                              className="mt-0.5 size-3.5 accent-primary"
                               checked={!!pick}
                               onChange={(e) => toggle(it, e.target.checked)}
                             />
@@ -356,7 +356,7 @@ function InheritDialog({
                               )}
                               {it.unit && <span>ĐVT {it.unit}</span>}
                               {it.alreadyInTarget && (
-                                <span className="font-bold text-[#E65100]">Đã có trong đợt này</span>
+                                <span className="font-bold text-warning">Đã có trong đợt này</span>
                               )}
                             </div>
                             {it.specs && (
@@ -422,7 +422,7 @@ function InheritDialog({
               </p>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#1C1917] pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
               <div className="text-sm font-semibold">
                 Đã chọn <b>{pickedIds.length}</b> mặt hàng · Tổng{" "}
                 <b className="tabular-nums">{formatVND(total)}</b>

@@ -194,10 +194,10 @@ export function VaultApp() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2.5 font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
-            <ShieldCheck className="size-6 text-[#F25C2B]" /> Kho mật khẩu
+          <h1 className="flex items-center gap-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <ShieldCheck className="size-6 text-primary" /> Kho mật khẩu
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
             {entries.length} mục · Mã hóa đầu-cuối AES-GCM, tự khóa sau 5 phút
@@ -241,7 +241,7 @@ export function VaultApp() {
         <div className="space-y-4">
           {[...grouped.entries()].map(([cat, list]) => (
             <div key={cat}>
-              <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <h2 className="mb-1.5 text-xs font-semibold tracking-wide text-muted-foreground">
                 {cat} ({list.length})
               </h2>
               <div className="divide-y divide-border/60 rounded-lg border border-border bg-card shadow-xs">
@@ -432,7 +432,7 @@ function SetupScreen({
       <Card>
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-emerald-500/10">
-            <LockKeyhole className="size-6 text-emerald-600" />
+            <LockKeyhole className="size-6 text-success" />
           </div>
           <CardTitle>Tạo mật khẩu chủ</CardTitle>
         </CardHeader>
@@ -490,7 +490,7 @@ function UnlockScreen({
       <Card>
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-emerald-500/10">
-            <ShieldCheck className="size-6 text-emerald-600" />
+            <ShieldCheck className="size-6 text-success" />
           </div>
           <CardTitle>Kho mật khẩu đang khóa</CardTitle>
         </CardHeader>

@@ -176,7 +176,7 @@ function AnhView({ node, updateAttributes, selected, editor }: NodeViewProps) {
               aria-label={`Kéo để đổi kích thước ảnh (đang ${rong ?? 100}%). Dùng phím mũi tên trái/phải để chỉnh.`}
               onPointerDown={batDauKeo}
               onKeyDown={phimKeo}
-              className="absolute -bottom-1.5 -right-1.5 z-10 size-4 cursor-nwse-resize rounded-full border-2 border-background bg-primary shadow"
+              className="absolute -bottom-1.5 -right-1.5 z-10 size-4 cursor-nwse-resize rounded-full border border-background bg-primary shadow"
             />
 
             {dangKeo !== null && (

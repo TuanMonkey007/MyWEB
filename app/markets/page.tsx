@@ -11,14 +11,14 @@ export default async function MarketsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col gap-2 border-b-2 border-[#1C1917] pb-4 dark:border-stone-800">
+      <div className="flex flex-col gap-2 border-b border-border pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm">
+            <div className="icon-tile size-9 tile-amber">
               <TrendingUp className="size-5" />
             </div>
             <div>
-              <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                 Thị Trường Tài Chính
               </h1>
               <p className="text-xs font-semibold text-muted-foreground">
@@ -28,7 +28,7 @@ export default async function MarketsPage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs font-bold">
-            <span className="rounded-xs border border-primary/30 bg-primary/10 px-2.5 py-1 text-primary shadow-neo-sm">
+            <span className="rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-primary shadow-sm">
               <Sparkles className="mr-1 inline-block size-3.5" />
               Công khai 24/7
             </span>

@@ -115,17 +115,17 @@ function SheetBody({ target }: { target: FundTarget }) {
 
   return (
     <>
-      <SheetHeader className="border-b-2 border-[#1C1917] bg-[#FAF7F0] p-5 pr-12 dark:bg-[#22170F]">
+      <SheetHeader className="border-b border-border bg-muted/40 p-5 pr-12 dark:bg-card">
         <SheetDescription className="text-xs font-bold uppercase tracking-wider">
           {target.subtitle}
         </SheetDescription>
-        <SheetTitle className="font-editorial text-xl font-bold leading-snug">
+        <SheetTitle className="font-display text-xl font-bold leading-snug">
           {target.title}
         </SheetTitle>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <Stat label="Tổng quỹ" value={target.total} />
           <Stat label="Đã chi" value={target.spent} cls="text-primary" />
-          <Stat label="Chờ mua" value={target.pending} cls="text-[#E65100]" />
+          <Stat label="Chờ mua" value={target.pending} cls="text-warning" />
           <Stat
             label="Còn lại"
             value={target.remaining}
@@ -140,7 +140,7 @@ function SheetBody({ target }: { target: FundTarget }) {
 
       <div className="flex-1 overflow-y-auto p-4 sm:p-5">
         {error ? (
-          <p className="rounded-sm border-2 border-destructive p-4 text-sm font-semibold text-destructive">
+          <p className="rounded-xl border border-destructive p-4 text-sm font-semibold text-destructive">
             {error}
           </p>
         ) : items === null ? (
@@ -157,7 +157,7 @@ function SheetBody({ target }: { target: FundTarget }) {
               <label className="flex w-fit cursor-pointer items-center gap-2 text-xs font-semibold text-muted-foreground">
                 <input
                   type="checkbox"
-                  className="size-3.5 accent-[#F25C2B]"
+                  className="size-3.5 accent-primary"
                   checked={showCancelled}
                   onChange={(e) => setShowCancelled(e.target.checked)}
                 />
@@ -178,14 +178,14 @@ function SheetBody({ target }: { target: FundTarget }) {
               return (
                 <section
                   key={proposal.id}
-                  className="overflow-hidden rounded-sm border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card"
+                  className="overflow-hidden rounded-xl border border-border bg-card shadow-card"
                 >
                   <Link
                     href={`/procurement/proposals/${proposal.id}`}
-                    className="group flex items-center justify-between gap-3 border-b-2 border-[#1C1917] bg-[#F5EFEB] px-3.5 py-2 hover:bg-[#EDE3DB] dark:bg-[#2C1F15] dark:hover:bg-[#3A2A1D]"
+                    className="group flex items-center justify-between gap-3 border-b border-border bg-muted px-3.5 py-2 hover:bg-muted dark:hover:bg-[#3A2A1D]"
                   >
                     <div className="min-w-0">
-                      <div className="text-sm font-black">
+                      <div className="text-sm font-bold">
                         Đợt {proposal.number}
                         <span className="font-semibold text-muted-foreground">
                           {" "}
@@ -198,7 +198,7 @@ function SheetBody({ target }: { target: FundTarget }) {
                         </div>
                       )}
                     </div>
-                    <div className="flex shrink-0 items-center gap-2 text-sm font-black tabular-nums">
+                    <div className="flex shrink-0 items-center gap-2 text-sm font-bold tabular-nums">
                       {formatVND(sum)}
                       <ExternalLink className="size-3.5 text-muted-foreground group-hover:text-foreground" />
                     </div>
@@ -273,11 +273,11 @@ function Stat({
   cls?: string;
 }) {
   return (
-    <div className="rounded-sm border-2 border-[#1C1917] bg-white px-2.5 py-1.5 dark:bg-card">
-      <div className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+    <div className="rounded-xl border border-border bg-card px-2.5 py-1.5">
+      <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
         {label}
       </div>
-      <div className={cn("text-sm font-black tabular-nums", cls)}>
+      <div className={cn("text-sm font-bold tabular-nums", cls)}>
         {formatVND(value)}
       </div>
     </div>

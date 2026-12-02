@@ -35,15 +35,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#FAF7F0] dark:bg-[#18110B] text-foreground">
-      <header className="border-b-2 border-[#1C1917] bg-[#FAF7F0] dark:bg-[#1E140C] shadow-neo-sm">
+    <div className="flex min-h-dvh flex-col bg-muted/40 dark:bg-background text-foreground">
+      <header className="border-b border-border bg-muted/40 dark:bg-card shadow-sm">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex size-8 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-[#F25C2B] text-xs font-black tracking-wide text-white shadow-neo-sm">
+            <div className="icon-tile size-9 tile-brand text-[11px] font-bold tracking-wide">
               HNF
             </div>
             <div>
-              <span className="block font-editorial text-sm font-bold tracking-tight text-foreground sm:text-base">
+              <span className="block font-display text-sm font-bold tracking-tight text-foreground sm:text-base">
                 HỮU NGHỊ FOOD
               </span>
               <p className="hidden text-xs font-semibold text-muted-foreground sm:block">Cổng quản trị DMS & dữ liệu tập trung</p>
@@ -51,7 +51,7 @@ export default function LoginPage() {
           </div>
           <Link
             href="/"
-            className="inline-flex min-h-8 items-center gap-1 rounded-xs border-2 border-[#1C1917] bg-white px-2.5 text-xs font-bold text-[#1C1917] shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all dark:bg-card dark:text-foreground"
+            className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-border bg-card px-2.5 text-xs font-bold text-foreground shadow-sm transition-all"
           >
             <ArrowLeft className="size-3.5" /> Trang chủ
           </Link>
@@ -59,12 +59,12 @@ export default function LoginPage() {
       </header>
 
       <div className="flex flex-1 items-center justify-center p-4">
-        <div className="w-full max-w-md space-y-6 rounded-sm border-2 border-[#1C1917] bg-white p-6 sm:p-8 shadow-neo-lg dark:bg-card">
+        <div className="w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-6 sm:p-8 shadow-card-lg">
           <div className="text-center space-y-2">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-[#F25C2B] text-white shadow-neo-sm">
+            <div className="mx-auto icon-tile size-12 tile-brand">
               <ShieldCheck className="size-6" />
             </div>
-            <h1 className="font-editorial text-2xl font-bold uppercase tracking-tight text-foreground">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
               Đăng nhập hệ thống
             </h1>
             <p className="text-xs font-medium leading-relaxed text-muted-foreground">
@@ -111,7 +111,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="mt-2 flex h-11 w-full cursor-pointer items-center justify-center rounded-xs border-2 border-[#1C1917] bg-[#F25C2B] text-xs font-black uppercase tracking-widest text-white shadow-neo hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all disabled:opacity-50"
+              className="mt-2 flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border border-border bg-primary text-xs font-bold uppercase tracking-widest text-white shadow-card hover:shadow-glow transition-all disabled:opacity-50"
               disabled={loading || !username || !password}
             >
               {loading ? (
@@ -128,7 +128,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="border-t-2 border-[#1C1917] pt-4 text-center text-xs font-bold text-muted-foreground dark:border-stone-800">
+          <div className="border-t border-border pt-4 text-center text-xs font-bold text-muted-foreground">
             Hữu Nghị Food • Phòng DMS & CNTT
           </div>
         </div>

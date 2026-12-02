@@ -46,7 +46,7 @@ export function ArticleThumbnail({
     return (
       <div
         className={cn(
-          "relative overflow-hidden rounded-xs border-2 border-[#1C1917] bg-stone-100 shadow-neo-sm transition-all group-hover:shadow-neo dark:bg-stone-900",
+          "relative overflow-hidden rounded-lg border border-border bg-muted shadow-sm transition-all group-hover:shadow-glow",
           aspectClass,
           className
         )}
@@ -62,14 +62,14 @@ export function ArticleThumbnail({
 
         {/* Huy hiệu Video nhỏ góc trên nếu là video */}
         {isVideoGuide && (
-          <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-xs border border-[#1C1917] bg-[#1C1917]/85 px-1.5 py-0.5 text-xs font-black text-white shadow-neo-sm backdrop-blur-xs">
+          <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-lg border border-border bg-black/70 px-1.5 py-0.5 text-xs font-bold text-white shadow-sm backdrop-blur-xs">
             <PlayCircle className="size-3 text-red-500 fill-white" />
             <span>VIDEO</span>
           </div>
         )}
 
         {categoryName && (
-          <div className="absolute top-2 left-2 rounded-xs border border-[#1C1917] bg-white/95 px-1.5 py-0.5 text-xs font-black uppercase tracking-wider text-primary shadow-neo-sm backdrop-blur-xs dark:bg-card">
+          <div className="absolute top-2 left-2 rounded-lg border border-border bg-white/95 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary shadow-sm backdrop-blur-xs dark:bg-card">
             {categoryName}
           </div>
         )}
@@ -83,10 +83,10 @@ export function ArticleThumbnail({
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between overflow-hidden rounded-xs border-2 border-[#1C1917] p-3 shadow-neo-sm transition-all group-hover:shadow-neo",
+        "relative flex flex-col justify-between overflow-hidden rounded-lg border border-border p-3 shadow-sm transition-all group-hover:shadow-glow",
         isDMS
-          ? "bg-gradient-to-br from-[#FAF7F0] via-[#FDF1EA] to-[#F3ECE2] dark:from-[#22170F] dark:to-[#2C1F15]"
-          : "bg-gradient-to-br from-[#FAF7F0] to-[#EAE4D8] dark:from-[#1E1712] dark:to-[#271E16]",
+          ? "bg-gradient-to-br from-muted via-muted to-muted dark:from-card"
+          : "bg-gradient-to-br from-muted to-muted dark:from-card",
         aspectClass,
         className
       )}
@@ -96,31 +96,31 @@ export function ArticleThumbnail({
         className="pointer-events-none absolute inset-0 opacity-15"
         style={{
           backgroundImage:
-            "radial-gradient(#1C1917 1px, transparent 1px), radial-gradient(#1C1917 1px, transparent 1px)",
+            "radial-gradient(#1C1917 1px, transparent 1px), 1px)",
           backgroundSize: "16px 16px",
           backgroundPosition: "0 0, 8px 8px",
         }}
       />
 
       {/* Dải sọc trang trí góc trên */}
-      <div className="absolute -right-8 -top-8 size-20 rotate-12 rounded-xs border-2 border-[#1C1917] bg-primary/20" />
+      <div className="absolute -right-8 -top-8 size-20 rotate-12 rounded-lg border border-border bg-primary/20" />
 
       {/* Top Header của Thumbnail */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="rounded-xs border border-[#1C1917] bg-white px-2 py-0.5 text-xs font-black uppercase tracking-wider text-primary shadow-neo-sm dark:bg-card">
+        <span className="rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary shadow-sm">
           {categoryName || "HNF DOCS"}
         </span>
 
         {isVideoGuide ? (
-          <div className="flex size-7 items-center justify-center rounded-xs border border-[#1C1917] bg-red-500 text-white shadow-neo-sm">
+          <div className="icon-tile size-7 tile-red">
             <Video className="size-3.5" />
           </div>
         ) : isDMS ? (
-          <div className="flex size-7 items-center justify-center rounded-xs border border-[#1C1917] bg-emerald-600 text-white shadow-neo-sm">
+          <div className="icon-tile size-7 tile-emerald">
             <FileSpreadsheet className="size-3.5" />
           </div>
         ) : (
-          <div className="flex size-7 items-center justify-center rounded-xs border border-[#1C1917] bg-amber-400 text-stone-900 shadow-neo-sm">
+          <div className="icon-tile size-7 tile-amber">
             <BookOpen className="size-3.5" />
           </div>
         )}
@@ -128,13 +128,13 @@ export function ArticleThumbnail({
 
       {/* Center Icon hoặc Chữ ký hiệu */}
       <div className="relative z-10 my-auto text-center">
-        <div className="font-editorial text-xl sm:text-2xl font-black uppercase tracking-tight text-foreground/90 line-clamp-2 leading-none">
+        <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground/90 line-clamp-2 leading-none">
           {title.slice(0, 36)}
         </div>
       </div>
 
       {/* Bottom Footer của Thumbnail */}
-      <div className="relative z-10 flex items-center justify-between text-xs font-black uppercase tracking-widest text-muted-foreground border-t border-[#1C1917]/20 pt-1.5">
+      <div className="relative z-10 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-muted-foreground border-t border-border pt-1.5">
         <span className="flex items-center gap-1">
           <Sparkles className="size-2.5 text-primary" /> HNF DATA &bull; DMS
         </span>

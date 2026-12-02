@@ -251,9 +251,9 @@ export function MailRelay({
                 }`}
               >
                 {a.ok ? (
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
                 ) : (
-                  <XCircle className="mt-0.5 size-4 shrink-0 text-red-600" />
+                  <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-medium">

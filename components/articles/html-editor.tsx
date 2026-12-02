@@ -94,11 +94,11 @@ export function HtmlEditor({
   }
 
   return (
-    <div className="overflow-hidden rounded-xs border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card">
+    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
       {/* HTML Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b-2 border-[#1C1917] bg-[#F5EFEB] p-2 dark:bg-[#1E140C] dark:border-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-border bg-muted p-2 dark:bg-card">
         <div className="flex flex-wrap items-center gap-1">
-          <span className="mr-1.5 inline-flex items-center gap-1 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-primary">
+          <span className="mr-1.5 inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
             <FileCode className="size-3.5" /> Thẻ nhanh:
           </span>
 
@@ -106,7 +106,7 @@ export function HtmlEditor({
             type="button"
             title="Thẻ H2"
             onClick={() => insertSnippet("<h2>", "</h2>", "Tiêu đề mục")}
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <Heading2 className="size-3 text-primary" /> H2
           </button>
@@ -115,7 +115,7 @@ export function HtmlEditor({
             type="button"
             title="Thẻ H3"
             onClick={() => insertSnippet("<h3>", "</h3>", "Tiêu đề phụ")}
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             H3
           </button>
@@ -124,7 +124,7 @@ export function HtmlEditor({
             type="button"
             title="Đoạn văn"
             onClick={() => insertSnippet("<p>", "</p>", "Nội dung đoạn văn…")}
-            className="rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             &lt;p&gt;
           </button>
@@ -133,7 +133,7 @@ export function HtmlEditor({
             type="button"
             title="Trích dẫn"
             onClick={() => insertSnippet("<blockquote>\n  <p>", "</p>\n</blockquote>", "Trích dẫn lưu ý quan trọng…")}
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <Quote className="size-3 text-primary" /> Quote
           </button>
@@ -142,7 +142,7 @@ export function HtmlEditor({
             type="button"
             title="Danh sách"
             onClick={() => insertSnippet("<ul>\n  <li>", "</li>\n  <li>Mục 2</li>\n</ul>", "Mục 1")}
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <List className="size-3 text-primary" /> List
           </button>
@@ -151,7 +151,7 @@ export function HtmlEditor({
             type="button"
             title="Khối lệnh Code"
             onClick={() => insertSnippet('<pre><code class="language-bash">\n', "\n</code></pre>", "# Lệnh chạy thử nghiệm")}
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <Code2 className="size-3 text-primary" /> Code
           </button>
@@ -161,10 +161,10 @@ export function HtmlEditor({
             title="Bảng"
             onClick={() =>
               insertSnippet(
-                '<table class="w-full border-collapse border-2 border-stone-800 my-4">\n  <thead>\n    <tr class="bg-stone-200">\n      <th class="border border-stone-800 p-2">Cột 1</th>\n      <th class="border border-stone-800 p-2">Cột 2</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td class="border border-stone-800 p-2">Dữ liệu 1</td>\n      <td class="border border-stone-800 p-2">Dữ liệu 2</td>\n    </tr>\n  </tbody>\n</table>\n'
+                '<table class="w-full border-collapse border border-border my-4">\n  <thead>\n    <tr class="bg-muted">\n      <th class="border border-border p-2">Cột 1</th>\n      <th class="border border-border p-2">Cột 2</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td class="border border-border p-2">Dữ liệu 1</td>\n      <td class="border border-border p-2">Dữ liệu 2</td>\n    </tr>\n  </tbody>\n</table>\n'
               )
             }
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <TableIcon className="size-3 text-primary" /> Table
           </button>
@@ -174,12 +174,12 @@ export function HtmlEditor({
             title="Chèn Video (MP4 / Link Drive)"
             onClick={() =>
               insertSnippet(
-                '<div class="my-4 overflow-hidden rounded-xs border-2 border-[#1C1917] bg-black shadow-neo">\n  <video controls playsinline webkit-playsinline preload="metadata" class="w-full h-auto block">\n    <source src="',
+                '<div class="my-4 overflow-hidden rounded-lg border border-border bg-black shadow-card">\n  <video controls playsinline webkit-playsinline preload="metadata" class="w-full h-auto block">\n    <source src="',
                 '" type="video/mp4">\n    Trình duyệt không hỗ trợ phát video này.\n  </video>\n</div>',
                 "URL_VIDEO_HOAC_LINK_DRIVE"
               )
             }
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2 py-1 text-xs font-bold text-primary shadow-neo-sm hover:bg-[#FDF1EA] dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-primary shadow-sm hover:bg-accent"
           >
             <Video className="size-3 text-primary" /> Video MP4
           </button>
@@ -189,12 +189,12 @@ export function HtmlEditor({
             title="Hộp thông báo Callout"
             onClick={() =>
               insertSnippet(
-                '<div class="my-4 rounded-xs border-2 border-[#1C1917] bg-[#FDF1EA] p-4 shadow-neo-sm">\n  <strong class="text-primary font-bold">Lưu ý:</strong>\n  <p class="mt-1 text-sm text-stone-800">',
+                '<div class="my-4 rounded-lg border border-border bg-accent p-4 shadow-sm">\n  <strong class="text-primary font-bold">Lưu ý:</strong>\n  <p class="mt-1 text-sm text-foreground">',
                 "</p>\n</div>",
                 "Nội dung cần đặc biệt chú ý…"
               )
             }
-            className="rounded-xs border border-[#1C1917] bg-[#FDF1EA] px-2 py-1 text-xs font-bold text-primary shadow-neo-sm hover:bg-[#FBE5D8]"
+            className="rounded-lg border border-border bg-accent px-2 py-1 text-xs font-bold text-primary shadow-sm hover:bg-accent"
           >
             Callout Box
           </button>
@@ -205,7 +205,7 @@ export function HtmlEditor({
             type="button"
             onClick={formatHtml}
             title="Tự động thụt lề mã HTML"
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <Wand2 className="size-3.5 text-primary" /> Thụt lề
           </button>
@@ -214,7 +214,7 @@ export function HtmlEditor({
             type="button"
             onClick={handleCopy}
             title="Sao chép toàn bộ HTML"
-            className="flex items-center gap-1 rounded-xs border border-[#1C1917] bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow-neo-sm hover:bg-muted dark:bg-card"
+            className="flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-bold text-foreground shadow-sm hover:bg-muted"
           >
             <Copy className="size-3.5" /> Copy
           </button>
@@ -223,10 +223,10 @@ export function HtmlEditor({
             type="button"
             onClick={() => setShowPreview(!showPreview)}
             className={cn(
-              "flex items-center gap-1 rounded-xs border border-[#1C1917] px-2.5 py-1 text-xs font-bold transition-all shadow-neo-sm",
+              "flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-bold transition-all shadow-sm",
               showPreview
                 ? "bg-primary text-primary-foreground"
-                : "bg-white text-foreground hover:bg-muted dark:bg-card"
+                : "bg-card text-foreground hover:bg-muted"
             )}
           >
             {showPreview ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
@@ -236,7 +236,7 @@ export function HtmlEditor({
       </div>
 
       {/* Editor & Preview Split */}
-      <div className={cn("grid", showPreview ? "grid-cols-1 lg:grid-cols-2 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#1C1917] dark:divide-stone-800" : "grid-cols-1")}>
+      <div className={cn("grid", showPreview ? "grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border" : "grid-cols-1")}>
         {/* Source Textarea */}
         <div className="relative">
           <textarea
@@ -246,19 +246,19 @@ export function HtmlEditor({
             onKeyDown={handleKeyDown}
             spellCheck={false}
             placeholder="Viết hoặc dán mã HTML ở đây (ví dụ: <h2>Tiêu đề</h2><p>Nội dung...</p>)..."
-            className="min-h-[460px] w-full resize-y bg-[#18110B] p-4 font-mono text-xs sm:text-sm text-[#FAF7F0] outline-none focus:ring-2 focus:ring-primary leading-relaxed selection:bg-primary selection:text-white"
+            className="min-h-[460px] w-full resize-y bg-[#070B20] p-4 font-mono text-xs sm:text-sm text-slate-100 outline-none focus:ring-2 focus:ring-primary leading-relaxed selection:bg-primary selection:text-white"
           />
-          <div className="absolute bottom-2 right-3 rounded bg-black/60 px-2 py-0.5 text-xs font-mono text-stone-400">
+          <div className="absolute bottom-2 right-3 rounded bg-black/60 px-2 py-0.5 text-xs font-mono text-muted-foreground">
             {value.length} ký tự · Hỗ trợ Tab & Phím tắt HTML
           </div>
         </div>
 
         {/* Live Preview Pane */}
         {showPreview && (
-          <div className="min-h-[460px] overflow-y-auto bg-white p-5 dark:bg-card">
+          <div className="min-h-[460px] overflow-y-auto bg-card p-5">
             <div className="mb-3 pb-2 border-b border-border flex items-center justify-between text-xs font-bold text-muted-foreground uppercase tracking-wider">
               <span>Xem trước kết quả render:</span>
-              <span className="text-xs text-emerald-600 font-mono">● Trực tiếp</span>
+              <span className="text-xs text-success font-mono">● Trực tiếp</span>
             </div>
             <div
               className="prose-article"

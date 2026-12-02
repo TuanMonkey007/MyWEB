@@ -49,7 +49,7 @@ function TradingViewTickerTapeComponent() {
   }, [resolvedTheme]);
 
   return (
-    <div className="w-full overflow-hidden rounded-xs border-2 border-[#1C1917] bg-white shadow-neo-sm dark:border-stone-800 dark:bg-card">
+    <div className="w-full overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div ref={containerRef} className="h-[46px] w-full" />
     </div>
   );

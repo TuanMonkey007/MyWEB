@@ -19,8 +19,8 @@ export default async function AccountPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
-        <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Tài khoản của tôi
         </h1>
         <LogoutButton className="md:hidden" />
@@ -30,7 +30,7 @@ export default async function AccountPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-bold">
-              <CircleUser className="size-5 text-[#F25C2B]" /> Thông tin cá nhân
+              <CircleUser className="size-5 text-primary" /> Thông tin cá nhân
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">

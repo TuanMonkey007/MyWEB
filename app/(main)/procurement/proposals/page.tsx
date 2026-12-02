@@ -33,7 +33,7 @@ export default async function ProposalsPage({
 
   if (!selected) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-sm border-2 border-dashed border-[#1C1917] bg-white py-20 text-center shadow-neo dark:bg-card">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-border bg-card py-20 text-center shadow-card">
         <FileText className="size-10 text-muted-foreground" />
         <p className="text-sm font-semibold text-muted-foreground">
           Chưa có năm ngân sách — thiết lập ngân sách trước khi tạo đề xuất.
@@ -57,9 +57,9 @@ export default async function ProposalsPage({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Đợt đề xuất mua hàng
           </h1>
           <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -76,23 +76,23 @@ export default async function ProposalsPage({
       </div>
 
       {proposals.length === 0 ? (
-        <div className="rounded-sm border-2 border-dashed border-[#1C1917] bg-white py-16 text-center text-sm font-semibold text-muted-foreground dark:bg-card">
+        <div className="rounded-xl border border-dashed border-border bg-card py-16 text-center text-sm font-semibold text-muted-foreground">
           Chưa có đợt đề xuất nào trong năm {selected.year}.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-sm border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-card">
           <Table className="border-0 shadow-none">
             <TableHeader>
-              <TableRow className="border-b-2 border-[#1C1917] bg-[#F5EFEB] dark:bg-[#2C1F15]">
-                <TableHead className="w-20 py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">Đợt số</TableHead>
-                <TableHead className="w-28 py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">Ngày</TableHead>
-                <TableHead className="py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">Hạng mục</TableHead>
-                <TableHead className="text-right py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">Tổng đề xuất</TableHead>
-                <TableHead className="text-right py-2.5 px-3.5 border-r-2 border-[#1C1917] text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">Đã chi (VAT)</TableHead>
-                <TableHead className="w-40 py-2.5 px-3.5 text-xs font-black uppercase tracking-wider text-[#1C1917] dark:text-[#FAF7F0]">Tiến độ</TableHead>
+              <TableRow className="border-b border-border bg-muted">
+                <TableHead className="w-20 py-2.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Đợt số</TableHead>
+                <TableHead className="w-28 py-2.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Ngày</TableHead>
+                <TableHead className="py-2.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Hạng mục</TableHead>
+                <TableHead className="text-right py-2.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tổng đề xuất</TableHead>
+                <TableHead className="text-right py-2.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Đã chi (VAT)</TableHead>
+                <TableHead className="w-40 py-2.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tiến độ</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody className="divide-y-2 divide-border/60">
+            <TableBody className="divide-y divide-border/60">
               {proposals.map((p) => {
                 const active = p.items.filter((i) => i.status !== "CANCELLED");
                 const purchased = p.items.filter((i) => i.status === "PURCHASED");
@@ -103,19 +103,19 @@ export default async function ProposalsPage({
                   0
                 );
                 return (
-                  <TableRow key={p.id} className="relative cursor-pointer hover:bg-[#FAF7F0] dark:hover:bg-[#2C1F15] transition-colors">
-                    <TableCell className="font-bold py-2.5 px-3.5 text-xs border-r-2 border-[#1C1917]">
+                  <TableRow key={p.id} className="relative cursor-pointer hover:bg-muted/60 dark:hover:bg-muted transition-colors">
+                    <TableCell className="font-bold py-2.5 px-3.5 text-xs">
                       <Link
                         href={`/procurement/proposals/${p.id}`}
-                        className="after:absolute after:inset-0 text-[#F25C2B] hover:underline font-black"
+                        className="after:absolute after:inset-0 text-primary hover:underline font-bold"
                       >
                         #{p.number}
                       </Link>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-muted-foreground font-semibold py-2.5 px-3.5 text-xs border-r-2 border-[#1C1917]">
+                    <TableCell className="whitespace-nowrap text-muted-foreground font-semibold py-2.5 px-3.5 text-xs">
                       {formatDate(p.proposedAt)}
                     </TableCell>
-                    <TableCell className="py-2.5 px-3.5 text-xs border-r-2 border-[#1C1917]">
+                    <TableCell className="py-2.5 px-3.5 text-xs">
                       <span className="font-bold text-foreground">{p.items.length} hạng mục</span>
                       {p.title && (
                         <span className="text-muted-foreground font-medium"> · {p.title}</span>
@@ -127,10 +127,10 @@ export default async function ProposalsPage({
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums py-2.5 px-3.5 text-xs font-bold text-foreground border-r-2 border-[#1C1917]">
+                    <TableCell className="text-right tabular-nums py-2.5 px-3.5 text-xs font-bold text-foreground">
                       {formatVND(totalProposed)}
                     </TableCell>
-                    <TableCell className="text-right font-black tabular-nums py-2.5 px-3.5 text-xs text-[#F25C2B] border-r-2 border-[#1C1917]">
+                    <TableCell className="text-right font-bold tabular-nums py-2.5 px-3.5 text-xs text-primary">
                       {formatVND(totalActual)}
                     </TableCell>
                     <TableCell className="py-2.5 px-3.5">

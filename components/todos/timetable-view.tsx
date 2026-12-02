@@ -79,20 +79,20 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
   return (
     <div className="space-y-4 pt-6">
       {/* ── HEADER KHỐI THỜI KHÓA BIỂU ── */}
-      <div className="rounded-xs border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:bg-card">
+      <div className="rounded-lg border border-border bg-card p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex size-7 items-center justify-center rounded-xs border border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm">
+              <span className="icon-tile size-7 tile-violet">
                 <CalendarCheck2 className="size-4" />
               </span>
-              <h2 className="font-editorial text-xl sm:text-2xl font-bold uppercase tracking-tight text-foreground">
+              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                 Thời khóa biểu &amp; Lịch tuần
               </h2>
             </div>
             <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground flex items-center gap-2">
               <span>Lịch trình cố định &amp; hoạt động học tập, vận hành lặp lại hàng tuần.</span>
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-xs border border-[#1C1917] bg-[#FDF1EA] px-2 py-0.2 text-xs font-black text-primary shadow-neo-sm dark:bg-[#2C1F15]">
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-border bg-accent px-2 py-0.2 text-xs font-bold text-primary shadow-sm dark:bg-muted">
                 <Sparkles className="size-2.5 text-primary" /> Hôm nay:{" "}
                 {DAYS_OF_WEEK.find((d) => d.day === todayDayOfWeek)?.full}
               </span>
@@ -101,14 +101,14 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Chế độ xem */}
-            <div className="flex rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-0.5 shadow-neo-sm dark:bg-[#22170F]">
+            <div className="flex rounded-lg border border-border bg-muted/40 p-0.5 shadow-sm dark:bg-card">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 py-1 text-xs font-bold transition-all flex items-center gap-1",
+                  "cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition-all flex items-center gap-1",
                   viewMode === "grid"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -118,9 +118,9 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                 type="button"
                 onClick={() => setViewMode("today")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 py-1 text-xs font-bold transition-all flex items-center gap-1",
+                  "cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition-all flex items-center gap-1",
                   viewMode === "today"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -130,9 +130,9 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                 type="button"
                 onClick={() => setViewMode("list")}
                 className={cn(
-                  "cursor-pointer rounded-xs px-2.5 py-1 text-xs font-bold transition-all flex items-center gap-1",
+                  "cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition-all flex items-center gap-1",
                   viewMode === "list"
-                    ? "bg-primary text-primary-foreground shadow-neo-sm font-black"
+                    ? "bg-primary text-primary-foreground shadow-sm font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -147,7 +147,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                 size="sm"
                 onClick={handleSeedSample}
                 disabled={seeding || !canCreate}
-                className="text-xs gap-1 border-2 border-[#1C1917] shadow-neo-sm hover:shadow-neo"
+                className="text-xs gap-1 border border-border shadow-sm hover:shadow-glow"
               >
                 <RotateCcw className="size-3.5 text-primary" />
                 {seeding ? "Đang nạp..." : "Nạp lịch mẫu"}
@@ -166,7 +166,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                   initialDayOfWeek: viewMode === "today" ? selectedDay : todayDayOfWeek,
                 })
               }
-              className="text-xs gap-1 shadow-neo-sm hover:shadow-neo"
+              className="text-xs gap-1 shadow-sm hover:shadow-glow"
             >
               <Plus className="size-3.5" /> Thêm tiết / lịch
             </Button>
@@ -186,25 +186,25 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                 <div
                   key={d.day}
                   className={cn(
-                    "flex flex-col rounded-xs border-2 bg-white shadow-neo transition-all dark:bg-card",
+                    "flex flex-col rounded-lg border bg-card shadow-card transition-all",
                     isToday
-                      ? "border-primary ring-2 ring-primary/40 dark:border-primary"
-                      : "border-[#1C1917]"
+                      ? "border-primary ring-2 ring-primary/40"
+                      : "border-border"
                   )}
                 >
                   {/* Header ngày */}
                   <div
                     className={cn(
-                      "flex items-center justify-between border-b-2 border-[#1C1917] px-3 py-2 text-xs font-black uppercase tracking-wider",
+                      "flex items-center justify-between border-b border-border px-3 py-2 text-xs font-bold uppercase tracking-wider",
                       isToday
                         ? "bg-primary text-primary-foreground"
-                        : "bg-[#F5EFEB] text-foreground dark:bg-[#22170F]"
+                        : "bg-muted text-foreground dark:bg-card"
                     )}
                   >
                     <div className="flex items-center gap-1.5">
                       <span>{d.label}</span>
                       {isToday && (
-                        <span className="rounded-xs bg-[#1C1917] px-1 py-0.2 text-xs font-black text-amber-300">
+                        <span className="rounded-lg bg-[#0A0E27] px-1 py-0.2 text-xs font-bold text-amber-300">
                           HÔM NAY
                         </span>
                       )}
@@ -213,7 +213,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                   </div>
 
                   {/* Danh sách tiết trong ngày */}
-                  <div className="flex-1 space-y-2 p-2 min-h-[380px] bg-[#FAF7F0]/40 dark:bg-transparent">
+                  <div className="flex-1 space-y-2 p-2 min-h-[380px] bg-muted/40 dark:bg-transparent">
                     {dayItems.length === 0 ? (
                       <div className="flex h-36 flex-col items-center justify-center text-center text-xs text-muted-foreground/60">
                         <span className="text-xs">Trống</span>
@@ -247,7 +247,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
 
                   {/* Nút thêm nhanh dưới chân cột */}
                   {canCreate && (
-                    <div className="border-t border-border/60 p-1.5 text-center bg-white dark:bg-card">
+                    <div className="border-t border-border/60 p-1.5 text-center bg-card">
                       <button
                         type="button"
                         onClick={() =>
@@ -257,7 +257,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                             initialDayOfWeek: d.day,
                           })
                         }
-                        className="w-full rounded-xs py-1 text-xs font-bold text-muted-foreground hover:bg-[#FAF7F0] hover:text-primary transition-all dark:hover:bg-[#22170F]"
+                        className="w-full rounded-lg py-1 text-xs font-bold text-muted-foreground hover:bg-muted/60 hover:text-primary transition-all dark:hover:bg-muted"
                       >
                         + Thêm tiết
                       </button>
@@ -274,7 +274,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
       {viewMode === "today" && (
         <div className="space-y-4">
           {/* Thanh chọn ngày trong tuần */}
-          <div className="grid grid-cols-7 gap-1.5 rounded-xs border-2 border-[#1C1917] bg-white p-2 shadow-neo dark:bg-card">
+          <div className="grid grid-cols-7 gap-1.5 rounded-lg border border-border bg-card p-2 shadow-card">
             {DAYS_OF_WEEK.map((d) => {
               const count = (itemsByDay[d.day] || []).length;
               const isCurrent = d.day === selectedDay;
@@ -286,10 +286,10 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                   type="button"
                   onClick={() => setSelectedDay(d.day)}
                   className={cn(
-                    "cursor-pointer rounded-xs border-2 py-2 text-center transition-all",
+                    "cursor-pointer rounded-lg border py-2 text-center transition-all",
                     isCurrent
-                      ? "border-[#1C1917] bg-primary text-primary-foreground shadow-neo-sm font-black"
-                      : "border-transparent bg-[#FAF7F0] text-foreground hover:border-[#1C1917] dark:bg-[#22170F]"
+                      ? "border-border bg-primary text-primary-foreground shadow-sm font-bold"
+                      : "border-transparent bg-muted/40 text-foreground hover:border-border dark:bg-card"
                   )}
                 >
                   <div className="text-xs sm:text-sm font-bold flex items-center justify-center gap-1">
@@ -305,10 +305,10 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
           </div>
 
           {/* Chi tiết các buổi trong ngày được chọn */}
-          <div className="rounded-xs border-2 border-[#1C1917] bg-white p-4 sm:p-6 shadow-neo dark:bg-card space-y-6">
-            <div className="flex items-center justify-between border-b-2 border-[#1C1917] pb-3">
+          <div className="rounded-lg border border-border bg-card p-4 sm:p-6 shadow-card space-y-6">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
-                <h3 className="font-editorial text-lg sm:text-xl font-bold uppercase text-foreground">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
                   Lịch trình {DAYS_OF_WEEK.find((d) => d.day === selectedDay)?.full}
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -343,9 +343,9 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
                 return (
                   <div
                     key={session.id}
-                    className="flex flex-col rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-3 shadow-neo-sm dark:bg-[#1E1712]"
+                    className="flex flex-col rounded-lg border border-border bg-muted/40 p-3 shadow-sm dark:bg-card"
                   >
-                    <div className="flex items-center justify-between border-b border-[#1C1917]/20 pb-2 mb-3">
+                    <div className="flex items-center justify-between border-b border-border pb-2 mb-3">
                       <div className="flex items-center gap-1.5 font-bold text-xs uppercase text-foreground">
                         {session.id === "MORNING" ? (
                           <Sun className="size-4 text-amber-500" />
@@ -387,14 +387,14 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
 
       {/* ── VIEW 3: DANH SÁCH TỔNG HỢP (LIST VIEW) ── */}
       {viewMode === "list" && (
-        <div className="rounded-xs border-2 border-[#1C1917] bg-white shadow-neo dark:bg-card overflow-hidden">
-          <div className="border-b-2 border-[#1C1917] bg-[#F5EFEB] px-4 py-3 dark:bg-[#22170F] flex items-center justify-between">
-            <span className="font-editorial text-sm font-bold uppercase tracking-wider text-foreground">
+        <div className="rounded-lg border border-border bg-card shadow-card overflow-hidden">
+          <div className="border-b border-border bg-muted px-4 py-3 dark:bg-card flex items-center justify-between">
+            <span className="font-display text-sm font-bold text-foreground">
               Toàn bộ thời khóa biểu ({items.length} tiết)
             </span>
           </div>
 
-          <div className="divide-y-2 divide-border/60">
+          <div className="divide-y divide-border/60">
             {DAYS_OF_WEEK.map((d) => {
               const dayItems = itemsByDay[d.day] || [];
               if (dayItems.length === 0) return null;
@@ -402,7 +402,7 @@ export function TimetableView({ items: initialItems }: { items: TimetableItemDTO
               return (
                 <div key={d.day} className="p-4 sm:p-5 space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-xs border-2 border-[#1C1917] bg-primary px-2.5 py-0.5 text-xs font-black text-primary-foreground shadow-neo-sm">
+                    <span className="rounded-lg border border-border bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground shadow-sm">
                       {d.full}
                     </span>
                     <span className="text-xs font-bold text-muted-foreground">
@@ -458,23 +458,23 @@ function TimetableCard({
     <div
       onClick={canEdit ? onClick : undefined}
       className={cn(
-        "group relative flex flex-col justify-between rounded-xs border-2 p-2.5 shadow-neo-sm transition-all text-left",
+        "group relative flex flex-col justify-between rounded-lg border p-2.5 shadow-sm transition-all text-left",
         cfg.border,
         cfg.bgClass,
-        canEdit && "cursor-pointer hover:shadow-neo hover:-translate-y-0.5 active:translate-y-0"
+        canEdit && "cursor-pointer hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0"
       )}
     >
       <div>
         {/* Khung giờ & Buổi */}
         <div className="flex items-center justify-between gap-1 mb-1.5">
-          <span className="flex items-center gap-1 text-xs font-black font-mono text-foreground">
+          <span className="flex items-center gap-1 text-xs font-bold font-mono text-foreground">
             <Clock className="size-3 text-primary shrink-0" />
             {item.startTime ? `${item.startTime} - ${item.endTime || ""}` : "Cả buổi"}
           </span>
 
           <span
             className={cn(
-              "rounded-xs border border-[#1C1917] px-1.5 py-0.2 text-xs font-black uppercase shadow-neo-sm",
+              "rounded-lg border border-border px-1.5 py-0.2 text-xs font-bold uppercase shadow-sm",
               cfg.badgeBg,
               cfg.badgeText
             )}
@@ -484,7 +484,7 @@ function TimetableCard({
         </div>
 
         {/* Tiêu đề môn học / công việc */}
-        <h4 className="font-editorial text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+        <h4 className="font-display text-xs sm:text-sm font-bold text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors">
           {item.subject}
         </h4>
 
@@ -498,7 +498,7 @@ function TimetableCard({
 
       {/* Địa điểm / Phòng */}
       {item.location && (
-        <div className="mt-2 pt-1.5 border-t border-[#1C1917]/15 flex items-center gap-1 text-xs font-semibold text-muted-foreground truncate">
+        <div className="mt-2 pt-1.5 border-t border-border flex items-center gap-1 text-xs font-semibold text-muted-foreground truncate">
           <MapPin className="size-3 text-primary shrink-0" />
           <span className="truncate">{item.location}</span>
         </div>

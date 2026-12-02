@@ -16,11 +16,10 @@ export function ThemeToggle() {
       aria-label="Đổi giao diện sáng hoặc tối"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      {resolvedTheme === "dark" ? (
-        <Sun className="size-4" />
-      ) : (
-        <Moon className="size-4" />
-      )}
+      {/* Hiện icon bằng CSS theo lớp .dark — server không biết chế độ đang dùng,
+          rẽ nhánh theo resolvedTheme khi render sẽ gây lỗi hydration */}
+      <Sun className="hidden size-4 dark:block" />
+      <Moon className="size-4 dark:hidden" />
     </Button>
   );
 }

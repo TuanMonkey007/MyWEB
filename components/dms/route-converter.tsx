@@ -65,7 +65,7 @@ function FileDrop({
           if (!disabled && e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]);
         }}
         className={cn(
-          "flex w-full cursor-pointer items-center gap-2 rounded-lg border-2 border-dashed px-3 py-3 text-left text-sm transition-colors",
+          "flex w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed px-3 py-3 text-left text-sm transition-colors",
           drag ? "border-primary bg-primary/5" : "border-border hover:border-primary/50",
           disabled && "cursor-not-allowed opacity-50"
         )}
@@ -283,9 +283,9 @@ export function RouteConverter({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:bg-card">
-        <h1 className="flex items-center gap-2.5 font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
-          <ArrowRightLeft className="size-6 text-[#F25C2B]" /> Chuyển tuyến giữa nhà phân phối
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card">
+        <h1 className="flex items-center gap-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <ArrowRightLeft className="size-6 text-primary" /> Chuyển tuyến giữa nhà phân phối
         </h1>
         <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
           Đổi dữ liệu tuyến từ NPP A sang file import cho NPP B: cập nhật mã đơn vị,

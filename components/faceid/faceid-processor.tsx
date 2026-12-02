@@ -161,9 +161,9 @@ export function FaceidProcessor() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:bg-card">
-        <h1 className="flex items-center gap-2.5 font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
-          <Sparkles className="size-6 text-[#F25C2B]" /> Lọc dữ liệu FaceID
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card">
+        <h1 className="flex items-center gap-2.5 font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <Sparkles className="size-6 text-primary" /> Lọc dữ liệu FaceID
         </h1>
         <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
           Làm sạch dữ liệu chấm công cổng bảo vệ: lọc trùng, loại ID không cần, sửa
@@ -184,7 +184,7 @@ export function FaceidProcessor() {
           if (canRun && e.dataTransfer.files[0]) inspect(e.dataTransfer.files[0]);
         }}
         className={cn(
-          "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed py-10 text-center transition-colors",
+          "flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed py-10 text-center transition-colors",
           dragActive ? "border-primary bg-primary/5" : "border-muted"
         )}
       >

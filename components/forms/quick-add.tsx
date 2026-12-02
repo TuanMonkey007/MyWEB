@@ -35,7 +35,7 @@ export function QuickAddButtons({
           onClick={() => setOpen("expense")}
           disabled={!canCreate}
           title={canCreate ? undefined : NO_PERM}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xs border-2 border-[#1C1917] bg-[#FFEBEE] px-3.5 py-1.5 text-xs font-bold text-[#B71C1C] shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all disabled:opacity-50 dark:bg-rose-950/40 dark:text-rose-300 dark:border-white/80"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-destructive/10 px-3.5 py-1.5 text-xs font-bold text-destructive shadow-sm hover:shadow-glow transition-all disabled:opacity-50 dark:bg-rose-950/40 dark:text-rose-300"
         >
           <Minus className="size-3.5 stroke-[3]" /> Khoản chi
         </button>
@@ -44,7 +44,7 @@ export function QuickAddButtons({
           onClick={() => setOpen("income")}
           disabled={!canCreate}
           title={canCreate ? undefined : NO_PERM}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xs border-2 border-[#1C1917] bg-[#E8F5E9] px-3.5 py-1.5 text-xs font-bold text-[#1B5E20] shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all disabled:opacity-50 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-white/80"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-success/10 px-3.5 py-1.5 text-xs font-bold text-success shadow-sm hover:shadow-glow transition-all disabled:opacity-50 dark:bg-emerald-950/40 dark:text-emerald-300"
         >
           <Plus className="size-3.5 stroke-[3]" /> Khoản thu
         </button>
@@ -53,16 +53,16 @@ export function QuickAddButtons({
           onClick={() => setOpen("transfer")}
           disabled={!canCreate}
           title={canCreate ? undefined : NO_PERM}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] px-3.5 py-1.5 text-xs font-bold text-[#1C1917] shadow-neo-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all disabled:opacity-50 dark:bg-stone-800 dark:text-stone-200 dark:border-white/80"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-3.5 py-1.5 text-xs font-bold text-foreground shadow-sm hover:shadow-glow transition-all disabled:opacity-50 dark:bg-muted"
         >
           <ArrowLeftRight className="size-3.5 stroke-[2.5]" /> Chuyển khoản
         </button>
       </div>
 
       <Dialog open={open === "expense"} onOpenChange={(o) => !o && close()}>
-        <DialogContent className="sm:max-w-md rounded-xs border-2 border-[#1C1917] bg-white p-6 shadow-neo-lg dark:bg-card">
+        <DialogContent className="sm:max-w-md rounded-lg border border-border bg-card p-6 shadow-card-lg">
           <DialogHeader>
-            <DialogTitle className="font-editorial text-xl font-bold uppercase tracking-tight text-foreground">
+            <DialogTitle className="font-display text-xl font-bold tracking-tight text-foreground">
               Thêm khoản chi
             </DialogTitle>
           </DialogHeader>
@@ -76,9 +76,9 @@ export function QuickAddButtons({
       </Dialog>
 
       <Dialog open={open === "income"} onOpenChange={(o) => !o && close()}>
-        <DialogContent className="sm:max-w-md rounded-xs border-2 border-[#1C1917] bg-white p-6 shadow-neo-lg dark:bg-card">
+        <DialogContent className="sm:max-w-md rounded-lg border border-border bg-card p-6 shadow-card-lg">
           <DialogHeader>
-            <DialogTitle className="font-editorial text-xl font-bold uppercase tracking-tight text-foreground">
+            <DialogTitle className="font-display text-xl font-bold tracking-tight text-foreground">
               Thêm khoản thu
             </DialogTitle>
           </DialogHeader>
@@ -92,9 +92,9 @@ export function QuickAddButtons({
       </Dialog>
 
       <Dialog open={open === "transfer"} onOpenChange={(o) => !o && close()}>
-        <DialogContent className="sm:max-w-md rounded-xs border-2 border-[#1C1917] bg-white p-6 shadow-neo-lg dark:bg-card">
+        <DialogContent className="sm:max-w-md rounded-lg border border-border bg-card p-6 shadow-card-lg">
           <DialogHeader>
-            <DialogTitle className="font-editorial text-xl font-bold uppercase tracking-tight text-foreground">
+            <DialogTitle className="font-display text-xl font-bold tracking-tight text-foreground">
               Chuyển khoản nội bộ
             </DialogTitle>
           </DialogHeader>

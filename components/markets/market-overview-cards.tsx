@@ -87,7 +87,7 @@ export function MarketOverviewCards({
           size="sm"
           onClick={onRefresh}
           disabled={loading}
-          className="border-2 border-[#1C1917] bg-white text-xs font-bold shadow-neo-sm hover:bg-stone-100 dark:bg-card dark:border-white/80"
+          className="border border-border bg-card text-xs font-bold shadow-sm hover:bg-muted"
         >
           <RefreshCw
             className={cn("mr-1.5 size-3.5", loading && "animate-spin")}
@@ -99,29 +99,29 @@ export function MarketOverviewCards({
       {/* 3 Overview Cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {/* Card 1: Gold */}
-        <div className="flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo transition-all dark:border-white/80 dark:bg-card">
+        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 shadow-card transition-all">
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-amber-400 text-stone-900 shadow-neo-sm dark:border-white/80">
+                <div className="icon-tile size-8 tile-amber">
                   <Coins className="size-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <h3 className="text-xs font-bold text-muted-foreground">
                     Vàng Thế Giới
                   </h3>
-                  <span className="font-mono text-xs font-bold text-stone-500">
+                  <span className="font-mono text-xs font-bold text-muted-foreground">
                     XAU / USD
                   </span>
                 </div>
               </div>
-              <span className="rounded-xs border border-amber-500/40 bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
+              <span className="rounded-lg border border-amber-500/40 bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
                 Giao ngay (Spot)
               </span>
             </div>
 
             <div className="mt-3">
-              <div className="font-mono text-2xl font-black text-foreground sm:text-3xl">
+              <div className="font-mono text-2xl font-bold text-foreground sm:text-3xl">
                 {formatUsd(data?.gold?.priceUsd, 2)}
               </div>
               <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -133,7 +133,7 @@ export function MarketOverviewCards({
             </div>
           </div>
 
-          <div className="mt-4 border-t-2 border-dashed border-[#1C1917]/20 pt-3 dark:border-white/20">
+          <div className="mt-4 border-t border-dashed border-border pt-3 dark:border-white/20">
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted-foreground">Quy đổi thế giới:</span>
               <span className="font-mono font-bold text-amber-600 dark:text-amber-400">
@@ -147,18 +147,18 @@ export function MarketOverviewCards({
         </div>
 
         {/* Card 2: Bitcoin */}
-        <div className="flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo transition-all dark:border-white/80 dark:bg-card">
+        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 shadow-card transition-all">
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-orange-500 text-white shadow-neo-sm dark:border-white/80">
-                  <span className="font-mono text-base font-black">₿</span>
+                <div className="icon-tile size-8 tile-orange">
+                  <span className="font-mono text-base font-bold">₿</span>
                 </div>
                 <div>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <h3 className="text-xs font-bold text-muted-foreground">
                     Bitcoin
                   </h3>
-                  <span className="font-mono text-xs font-bold text-stone-500">
+                  <span className="font-mono text-xs font-bold text-muted-foreground">
                     BTC / USDT (Binance)
                   </span>
                 </div>
@@ -166,7 +166,7 @@ export function MarketOverviewCards({
               {data?.btc?.change24h !== null && (
                 <div
                   className={cn(
-                    "flex items-center gap-1 rounded-xs border px-2 py-0.5 text-xs font-bold",
+                    "flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-bold",
                     isBtcPositive
                       ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
                       : "border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400"
@@ -186,7 +186,7 @@ export function MarketOverviewCards({
             </div>
 
             <div className="mt-3">
-              <div className="font-mono text-2xl font-black text-foreground sm:text-3xl">
+              <div className="font-mono text-2xl font-bold text-foreground sm:text-3xl">
                 {formatUsd(data?.btc?.price, 2)}
               </div>
               <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -200,13 +200,13 @@ export function MarketOverviewCards({
             </div>
           </div>
 
-          <div className="mt-4 border-t-2 border-dashed border-[#1C1917]/20 pt-3 dark:border-white/20">
+          <div className="mt-4 border-t border-dashed border-border pt-3 dark:border-white/20">
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div>
                 <span className="text-xs text-muted-foreground block">
                   Đỉnh 24h:
                 </span>
-                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono font-bold text-success dark:text-emerald-400">
                   {formatUsd(data?.btc?.high24h, 0)}
                 </span>
               </div>
@@ -223,50 +223,50 @@ export function MarketOverviewCards({
         </div>
 
         {/* Card 3: Exchange Rate & Macro Indicators */}
-        <div className="flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo transition-all dark:border-white/80 dark:bg-card">
+        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 shadow-card transition-all">
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-blue-500 text-white shadow-neo-sm dark:border-white/80">
+                <div className="icon-tile size-8 tile-blue">
                   <DollarSign className="size-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+                  <h3 className="text-xs font-bold text-muted-foreground">
                     Tỷ Giá & Vĩ Mô
                   </h3>
-                  <span className="font-mono text-xs font-bold text-stone-500">
+                  <span className="font-mono text-xs font-bold text-muted-foreground">
                     USD / VND
                   </span>
                 </div>
               </div>
-              <span className="rounded-xs border border-blue-500/40 bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700 dark:bg-blue-950/30 dark:text-blue-400">
+              <span className="rounded-lg border border-blue-500/40 bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700 dark:bg-blue-950/30 dark:text-blue-400">
                 Liên ngân hàng
               </span>
             </div>
 
             <div className="mt-3">
-              <div className="font-mono text-2xl font-black text-foreground sm:text-3xl">
+              <div className="font-mono text-2xl font-bold text-foreground sm:text-3xl">
                 {data?.usdVnd
                   ? `${Math.round(data.usdVnd).toLocaleString("vi-VN")} ₫`
                   : "---"}
               </div>
               <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                <Scale className="size-3.5 text-stone-500" />
+                <Scale className="size-3.5 text-muted-foreground" />
                 <span>Quy chuẩn tính giá vàng & tài sản</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 border-t-2 border-dashed border-[#1C1917]/20 pt-3 dark:border-white/20">
+          <div className="mt-4 border-t border-dashed border-border pt-3 dark:border-white/20">
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted-foreground">Vàng SJC tham khảo:</span>
-              <span className="font-mono font-bold text-stone-800 dark:text-stone-200">
+              <span className="font-mono font-bold text-foreground">
                 ~88.5 - 90.5 tr/lượng
               </span>
             </div>
             <div className="mt-1 flex items-center justify-between text-xs">
               <span className="text-muted-foreground">Vàng nhẫn 9999:</span>
-              <span className="font-mono font-bold text-stone-800 dark:text-stone-200">
+              <span className="font-mono font-bold text-foreground">
                 ~87.5 - 89.5 tr/lượng
               </span>
             </div>

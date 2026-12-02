@@ -255,9 +255,9 @@ export function DriveBrowser({
         if (canCreate && e.dataTransfer.files.length) handleUpload(e.dataTransfer.files);
       }}
     >
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Kho file & Tài liệu
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -397,14 +397,14 @@ export function DriveBrowser({
                     className={cn(
                       "size-5 shrink-0",
                       f.isPublic
-                        ? "fill-emerald-500/20 text-emerald-600"
+                        ? "fill-emerald-500/20 text-success"
                         : "fill-amber-400/20 text-amber-500"
                     )}
                   />
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     <span className="truncate font-medium">{f.name}</span>
                     {f.isPublic ? (
-                      <span className="inline-flex items-center gap-1 rounded-xs border border-emerald-600 bg-emerald-100 px-1.5 py-0.2 text-xs font-black text-emerald-800 shadow-neo-sm dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-600 bg-emerald-100 px-1.5 py-0.2 text-xs font-bold text-emerald-800 shadow-sm dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-700">
                         <Globe className="size-2.5" /> Public
                       </span>
                     ) : (
@@ -503,7 +503,7 @@ export function DriveBrowser({
                 autoFocus
               />
             </div>
-            <div className="flex items-start gap-2.5 rounded-xs border-2 border-[#1C1917] bg-[#FDF1EA] p-3 shadow-neo-sm dark:bg-[#2C1F15] dark:border-stone-800">
+            <div className="flex items-start gap-2.5 rounded-lg border border-border bg-accent p-3 shadow-sm dark:bg-muted">
               <input
                 type="checkbox"
                 id="nf-public"
@@ -516,7 +516,7 @@ export function DriveBrowser({
                   htmlFor="nf-public"
                   className="text-xs font-bold text-foreground cursor-pointer flex items-center gap-1"
                 >
-                  <Globe className="size-3.5 text-emerald-600" /> Thư mục công khai (Public)
+                  <Globe className="size-3.5 text-success" /> Thư mục công khai (Public)
                 </Label>
                 <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
                   Cho phép mọi người (kể cả khách chưa đăng nhập) có quyền <b>xem, tải và phát video</b> nhúng trong bài viết public.
@@ -649,11 +649,11 @@ function RowMenu({
             <DropdownMenuItem disabled={!canEdit} onClick={onTogglePublic}>
               {isPublic ? (
                 <>
-                  <Lock className="size-4 text-stone-500" /> Chuyển sang Riêng tư
+                  <Lock className="size-4 text-muted-foreground" /> Chuyển sang Riêng tư
                 </>
               ) : (
                 <>
-                  <Globe className="size-4 text-emerald-600" /> Chuyển sang Công khai (Public)
+                  <Globe className="size-4 text-success" /> Chuyển sang Công khai (Public)
                 </>
               )}
             </DropdownMenuItem>

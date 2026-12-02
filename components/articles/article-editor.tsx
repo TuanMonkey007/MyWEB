@@ -240,7 +240,7 @@ export function ArticleEditor({
             />
           </div>
 
-          <div className="flex items-center gap-3 rounded-xs border-2 border-[#1C1917] bg-[#FDF1EA] p-3.5 shadow-neo-sm md:col-span-3 dark:bg-[#2C1F15] dark:border-stone-800">
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-accent p-3.5 shadow-sm md:col-span-3 dark:bg-muted">
             <input
               type="checkbox"
               id="pinned"
@@ -265,14 +265,14 @@ export function ArticleEditor({
           <Label className="text-xs font-bold uppercase tracking-wider text-foreground">
             Nội dung bài viết
           </Label>
-          <div className="flex items-center gap-1 rounded-xs border-2 border-[#1C1917] bg-[#F5EFEB] p-0.5 shadow-neo-sm dark:bg-[#1E140C] dark:border-stone-800">
+          <div className="flex items-center gap-1 rounded-lg border border-border bg-muted p-0.5 shadow-sm dark:bg-card">
             <button
               type="button"
               onClick={() => setEditorMode("visual")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1 text-xs font-bold transition-all rounded-xs cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1 text-xs font-bold transition-all rounded-lg cursor-pointer",
                 editorMode === "visual"
-                  ? "border border-[#1C1917] bg-white text-foreground shadow-neo-sm dark:bg-card dark:text-foreground"
+                  ? "border border-border bg-card text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -282,9 +282,9 @@ export function ArticleEditor({
               type="button"
               onClick={() => setEditorMode("html")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1 text-xs font-bold transition-all rounded-xs cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1 text-xs font-bold transition-all rounded-lg cursor-pointer",
                 editorMode === "html"
-                  ? "border border-[#1C1917] bg-[#1C1917] text-white shadow-neo-sm dark:bg-card dark:text-foreground"
+                  ? "border border-border bg-[#0A0E27] text-white shadow-sm dark:bg-card dark:text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >

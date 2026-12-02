@@ -184,13 +184,13 @@ export function AdditionalChartsSection() {
   });
 
   return (
-    <div className="mt-8 space-y-6 border-t-2 border-[#1C1917] pt-8 dark:border-stone-800">
+    <div className="mt-8 space-y-6 border-t border-border pt-8">
       {/* Section Header with Add Button */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
             <BarChart3 className="size-5 text-primary" />
-            <h3 className="font-editorial text-xl sm:text-2xl font-bold uppercase tracking-tight text-foreground">
+            <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Xem Thêm Biểu Đồ Khác
             </h3>
           </div>
@@ -203,7 +203,7 @@ export function AdditionalChartsSection() {
           <Button
             type="button"
             onClick={() => setIsDropdownOpen((prev) => !prev)}
-            className="cursor-pointer gap-2 border-2 border-[#1C1917] bg-primary font-black uppercase tracking-wider text-primary-foreground shadow-neo hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+            className="cursor-pointer gap-2 border border-border bg-primary font-bold uppercase tracking-wider text-primary-foreground shadow-card hover:shadow-glow transition-all"
           >
             <Plus className="size-4 stroke-[3]" />
             <span>Thêm biểu đồ khác</span>
@@ -217,15 +217,15 @@ export function AdditionalChartsSection() {
 
           {/* Dropdown Menu Modal */}
           {isDropdownOpen && (
-            <div className="absolute right-0 top-full z-50 mt-2 w-80 sm:w-96 rounded-xs border-2 border-[#1C1917] bg-white p-4 shadow-neo-lg dark:border-white/80 dark:bg-card">
-              <div className="flex items-center justify-between pb-2 border-b-2 border-[#1C1917]/20 dark:border-white/20">
-                <span className="font-editorial text-sm font-bold uppercase text-foreground">
+            <div className="absolute right-0 top-full z-50 mt-2 w-80 sm:w-96 rounded-lg border border-border bg-card p-4 shadow-card-lg">
+              <div className="flex items-center justify-between pb-2 border-b border-border dark:border-white/20">
+                <span className="font-display text-sm font-bold text-foreground">
                   Chọn Biểu Đồ Cần Xem
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsDropdownOpen(false)}
-                  className="rounded-xs p-1 hover:bg-stone-100 text-stone-600 dark:hover:bg-stone-800 dark:text-stone-300"
+                  className="rounded-lg p-1 hover:bg-muted text-muted-foreground dark:text-foreground"
                 >
                   <X className="size-4" />
                 </button>
@@ -254,7 +254,7 @@ export function AdditionalChartsSection() {
                       key={item.symbol}
                       type="button"
                       onClick={() => addChart(item)}
-                      className="group flex w-full cursor-pointer items-center justify-between rounded-xs border border-transparent px-2.5 py-1.5 text-left text-xs transition-colors hover:border-[#1C1917] hover:bg-[#FAF7F0] dark:hover:bg-stone-800 dark:hover:border-white/40"
+                      className="group flex w-full cursor-pointer items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-left text-xs transition-colors hover:border-border hover:bg-muted/60 dark:hover:bg-muted dark:hover:border-white/40"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="truncate font-bold text-foreground group-hover:text-primary">
@@ -271,7 +271,7 @@ export function AdditionalChartsSection() {
               </div>
 
               {/* Custom Symbol Form */}
-              <div className="mt-3 border-t-2 border-dashed border-[#1C1917]/20 pt-3 dark:border-white/20">
+              <div className="mt-3 border-t border-dashed border-border pt-3 dark:border-white/20">
                 <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
                   Hoặc nhập mã bất kỳ (TradingView):
                 </span>
@@ -298,11 +298,11 @@ export function AdditionalChartsSection() {
 
       {/* Render Active Additional Charts */}
       {charts.length === 0 ? (
-        <div className="rounded-xs border-2 border-dashed border-[#1C1917]/30 bg-white/50 p-8 text-center dark:border-white/30 dark:bg-card/50">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] text-primary shadow-neo-sm dark:bg-[#22170F]">
+        <div className="rounded-lg border border-dashed border-border bg-white/50 p-8 text-center dark:border-white/30 dark:bg-card/50">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-lg border border-border bg-muted/40 text-primary shadow-sm dark:bg-card">
             <TrendingUp className="size-6" />
           </div>
-          <h4 className="mt-3 font-editorial text-lg font-bold text-foreground">
+          <h4 className="mt-3 font-display text-lg font-bold text-foreground">
             Chưa có biểu đồ bổ sung nào
           </h4>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -315,7 +315,7 @@ export function AdditionalChartsSection() {
                 variant="outline"
                 size="sm"
                 onClick={() => addChart(preset)}
-                className="gap-1 border-2 border-[#1C1917] bg-white text-xs font-bold shadow-neo-sm hover:bg-stone-100 dark:bg-card dark:border-white/80"
+                className="gap-1 border border-border bg-card text-xs font-bold shadow-sm hover:bg-muted"
               >
                 <Plus className="size-3 text-primary" />
                 <span>{preset.name.split(" ")[0]}</span>
@@ -328,14 +328,14 @@ export function AdditionalChartsSection() {
           {charts.map((chart) => (
             <div
               key={chart.id}
-              className="flex flex-col justify-between rounded-xs border-2 border-[#1C1917] bg-white p-3 shadow-neo dark:border-white/80 dark:bg-card"
+              className="flex flex-col justify-between rounded-lg border border-border bg-card p-3 shadow-card"
             >
               {/* Chart Box Header */}
-              <div className="mb-2 flex items-center justify-between border-b-2 border-dashed border-[#1C1917]/20 pb-2 dark:border-white/20">
+              <div className="mb-2 flex items-center justify-between border-b border-dashed border-border pb-2 dark:border-white/20">
                 <div className="min-w-0 pr-2">
                   <div className="flex items-center gap-1.5">
                     <span className="size-2 rounded-full bg-primary" />
-                    <h4 className="truncate font-editorial text-base font-bold text-foreground">
+                    <h4 className="truncate font-display text-base font-bold text-foreground">
                       {chart.name}
                     </h4>
                   </div>
@@ -346,16 +346,16 @@ export function AdditionalChartsSection() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   {/* Timeframe selector */}
-                  <div className="flex items-center rounded-xs border border-[#1C1917] bg-stone-100 p-0.5 text-xs font-bold dark:border-white/40 dark:bg-stone-800">
+                  <div className="flex items-center rounded-lg border border-border bg-muted p-0.5 text-xs font-bold dark:border-white/40">
                     {["15", "60", "D", "W"].map((tf) => (
                       <button
                         key={tf}
                         type="button"
                         onClick={() => changeInterval(chart.id, tf)}
                         className={cn(
-                          "cursor-pointer px-1.5 py-0.5 rounded-xs transition-colors",
+                          "cursor-pointer px-1.5 py-0.5 rounded-lg transition-colors",
                           (chart.interval ?? "D") === tf
-                            ? "bg-primary text-primary-foreground font-black"
+                            ? "bg-primary text-primary-foreground font-bold"
                             : "text-muted-foreground hover:text-foreground"
                         )}
                       >
@@ -371,7 +371,7 @@ export function AdditionalChartsSection() {
                     size="sm"
                     onClick={() => removeChart(chart.id)}
                     title="Xóa biểu đồ này"
-                    className="h-7 w-7 p-0 border-2 border-[#1C1917] text-destructive hover:bg-destructive/10 shadow-neo-sm dark:border-white/80"
+                    className="h-7 w-7 p-0 border border-border text-destructive hover:bg-destructive/10 shadow-sm"
                   >
                     <Trash2 className="size-3.5" />
                   </Button>

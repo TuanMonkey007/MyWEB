@@ -36,8 +36,8 @@ export default async function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo dark:bg-card">
-        <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Cài đặt hệ thống
         </h1>
         <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -53,7 +53,7 @@ export default async function SettingsPage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="font-editorial text-xl font-bold text-foreground">Danh mục thu / chi (Tài chính)</h2>
+        <h2 className="font-display text-xl font-bold text-foreground">Danh mục thu / chi (Tài chính)</h2>
         <CategoryManager
           categories={categories.map((c) => ({
             id: c.id,

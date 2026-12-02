@@ -192,12 +192,12 @@ export function TodoDialog({
             />
           </div>
 
-          <div className="flex items-center gap-3 pt-2 border-t-2 border-[#1C1917] dark:border-stone-800">
+          <div className="flex items-center gap-3 pt-2 border-t border-border">
             {todo && (
               <Button
                 type="button"
                 variant="outline"
-                className="border-2 border-[#1C1917] text-destructive hover:bg-destructive/10 shadow-neo-sm"
+                className="border border-border text-destructive hover:bg-destructive/10 shadow-sm"
                 disabled={!canDelete}
                 title={canDelete ? undefined : NO_PERM}
                 onClick={handleDelete}
@@ -207,7 +207,7 @@ export function TodoDialog({
             )}
             <Button
               type="submit"
-              className="flex-1 font-bold uppercase tracking-wider shadow-neo hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+              className="flex-1 font-bold uppercase tracking-wider shadow-card transition-all"
               disabled={saving || (todo ? !canEdit : !canCreate)}
               title={(todo ? canEdit : canCreate) ? undefined : NO_PERM}
             >

@@ -8,7 +8,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto rounded-sm border-2 border-border bg-card shadow-neo"
+      className="relative w-full overflow-x-auto rounded-2xl border border-border bg-card shadow-card backdrop-blur-xl"
     >
       <table
         data-slot="table"
@@ -23,7 +23,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("border-b-2 border-border bg-[#F5EFEB] dark:bg-[#2C1F15] text-[#1C1917] dark:text-[#FAF7F0] font-bold", className)}
+      className={cn("border-b border-border bg-muted/50 text-muted-foreground font-semibold", className)}
       {...props}
     />
   )
@@ -33,7 +33,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0 divide-y-2 divide-border/60", className)}
+      className={cn("[&_tr:last-child]:border-0 divide-y divide-border/60", className)}
       {...props}
     />
   )
@@ -44,7 +44,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t-2 border-border bg-muted font-bold text-foreground [&>tr]:last:border-b-0",
+        "border-t border-border bg-muted font-bold text-foreground [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -57,7 +57,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border/60 transition-colors hover:bg-muted/40 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
+        "border-b border-border/60 transition-colors hover:bg-primary/5 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
         className
       )}
       {...props}
@@ -70,7 +70,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-9.5 px-3.5 text-left align-middle text-xs font-bold tracking-wider uppercase whitespace-nowrap text-[#1C1917] dark:text-[#FAF7F0] [&:has([role=checkbox])]:pr-0",
+        "h-9.5 px-3.5 text-left align-middle text-xs font-semibold tracking-wider uppercase whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}

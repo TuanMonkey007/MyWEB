@@ -178,7 +178,7 @@ export function TimetableDialog({
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-editorial text-xl font-bold uppercase tracking-tight flex items-center gap-2">
+          <DialogTitle className="font-display text-xl font-bold tracking-tight flex items-center gap-2">
             <Calendar className="size-5 text-primary" />
             {item ? "Sửa khung giờ lịch trình" : "Thêm vào lịch trình"}
           </DialogTitle>
@@ -186,14 +186,14 @@ export function TimetableDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4 py-1">
           {/* 1. Chọn ngày cụ thể (Lịch riêng cho ngày này) */}
-          <div className="space-y-1.5 rounded-xs border-2 border-[#1C1917] bg-[#FAF7F0] p-3 shadow-neo-sm dark:bg-[#1E1712]">
+          <div className="space-y-1.5 rounded-lg border border-border bg-muted/40 p-3 shadow-sm dark:bg-card">
             <div className="flex items-center justify-between">
               <Label htmlFor="tt-date" className="text-xs font-bold text-foreground flex items-center gap-1.5">
                 <Calendar className="size-3.5 text-primary" />
                 Ngày áp dụng <span className="text-destructive">*</span>
               </Label>
               {date && (
-                <span className="text-xs font-black text-primary font-mono">
+                <span className="text-xs font-bold text-primary font-mono">
                   {currentDayInfo?.full}, {formatDateVN(date)}
                 </span>
               )}
@@ -204,12 +204,12 @@ export function TimetableDialog({
               type="date"
               value={date}
               onChange={(e) => handleDateChange(e.target.value)}
-              className="bg-white dark:bg-card text-xs sm:text-sm font-mono font-bold"
+              className="bg-card text-xs sm:text-sm font-mono font-bold"
               required
             />
 
             {/* Checkbox lặp lại (mặc định tắt: ngày nào note lịch riêng ngày đó) */}
-            <label className="flex items-center gap-2 pt-1 text-xs font-medium text-stone-700 dark:text-stone-300 cursor-pointer select-none">
+            <label className="flex items-center gap-2 pt-1 text-xs font-medium text-foreground cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={isRecurring}
@@ -263,10 +263,10 @@ export function TimetableDialog({
                       }
                     }}
                     className={cn(
-                      "cursor-pointer rounded-xs border border-[#1C1917] px-2 py-1 text-left text-xs font-bold transition-all",
+                      "cursor-pointer rounded-lg border border-border px-2 py-1 text-left text-xs font-bold transition-all",
                       session === s.id
-                        ? "bg-[#1C1917] text-white shadow-neo-sm dark:bg-primary"
-                        : "bg-white text-muted-foreground hover:bg-[#FAF7F0] dark:bg-card"
+                        ? "bg-[#0A0E27] text-white shadow-sm dark:bg-primary"
+                        : "bg-card text-muted-foreground hover:bg-muted/60"
                     )}
                   >
                     {s.label}
@@ -343,13 +343,13 @@ export function TimetableDialog({
                   type="button"
                   onClick={() => setColor(colKey as ColorPreset)}
                   className={cn(
-                    "flex flex-col items-center gap-1 rounded-xs border-2 p-1.5 transition-all text-center cursor-pointer",
+                    "flex flex-col items-center gap-1 rounded-lg border p-1.5 transition-all text-center cursor-pointer",
                     cfg.border,
                     cfg.bgClass,
-                    color === colKey ? "shadow-neo ring-2 ring-[#1C1917]" : "opacity-75 hover:opacity-100"
+                    color === colKey ? "shadow-card ring-2 ring-border" : "opacity-75 hover:opacity-100"
                   )}
                 >
-                  <span className={cn("size-3.5 rounded-full border border-[#1C1917]", cfg.badgeBg)} />
+                  <span className={cn("size-3.5 rounded-full border border-border", cfg.badgeBg)} />
                   <span className="text-xs font-bold truncate max-w-full">
                     {cfg.label.split(" ")[0]}
                   </span>

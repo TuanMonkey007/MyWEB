@@ -169,7 +169,7 @@ export function ImportProposalButton({ budgetYearId }: { budgetYearId: string })
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed py-12 text-center hover:border-primary hover:bg-primary/5"
+              className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed py-12 text-center hover:border-primary hover:bg-primary/5"
             >
               {parsing ? (
                 <>

@@ -35,9 +35,9 @@ export default async function BudgetSettingsPage({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Thiết lập ngân sách
           </h1>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
@@ -61,7 +61,7 @@ export default async function BudgetSettingsPage({
       </div>
 
       {!selected ? (
-        <div className="rounded-sm border-2 border-dashed border-[#1C1917] bg-white py-16 text-center text-sm font-semibold text-muted-foreground dark:bg-card">
+        <div className="rounded-xl border border-dashed border-border bg-card py-16 text-center text-sm font-semibold text-muted-foreground">
           Chưa có năm ngân sách nào — bấm &quot;Thêm năm&quot; để bắt đầu.
         </div>
       ) : (

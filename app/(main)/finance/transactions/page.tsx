@@ -51,13 +51,13 @@ export default async function TransactionsPage({
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-5 shadow-neo flex flex-wrap items-center justify-between gap-4 dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5">
-          <div className="flex size-10 items-center justify-center rounded-xs border-2 border-[#1C1917] bg-[#F25C2B] text-white shadow-neo-sm">
+          <div className="icon-tile size-10 tile-emerald">
             <CreditCard className="size-5" />
           </div>
           <div>
-            <h1 className="font-editorial text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-foreground tracking-tight">
               Quản lý lịch sử giao dịch
             </h1>
             <p className="text-xs text-muted-foreground font-semibold">
@@ -74,7 +74,7 @@ export default async function TransactionsPage({
       </div>
 
       {/* Filter Bar */}
-      <div className="rounded-sm border-2 border-[#1C1917] bg-white p-4 shadow-neo-sm dark:bg-card">
+      <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
         <Suspense>
           <TransactionFilters
             wallets={walletOptions}

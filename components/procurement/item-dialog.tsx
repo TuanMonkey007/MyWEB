@@ -205,7 +205,7 @@ export function ItemDialog({
                   Tổng quỹ {formatVND(fund.total)} · còn lại{" "}
                   <span
                     className={
-                      fund.remaining < 0 ? "font-medium text-red-600" : "font-medium text-emerald-700"
+                      fund.remaining < 0 ? "font-medium text-destructive" : "font-medium text-emerald-700"
                     }
                   >
                     {formatVND(fund.remaining)}
@@ -217,7 +217,7 @@ export function ItemDialog({
                       <span
                         className={
                           fund.remainingAfterPending < 0
-                            ? "font-medium text-red-600"
+                            ? "font-medium text-destructive"
                             : "font-medium"
                         }
                       >
