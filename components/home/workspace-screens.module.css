@@ -1,0 +1,401 @@
+/* Đơn vị px ở đây là đơn vị khung laptop (màn hình 896 x 600), không phải px
+   thật: cả khung được scale bằng transform trong workspace-dive. */
+
+.app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0a0e27;
+  color: #f5f7ff;
+  font-family: var(--font-be-vietnam), var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  background: #070b20;
+  border-bottom: 1px solid #1e2650;
+}
+.bar > i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.bar > i:nth-child(2) { background: #febc2e; }
+.bar > i:nth-child(3) { background: #28c840; }
+.url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 4px 16px;
+  border-radius: 7px;
+  background: #141b42;
+  color: #8b92b3;
+  font-size: 12px;
+}
+.urlLock { width: 11px; height: 11px; }
+
+.body { flex: 1; display: flex; min-height: 0; }
+
+.side {
+  width: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  background: #070b20;
+  border-right: 1px solid #1e2650;
+}
+.sideLogo { width: 34px; height: 34px; margin-bottom: 6px; }
+.sideTile {
+  width: 34px;
+  height: 34px;
+  opacity: 0.45;
+}
+.sideTile svg { width: 17px; height: 17px; }
+.sideOn {
+  opacity: 1;
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+}
+
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 18px 22px 18px; }
+
+.head { display: flex; align-items: center; gap: 13px; }
+.headTile { width: 44px; height: 44px; }
+.headTile svg { width: 22px; height: 22px; }
+.headText { display: flex; flex-direction: column; min-width: 0; }
+.headText b { font-size: 19px; font-weight: 700; }
+.headText small { font-size: 12px; color: #8b92b3; margin-top: 2px; }
+.chip {
+  margin-left: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #1e2650;
+  background: #141b42;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c7ccec;
+}
+
+.content { flex: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 18px; min-height: 0; }
+
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; }
+.muted { color: #8b92b3; font-size: 12.5px; }
+
+/* --- hàng xuất hiện lần lượt khi màn hình được bật --- */
+:global([data-on="1"]) .rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.07s);
+}
+:global([data-on="1"]) .grow {
+  animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.04s);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes grow {
+  from { transform: scale(var(--gx, 1), var(--gy, 0)); }
+  to { transform: none; }
+}
+
+/* --- DMS --- */
+.flow { display: flex; align-items: center; gap: 12px; }
+.pill {
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: #141b42;
+  border: 1px solid #1e2650;
+  font-weight: 600;
+  font-size: 13px;
+}
+.pillOn { border-color: #0e8fa8; background: rgba(14, 143, 168, 0.18); color: #5eead4; }
+.flowArrow { width: 20px; height: 20px; color: #5eead4; }
+.flowNote { margin-left: auto; color: #8b92b3; font-size: 12.5px; }
+
+.table { border: 1px solid #1e2650; border-radius: 10px; overflow: hidden; }
+.tr {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1.4fr 0.55fr;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid #1e2650;
+  font-size: 13px;
+}
+.th {
+  border-top: 0;
+  background: #0f1635;
+  color: #8b92b3;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.footer { display: flex; align-items: center; margin-top: auto; }
+.ok { color: #6ee7a8; font-size: 13px; font-weight: 600; }
+.btn {
+  margin-left: auto;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+}
+
+/* --- số liệu tổng --- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stats > div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0f1635;
+  border: 1px solid #1e2650;
+}
+.stats b { font-size: 24px; font-weight: 700; }
+.stats small { color: #8b92b3; font-size: 12px; }
+
+.tabs { display: flex; gap: 6px; }
+.tabs > span {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #8b92b3;
+  background: #0f1635;
+}
+.tabs > .tabOn { background: #d61f7a; color: #fff; font-weight: 700; }
+
+.list { display: flex; flex-direction: column; gap: 6px; }
+.li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #0f1635;
+  border: 1px solid #1e2650;
+  font-size: 13px;
+}
+.liName { font-weight: 600; }
+.liOff { opacity: 0.5; }
+.liOff .liName { text-decoration: line-through; }
+
+.tag {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tagOk { background: rgba(110, 231, 168, 0.15); color: #6ee7a8; }
+.tagWarn { background: rgba(255, 143, 203, 0.16); color: #ff8fcb; }
+.tagAmber { background: rgba(255, 211, 92, 0.16); color: #ffd35c; }
+.tagMute { background: #141b42; color: #8b92b3; }
+
+/* --- ngân sách --- */
+.chart {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px;
+  padding: 14px 16px 10px;
+  border-radius: 12px;
+  background: #0f1635;
+  border: 1px solid #1e2650;
+  min-height: 0;
+}
+.barCol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.barCol small { color: #8b92b3; font-size: 11px; }
+.barTrack {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 6px;
+  background: #141b42;
+}
+.barFill {
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffb066, #e8500c);
+  transform-origin: 50% 100%;
+}
+.progress { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.track { flex: 1; height: 10px; border-radius: 999px; background: #141b42; overflow: hidden; display: flex; }
+.track > span { --gx: 0; --gy: 1; height: 100%; border-radius: 999px; transform-origin: 0 50%; }
+
+/* --- thu chi --- */
+.wallets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(145deg, color-mix(in oklab, var(--c) 85%, white), var(--c));
+  box-shadow: 0 12px 26px -14px var(--c);
+}
+.wallet small { opacity: 0.85; font-size: 12px; }
+.wallet b { font-size: 20px; font-weight: 700; }
+
+/* --- mật khẩu --- */
+.vaultBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(255, 211, 92, 0.1);
+  border: 1px solid rgba(255, 211, 92, 0.35);
+  font-size: 13px;
+}
+.vaultIcon { width: 18px; height: 18px; color: #ffd35c; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+}
+.copy { width: 15px; height: 15px; color: #8b92b3; }
+
+/* --- kanban --- */
+.kanban { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; min-height: 0; }
+.kcol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0f1635;
+  border: 1px solid #1e2650;
+}
+.khead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8b92b3;
+}
+.khead span { color: #b79bff; }
+.kcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: #141b42;
+  border-left: 3px solid #6a2ee0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.kcard .tag { margin-left: 0; }
+
+/* --- kho file --- */
+.drive { flex: 1; display: grid; grid-template-columns: 190px 1fr; gap: 14px; min-height: 0; }
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0f1635;
+  border: 1px solid #1e2650;
+  font-size: 13px;
+}
+.tree > span { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; }
+.treeSub { margin-left: 14px; color: #c7ccec; }
+.treeOn { background: rgba(0, 98, 230, 0.25); color: #fff; font-weight: 600; }
+.treeIcon { width: 15px; height: 15px; color: #5bb0ff; }
+.files { display: flex; flex-direction: column; gap: 6px; }
+.dupNote {
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(91, 176, 255, 0.1);
+  border: 1px dashed rgba(91, 176, 255, 0.5);
+  color: #5bb0ff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fileIcon { width: 17px; height: 17px; color: #6ee7a8; }
+
+/* --- màn hình chờ --- */
+.launcher {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: #f5f7ff;
+  font-family: var(--font-be-vietnam), var(--font-inter), system-ui, sans-serif;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(61, 155, 255, 0.35), transparent 70%),
+    radial-gradient(50% 50% at 90% 100%, rgba(232, 80, 12, 0.22), transparent 70%),
+    linear-gradient(180deg, #0f1b4a, #070b20);
+}
+.launchTop {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c7ccec;
+}
+.launchHero { display: flex; flex-direction: column; align-items: center; margin-top: 34px; }
+.launchLogo { width: 96px; height: 96px; filter: drop-shadow(0 14px 30px rgba(249, 115, 22, 0.45)); }
+.launchHero b { margin-top: 18px; font-size: 30px; font-weight: 700; }
+.launchHero small { margin-top: 6px; font-size: 14px; color: #8b92b3; }
+.launchGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 84px);
+  justify-content: center;
+  gap: 18px;
+  margin-top: auto;
+  margin-bottom: 70px;
+}
+.launchApp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dfe3f7;
+  animation: appFloat 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+.launchTile { width: 64px; height: 64px; }
+.launchTile svg { width: 30px; height: 30px; }
+@keyframes appFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launchApp,
+  :global([data-on="1"]) .rise,
+  :global([data-on="1"]) .grow {
+    animation: none;
+  }
+}

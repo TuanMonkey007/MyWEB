@@ -6,14 +6,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCircle2,
   Code2,
   Database,
   ExternalLink,
   FileSpreadsheet,
   HardDrive,
   Layers,
-  Lock,
   Mail,
   MapPin,
   Phone,
@@ -29,6 +27,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/brand-logo";
+import { WorkspaceDive } from "@/components/home/workspace-dive";
 
 // Danh mục filter bộ công cụ
 const TOOL_CATEGORIES = [
@@ -38,17 +37,6 @@ const TOOL_CATEGORIES = [
   "Tài chính & Mua sắm",
   "Tiện ích & Bảo mật",
 ] as const;
-
-// Ô trang trí quanh hero: vị trí, cỡ, độ nghiêng, nhịp trôi lệch nhau;
-// ô "xa" thì nhỏ, mờ và nhoè để tạo chiều sâu
-const HERO_TILES = [
-  { icon: FileSpreadsheet, tone: "tile-cyan", pos: "left-[1%] top-[10%]", size: "size-14", tilt: "-8deg", delay: "0s", depth: "opacity-60" },
-  { icon: ScanFace, tone: "tile-pink", pos: "left-[2%] top-[44%]", size: "size-11", tilt: "6deg", delay: "-2s", depth: "opacity-35 blur-[1px]" },
-  { icon: PiggyBank, tone: "tile-orange", pos: "left-[0.75%] top-[76%]", size: "size-12", tilt: "-4deg", delay: "-4s", depth: "opacity-60" },
-  { icon: Wallet, tone: "tile-emerald", pos: "right-[1%] top-[8%]", size: "size-12", tilt: "8deg", delay: "-1s", depth: "opacity-60" },
-  { icon: Lock, tone: "tile-amber", pos: "right-[2%] top-[42%]", size: "size-11", tilt: "-6deg", delay: "-3s", depth: "opacity-35 blur-[1px]" },
-  { icon: HardDrive, tone: "tile-blue", pos: "right-[0.75%] top-[74%]", size: "size-14", tilt: "5deg", delay: "-5s", depth: "opacity-60" },
-];
 
 // Màu ô biểu tượng theo công cụ — trùng màu module ở thanh bên của Workspace
 const TOOL_TONE: Record<string, string> = {
@@ -320,163 +308,10 @@ export default function PersonalLandingPage() {
         </nav>
       </header>
 
-      {/* ── HERO SECTION ── */}
-      <div className="relative overflow-x-clip">
-      {/* Ô biểu tượng trôi lơ lửng hai bên hero — chỉ trang trí, ẩn với trình đọc màn hình */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
-        {HERO_TILES.map(({ icon: Icon, tone, pos, size, tilt, delay, depth }) => (
-          <span
-            key={tone + pos}
-            className={`icon-tile animate-sway tile-shine absolute ${tone} ${pos} ${size} ${depth}`}
-            style={{ "--tilt": tilt, animationDelay: delay } as React.CSSProperties}
-          >
-            <Icon className="size-1/2" />
-          </span>
-        ))}
-      </div>
-      <section id="hero" className="mx-auto max-w-7xl px-4 sm:px-6 pt-12 pb-16">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Column: Personal Introduction & Tagline */}
-          <div className="space-y-6 lg:col-span-7">
-            {/* Status pill badge */}
-            <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground shadow-sm">
-              <Sparkles className="size-3.5 text-primary" />
-              Kỹ sư Dữ liệu & Giải pháp DMS · Hữu Nghị Food
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.08]">
-              Tự động hóa quy trình &
-              <span className="block text-gradient pb-1">giải pháp số hóa dữ liệu</span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-foreground font-medium">
-              Chào bạn, tôi là <b>Nguyễn Minh Tuấn (Tuannm)</b>. Đây là không gian làm việc số và cổng
-              truy cập các tiện ích nội bộ: tự động hóa dữ liệu tuyến bán hàng DMS, làm sạch log FaceID,
-              quản trị ngân sách mua sắm và tài chính cá nhân.
-            </p>
-
-            {/* Action buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#tools"
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-primary px-7 py-3 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-card hover:shadow-glow transition-all"
-              >
-                Khám phá Bộ Tools ({TOOLS_DATA.length})
-              </a>
-              <Link
-                href="/login"
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-bold text-foreground shadow-card hover:bg-accent hover:shadow-glow transition-all"
-              >
-                Đăng nhập Workspace
-              </Link>
-            </div>
-
-            {/* Meta info row */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-bold text-foreground">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-primary" />
-                <span>100% Chạy Offline / Local Server</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-primary" />
-                <span>Bảo mật AES-GCM Zero-Knowledge</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-primary" />
-                <span>Tối ưu hóa bảng tính lớn (SheetJS)</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: 4 Bento Highlights Cards */}
-          <div className="relative lg:col-span-5">
-            <div className="grid grid-cols-2 gap-3.5">
-              {/* Box 1: DMS Route Automation */}
-              <div className="rounded-lg border border-border bg-card p-4 shadow-card flex flex-col justify-between aspect-square">
-                <div className="icon-tile tile-shine size-11 tile-cyan" style={{ animationDelay: "0s" }}>
-                  <FileSpreadsheet className="size-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    DMS Tool
-                  </div>
-                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
-                    Chuyển tuyến NPP thần tốc
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
-                    Tự động gán mã NVBH và ngày hiệu lực cho NPP mới.
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 2: FaceID Log Clean */}
-              <div className="rounded-lg border border-border bg-muted/40 p-4 shadow-card flex flex-col justify-between aspect-square dark:bg-card">
-                <div className="icon-tile tile-shine size-11 tile-pink" style={{ animationDelay: "-0.9s" }}>
-                  <ScanFace className="size-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Nhân sự
-                  </div>
-                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
-                    Lọc dữ liệu FaceID
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
-                    Lọc quét trùng cổng bảo vệ, sửa giờ ngoại lệ.
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 3: Procurement & Budget */}
-              <div className="rounded-lg border border-border bg-muted/40 p-4 shadow-card flex flex-col justify-between aspect-square dark:bg-card">
-                <div className="icon-tile tile-shine size-11 tile-orange" style={{ animationDelay: "-1.8s" }}>
-                  <PiggyBank className="size-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Ngân sách
-                  </div>
-                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
-                    Quản trị quỹ mua hàng
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
-                    Phân bổ 12 tháng, đối soát VAT và đề xuất.
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 4: Finance */}
-              <div className="rounded-lg border border-border bg-card p-4 shadow-card flex flex-col justify-between aspect-square">
-                <div className="icon-tile tile-shine size-11 tile-emerald" style={{ animationDelay: "-2.7s" }}>
-                  <Wallet className="size-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Dòng tiền
-                  </div>
-                  <div className="font-display text-base font-bold text-foreground leading-snug mt-1">
-                    Sổ thu chi đa ví
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
-                    Ghi chép thu chi, đối soát số dư thực tế.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating orange badge */}
-            <div className="absolute -bottom-5 right-4 z-10 rounded-lg border border-border bg-primary px-4 py-2.5 text-center text-primary-foreground shadow-card">
-              <div className="font-display text-xl font-bold leading-none">5+ NĂM</div>
-              <div className="mt-0.5 text-xs font-bold uppercase tracking-wider">
-                Vận hành & Số hóa DMS
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      </div>
+      {/* ── HERO: lặn vào laptop, giới thiệu 7 công cụ ── */}
+      <WorkspaceDive
+        tools={TOOLS_DATA.map(({ id, title, category, tag, href }) => ({ id, title, category, tag, href }))}
+      />
 
       {/* ── SECTION DIVIDER ── */}
       <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-6">
