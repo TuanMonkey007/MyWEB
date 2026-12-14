@@ -21,6 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { useCan, NO_PERM } from "@/components/permissions-provider";
 import { cn } from "@/lib/utils";
+import { ExceptionRows, type PreviewEmployee } from "./exception-rows";
 
 type Personnel = { id: string; name: string; count: number };
 type Inspection = {
@@ -55,12 +56,58 @@ export function FaceidProcessor() {
   const [nameMode, setNameMode] = useState<"same" | "custom">("custom");
   const [customName, setCustomName] = useState("");
 
+  // Xem trước lịch sử user ngoại lệ + các dòng người dùng chọn "để nguyên"
+  const [preview, setPreview] = useState<PreviewEmployee[] | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [skipRows, setSkipRows] = useState<Set<number>>(new Set());
+
   const [logs, setLogs] = useState<string[]>([]);
   const [result, setResult] = useState<{ token: string; fileName: string } | null>(null);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [logs]);
+
+  // Tính lại bản xem trước mỗi khi đổi danh sách ngoại lệ / loại bỏ / tham số
+  // (chờ 350ms để gõ tham số không bắn request liên tục)
+  const token = inspection?.token;
+  useEffect(() => {
+    // Không có ngoại lệ thì bảng xem trước bị ẩn (xem phần render), không cần gọi
+    if (!token || exceptionIds.size === 0) return;
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      setPreviewLoading(true);
+      try {
+        const res = await fetch("/api/faceid/preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: ctrl.signal,
+          body: JSON.stringify({
+            token,
+            excludeIds: [...excludeIds],
+            exceptionIds: [...exceptionIds],
+            dedupWindowSeconds: Number(cfg.dedupWindowSeconds),
+            shiftStart: cfg.shiftStart,
+            shiftEnd: cfg.shiftEnd,
+            breakWindows: cfg.breakWindows,
+            exceptionWindowMinutes: Number(cfg.exceptionWindowMinutes),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error ?? "Không xem trước được");
+        setPreview(data.employees);
+      } catch (e) {
+        if (ctrl.signal.aborted) return;
+        toast.error(e instanceof Error ? e.message : "Không xem trước được");
+      } finally {
+        if (!ctrl.signal.aborted) setPreviewLoading(false);
+      }
+    }, 350);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [token, excludeIds, exceptionIds, cfg]);
 
   function baseName(fn: string) {
     return fn.replace(/\.[^.]+$/, "");
@@ -73,6 +120,8 @@ export function FaceidProcessor() {
     setLogs([]);
     setExcludeIds(new Set());
     setExceptionIds(new Set());
+    setSkipRows(new Set());
+    setPreview(null);
     try {
       const res = await fetch(
         `/api/faceid/inspect?name=${encodeURIComponent(file.name)}`,
@@ -117,6 +166,7 @@ export function FaceidProcessor() {
           shiftEnd: cfg.shiftEnd,
           breakWindows: cfg.breakWindows,
           exceptionWindowMinutes: Number(cfg.exceptionWindowMinutes),
+          skipRows: [...skipRows],
           outputName,
         }),
       });
@@ -368,6 +418,15 @@ export function FaceidProcessor() {
               </CardContent>
             </Card>
           </div>
+
+          {exceptionIds.size > 0 && (
+            <ExceptionRows
+              employees={preview}
+              loading={previewLoading}
+              skip={skipRows}
+              onSkipChange={setSkipRows}
+            />
+          )}
         </>
       )}
 

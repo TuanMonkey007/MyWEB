@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { jsonError } from "@/lib/api";
 import { listPersonnel, readRows } from "@/lib/faceid";
-import { saveTemp } from "@/lib/faceid-store";
+import { primeSource, saveTemp } from "@/lib/faceid-store";
 
 // Nhận file gốc (raw body), đọc & trả danh sách nhân sự để người dùng chọn
 // ID loại bỏ / ngoại lệ. Lưu tạm file để bước xử lý dùng lại (không up 2 lần).
@@ -17,6 +17,7 @@ export async function POST(req: Request) {
     const { rows, columns } = await readRows(buffer);
     const personnel = listPersonnel(rows);
     const token = await saveTemp(buffer, "src");
+    primeSource(token, { rows, columns });
     return NextResponse.json({
       token,
       fileName: name,

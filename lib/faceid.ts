@@ -27,8 +27,9 @@ const COL_DIEM = "Điểm sự kiện";
 const COL_HHMM = "Giờ (HH:MM)";
 const COL_HOTEN = "Họ và Tên";
 
-// v = giá trị các cột (chuỗi), gio = "Giờ" đã parse
-export type Row = { v: Record<string, string>; gio: Date | null };
+// v = giá trị các cột (chuỗi), gio = "Giờ" đã parse, idx = số dòng trong file
+// Excel gốc (khóa ổn định để người dùng chọn dòng nào xử lý / để nguyên)
+export type Row = { v: Record<string, string>; gio: Date | null; idx: number };
 export type LogFn = (msg: string) => void;
 
 // ---------- Đọc cell / chuẩn hóa ----------
@@ -73,6 +74,9 @@ function parseGio(text: string): Date | null {
 const pad = (n: number) => String(n).padStart(2, "0");
 function fmtDateTime(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+function fmtHMS(d: Date): string {
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 function fmtHHMM(d: Date): string {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -151,7 +155,7 @@ export async function readRows(buffer: Buffer): Promise<{ rows: Row[]; columns: 
     if (!hasValue) continue;
     const gio = parseGio(v[COL_GIO] ?? "");
     if (gio) v[COL_GIO] = fmtDateTime(gio);
-    rows.push({ v, gio });
+    rows.push({ v, gio, idx: r });
   }
   return { rows, columns };
 }
@@ -252,18 +256,28 @@ function buildSegments(shiftStart: number, shiftEnd: number, breaks: [number, nu
 // ---------- Sửa giờ user ngoại lệ ----------
 export type Proposal = { id: string; ten: string; ngay: string; loai: string; gioCu: string; gioMoi: string };
 
-export function adjustExceptions(
+// Việc dự kiến làm với một dòng của user ngoại lệ. Tính trước, chưa sửa gì,
+// để màn hình xem trước hiển thị và người dùng chọn dòng nào áp dụng.
+export type ExceptionPlan =
+  | { action: "shift"; newGio: Date; loai: string }
+  | { action: "delete"; loai: string };
+
+// Với user ngoại lệ: mỗi ca chỉ giữ 1 lượt VÀO sớm nhất (dời ra trước giờ ca)
+// + 1 lượt RA muộn nhất (dời ra sau giờ ca). Mọi lượt ra/vào GIỮA GIỜ bị xóa
+// → người ngoại lệ xem như có mặt suốt ca, không lộ ra/vào trong giờ làm.
+// Độ lệch giờ lấy từ RNG theo seed (ID + giờ gốc) nên xem trước và chạy thật
+// cho cùng một giờ mới.
+export function planExceptions(
   rows: Row[],
   exceptionIds: Set<string>,
   shiftStart: string,
   shiftEnd: string,
   breakWindows: string,
   windowMinutes: number
-): { rows: Row[]; proposals: Proposal[]; removed: number } {
-  if (exceptionIds.size === 0) return { rows, proposals: [], removed: 0 };
+): Map<Row, ExceptionPlan> {
+  const plan = new Map<Row, ExceptionPlan>();
+  if (exceptionIds.size === 0) return plan;
   const segments = buildSegments(parseHHMM(shiftStart), parseHHMM(shiftEnd), parseBreaks(breakWindows));
-  const proposals: Proposal[] = [];
-  const toDelete = new Set<Row>();
 
   const groups = new Map<string, Row[]>();
   for (const r of rows) {
@@ -275,29 +289,15 @@ export function adjustExceptions(
     else groups.set(key, [r]);
   }
 
-  const applyNew = (r: Row, boundary: number, dir: "before" | "after", seedParts: string[], loai: string, tenCa: string) => {
+  const shifted = (r: Row, boundary: number, dir: "before" | "after", seedParts: string[]) => {
     const oldTs = r.gio!;
     const offset = seededRandInt(seedParts.join("|"), 1, Math.max(1, Math.round(windowMinutes) * 60));
     const bh = Math.floor(boundary);
     const bm = Math.round((boundary - bh) * 60);
     const base = new Date(oldTs.getFullYear(), oldTs.getMonth(), oldTs.getDate(), bh, bm, 0);
-    const nt = new Date(base.getTime() + (dir === "before" ? -offset : offset) * 1000);
-    proposals.push({
-      id: idOf(r),
-      ten: r.v[COL_HOTEN] ?? "",
-      ngay: `${oldTs.getFullYear()}-${pad(oldTs.getMonth() + 1)}-${pad(oldTs.getDate())}`,
-      loai: `${loai} ${tenCa}`,
-      gioCu: `${pad(oldTs.getHours())}:${pad(oldTs.getMinutes())}:${pad(oldTs.getSeconds())}`,
-      gioMoi: `${pad(nt.getHours())}:${pad(nt.getMinutes())}:${pad(nt.getSeconds())}`,
-    });
-    r.gio = nt;
-    r.v[COL_GIO] = fmtDateTime(nt);
-    if (COL_HHMM in r.v) r.v[COL_HHMM] = fmtHHMM(nt);
+    return new Date(base.getTime() + (dir === "before" ? -offset : offset) * 1000);
   };
 
-  // Với user ngoại lệ: mỗi ca chỉ giữ 1 lượt VÀO sớm nhất (dời ra trước giờ ca)
-  // + 1 lượt RA muộn nhất (dời ra sau giờ ca). Mọi lượt ra/vào GIỮA GIỜ bị xóa
-  // → người ngoại lệ xem như có mặt suốt ca, không lộ ra/vào trong giờ làm.
   for (const group of groups.values()) {
     for (const [tenCa, caStart, caEnd] of segments) {
       const inCa = group.filter((r) => {
@@ -306,6 +306,8 @@ export function adjustExceptions(
       });
       if (inCa.length === 0) continue;
 
+      // tenCa không dấu vẫn dùng làm seed (giữ nguyên giờ mới như bản cũ); nhãn hiển thị có dấu
+      const nhanCa = tenCa.replace("ca sang", "ca sáng").replace("ca chieu", "ca chiều");
       const keep = new Set<Row>();
 
       const vao = inCa.filter((r) => (r.v[COL_DIEM] ?? "").toLowerCase().includes("vào"));
@@ -313,8 +315,11 @@ export function adjustExceptions(
         const earliest = vao.reduce((a, b) => (a.gio! <= b.gio! ? a : b));
         keep.add(earliest);
         if (timeFloat(earliest.gio!) > caStart) {
-          applyNew(earliest, caStart, "before",
-            [idOf(earliest), earliest.gio!.toISOString(), "di_muon", tenCa], "Đi muộn", tenCa);
+          plan.set(earliest, {
+            action: "shift",
+            loai: `Đi muộn ${nhanCa}`,
+            newGio: shifted(earliest, caStart, "before", [idOf(earliest), earliest.gio!.toISOString(), "di_muon", tenCa]),
+          });
         }
       }
       const ra = inCa.filter((r) => (r.v[COL_DIEM] ?? "").toLowerCase().includes("ra"));
@@ -322,19 +327,110 @@ export function adjustExceptions(
         const latest = ra.reduce((a, b) => (a.gio! >= b.gio! ? a : b));
         keep.add(latest);
         if (timeFloat(latest.gio!) < caEnd) {
-          applyNew(latest, caEnd, "after",
-            [idOf(latest), latest.gio!.toISOString(), "ve_som", tenCa], "Về sớm", tenCa);
+          plan.set(latest, {
+            action: "shift",
+            loai: `Về sớm ${nhanCa}`,
+            newGio: shifted(latest, caEnd, "after", [idOf(latest), latest.gio!.toISOString(), "ve_som", tenCa]),
+          });
         }
       }
 
-      // xóa các lượt ra/vào lắt nhắt còn lại trong ca
-      for (const r of inCa) if (!keep.has(r)) toDelete.add(r);
+      // các lượt ra/vào lắt nhắt còn lại trong ca
+      for (const r of inCa) if (!keep.has(r)) plan.set(r, { action: "delete", loai: `Ra/vào giữa giờ ${nhanCa}` });
     }
+  }
+  return plan;
+}
+
+// Áp kế hoạch, trừ các dòng người dùng chọn "để nguyên" (skipIdx = số dòng Excel gốc)
+export function applyExceptions(
+  rows: Row[],
+  plan: Map<Row, ExceptionPlan>,
+  skipIdx: Set<number>
+): { rows: Row[]; proposals: Proposal[]; removed: number; skipped: number } {
+  const proposals: Proposal[] = [];
+  const toDelete = new Set<Row>();
+  let skipped = 0;
+
+  for (const [r, p] of plan) {
+    if (skipIdx.has(r.idx)) {
+      skipped++;
+      continue;
+    }
+    if (p.action === "delete") {
+      toDelete.add(r);
+      continue;
+    }
+    const oldTs = r.gio!;
+    const nt = p.newGio;
+    proposals.push({
+      id: idOf(r),
+      ten: r.v[COL_HOTEN] ?? "",
+      ngay: `${oldTs.getFullYear()}-${pad(oldTs.getMonth() + 1)}-${pad(oldTs.getDate())}`,
+      loai: p.loai,
+      gioCu: fmtHMS(oldTs),
+      gioMoi: fmtHMS(nt),
+    });
+    r.gio = nt;
+    r.v[COL_GIO] = fmtDateTime(nt);
+    if (COL_HHMM in r.v) r.v[COL_HHMM] = fmtHHMM(nt);
   }
 
   const kept = rows.filter((r) => !toDelete.has(r));
   kept.sort((a, b) => (b.gio?.getTime() ?? 0) - (a.gio?.getTime() ?? 0));
-  return { rows: kept, proposals, removed: toDelete.size };
+  return { rows: kept, proposals, removed: toDelete.size, skipped };
+}
+
+// ---------- Xem trước toàn bộ lịch sử của user ngoại lệ ----------
+export type PreviewAction = "keep" | "shift" | "delete" | "dup";
+export type PreviewRow = {
+  key: number; // số dòng Excel gốc
+  gio: string; // "YYYY-MM-DD HH:MM:SS"
+  diem: string;
+  action: PreviewAction;
+  newGio?: string; // "HH:MM:SS" khi action = shift
+  note?: string;
+};
+export type PreviewEmployee = { id: string; name: string; excluded: boolean; rows: PreviewRow[] };
+
+export function previewExceptions(rows: Row[], params: ProcessParams): PreviewEmployee[] {
+  const exceptionSet = new Set(params.exceptionIds.map(chuanHoaId).filter(Boolean));
+  if (exceptionSet.size === 0) return [];
+  const excludeSet = new Set(params.excludeIds.map(chuanHoaId).filter(Boolean));
+
+  const afterExclude = excludeByIds(rows, excludeSet).rows;
+  const kept = new Set(dedup(afterExclude, params.dedupWindowSeconds).rows);
+  const plan = planExceptions(
+    [...kept], exceptionSet,
+    params.shiftStart, params.shiftEnd, params.breakWindows, params.exceptionWindowMinutes
+  );
+
+  const out: PreviewEmployee[] = [];
+  for (const id of exceptionSet) {
+    const mine = rows
+      .filter((r) => idOf(r) === id)
+      .sort((a, b) => (a.gio?.getTime() ?? 0) - (b.gio?.getTime() ?? 0) || a.idx - b.idx);
+    const first = mine[0];
+    const name = first ? `${(first.v[COL_HO] ?? "").trim()} ${(first.v[COL_TEN] ?? "").trim()}`.trim() : "";
+    const excluded = excludeSet.has(id);
+    out.push({
+      id,
+      name,
+      excluded,
+      rows: excluded
+        ? []
+        : mine.map((r) => {
+            const base = { key: r.idx, gio: r.gio ? fmtDateTime(r.gio) : r.v[COL_GIO] ?? "", diem: diemOf(r) };
+            if (!kept.has(r))
+              return { ...base, action: "dup" as const, note: `Trùng trong ${params.dedupWindowSeconds}s — luôn bị lọc` };
+            const p = plan.get(r);
+            if (!p) return { ...base, action: "keep" as const };
+            if (p.action === "delete") return { ...base, action: "delete" as const, note: p.loai };
+            return { ...base, action: "shift" as const, newGio: fmtHMS(p.newGio), note: p.loai };
+          }),
+    });
+  }
+  return out;
 }
 
 // ---------- Phân sheet theo khung giờ ----------
@@ -473,6 +569,8 @@ export type ProcessParams = {
   shiftEnd: string;
   breakWindows: string;
   exceptionWindowMinutes: number;
+  // Số dòng Excel gốc của user ngoại lệ mà người dùng chọn "để nguyên"
+  skipRows: number[];
 };
 
 export async function runPipeline(
@@ -497,11 +595,14 @@ export async function runPipeline(
   let finalRows = afterDedup.rows;
   if (exceptionSet.size) {
     log(`Đang xử lý ${exceptionSet.size} user ngoại lệ (sửa giờ đi muộn/về sớm)...`);
-    const adj = adjustExceptions(
+    const plan = planExceptions(
       finalRows, exceptionSet,
       params.shiftStart, params.shiftEnd, params.breakWindows, params.exceptionWindowMinutes
     );
+    const adj = applyExceptions(finalRows, plan, new Set(params.skipRows));
     finalRows = adj.rows;
+    if (adj.skipped > 0)
+      log(`→ Để nguyên ${adj.skipped.toLocaleString("vi-VN")} dòng theo lựa chọn (không sửa, không xóa).`);
     if (adj.removed > 0)
       log(`→ Đã xóa ${adj.removed.toLocaleString("vi-VN")} lượt ra/vào giữa giờ của user ngoại lệ.`);
     if (adj.proposals.length === 0) log("→ Không có mục đi muộn/về sớm nào cần điều chỉnh.");
