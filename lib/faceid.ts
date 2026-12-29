@@ -28,8 +28,9 @@ const COL_HHMM = "Giờ (HH:MM)";
 const COL_HOTEN = "Họ và Tên";
 
 // v = giá trị các cột (chuỗi), gio = "Giờ" đã parse, idx = số dòng trong file
-// Excel gốc (khóa ổn định để người dùng chọn dòng nào xử lý / để nguyên)
-export type Row = { v: Record<string, string>; gio: Date | null; idx: number };
+// Excel gốc (khóa ổn định để người dùng chọn dòng nào xử lý / để nguyên).
+// dbId: khóa chính acc_transaction.id khi nguồn là DB (ghi lại đúng dòng).
+export type Row = { v: Record<string, string>; gio: Date | null; idx: number; dbId?: string };
 export type LogFn = (msg: string) => void;
 
 // ---------- Đọc cell / chuẩn hóa ----------

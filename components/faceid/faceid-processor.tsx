@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Ban,
+  Database,
   Download,
   FileSpreadsheet,
   Loader2,
   Play,
+  Save,
   Search,
   Sparkles,
   Upload,
@@ -30,6 +32,7 @@ type Inspection = {
   rowCount: number;
   columns: string[];
   personnel: Personnel[];
+  source?: "file" | "db";
 };
 
 const DEFAULTS = {
@@ -40,6 +43,18 @@ const DEFAULTS = {
   exceptionWindowMinutes: "10",
 };
 
+// Khoảng mặc định cho nguồn DB: từ 00:00 hôm nay đến bây giờ (định dạng
+// datetime-local "YYYY-MM-DDTHH:MM").
+function defaultRange(): { from: string; to: string } {
+  const p = (n: number) => String(n).padStart(2, "0");
+  const fmt = (d: Date) =>
+    `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+  const now = new Date();
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  return { from: fmt(start), to: fmt(now) };
+}
+
 export function FaceidProcessor() {
   const canRun = useCan()("faceid", "run");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -47,6 +62,12 @@ export function FaceidProcessor() {
   const [phase, setPhase] = useState<"idle" | "inspecting" | "ready" | "processing">("idle");
   const [dragActive, setDragActive] = useState(false);
   const [inspection, setInspection] = useState<Inspection | null>(null);
+
+  // Nguồn dữ liệu: file Excel (mặc định) hoặc đọc thẳng DB ZKBio
+  const [sourceMode, setSourceMode] = useState<"file" | "db">("file");
+  const [dbFrom, setDbFrom] = useState(() => defaultRange().from);
+  const [dbTo, setDbTo] = useState(() => defaultRange().to);
+  const [applyResult, setApplyResult] = useState<{ updated: number; missing: number } | null>(null);
 
   const [excludeIds, setExcludeIds] = useState<Set<string>>(new Set());
   const [exceptionIds, setExceptionIds] = useState<Set<string>>(new Set());
@@ -113,15 +134,20 @@ export function FaceidProcessor() {
     return fn.replace(/\.[^.]+$/, "");
   }
 
-  async function inspect(file: File) {
-    setPhase("inspecting");
+  function resetForNewSource() {
     setInspection(null);
     setResult(null);
+    setApplyResult(null);
     setLogs([]);
     setExcludeIds(new Set());
     setExceptionIds(new Set());
     setSkipRows(new Set());
     setPreview(null);
+  }
+
+  async function inspect(file: File) {
+    setPhase("inspecting");
+    resetForNewSource();
     try {
       const res = await fetch(
         `/api/faceid/inspect?name=${encodeURIComponent(file.name)}`,
@@ -203,6 +229,91 @@ export function FaceidProcessor() {
     }
   }
 
+  // Nạp dữ liệu trực tiếp từ DB ZKBio theo khoảng thời gian (thay upload Excel)
+  async function loadFromDb() {
+    if (!dbFrom || !dbTo) {
+      toast.error("Chọn khoảng thời gian trước");
+      return;
+    }
+    setPhase("inspecting");
+    resetForNewSource();
+    try {
+      const res = await fetch("/api/faceid/db-source", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from: dbFrom, to: dbTo }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error ?? "Nạp từ DB thất bại");
+      setInspection(data);
+      setPhase("ready");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Nạp từ DB thất bại");
+      setPhase("idle");
+    }
+  }
+
+  // Áp các mốc dời giờ THẲNG vào DB ZKBio (chỉ UPDATE event_time, không xóa)
+  async function applyToDb() {
+    if (!inspection) return;
+    if (exceptionIds.size === 0) {
+      toast.error("Chọn ít nhất 1 user ngoại lệ để dời giờ");
+      return;
+    }
+    setPhase("processing");
+    setLogs([]);
+    setResult(null);
+    setApplyResult(null);
+    try {
+      const res = await fetch("/api/faceid/db-apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          token: inspection.token,
+          excludeIds: [...excludeIds],
+          exceptionIds: [...exceptionIds],
+          dedupWindowSeconds: Number(cfg.dedupWindowSeconds),
+          shiftStart: cfg.shiftStart,
+          shiftEnd: cfg.shiftEnd,
+          breakWindows: cfg.breakWindows,
+          exceptionWindowMinutes: Number(cfg.exceptionWindowMinutes),
+          skipRows: [...skipRows],
+        }),
+      });
+      if (!res.ok || !res.body) {
+        const d = await res.json().catch(() => null);
+        throw new Error(d?.error ?? "Áp vào DB thất bại");
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        let idx: number;
+        while ((idx = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, idx);
+          buf = buf.slice(idx + 1);
+          if (!line.trim()) continue;
+          const obj = JSON.parse(line);
+          if (obj.log) setLogs((l) => [...l, obj.log]);
+          else if (obj.error) {
+            setLogs((l) => [...l, `❌ LỖI: ${obj.error}`]);
+            toast.error(obj.error);
+          } else if (obj.done) {
+            setApplyResult({ updated: obj.updated, missing: obj.missing });
+            toast.success(`Đã cập nhật ${obj.updated} dòng vào DB ZKBio`);
+          }
+        }
+      }
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Áp vào DB thất bại");
+    } finally {
+      setPhase("ready");
+    }
+  }
+
   const filtered = inspection?.personnel.filter((p) => {
     const q = search.trim().toLowerCase();
     if (!q) return true;
@@ -221,7 +332,77 @@ export function FaceidProcessor() {
         </p>
       </div>
 
-      {/* Vùng kéo thả */}
+      {/* Chọn nguồn dữ liệu: file Excel hay DB ZKBio */}
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setSourceMode("file")}
+          className={cn(
+            "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
+            sourceMode === "file"
+              ? "border-primary bg-primary/10 text-primary"
+              : "border-muted text-muted-foreground hover:bg-accent/50"
+          )}
+        >
+          <FileSpreadsheet className="size-4" /> Từ file Excel
+        </button>
+        <button
+          type="button"
+          onClick={() => setSourceMode("db")}
+          className={cn(
+            "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
+            sourceMode === "db"
+              ? "border-primary bg-primary/10 text-primary"
+              : "border-muted text-muted-foreground hover:bg-accent/50"
+          )}
+        >
+          <Database className="size-4" /> Từ Database ZKBio
+        </button>
+      </div>
+
+      {/* Nguồn DB: chọn khoảng thời gian rồi nạp thẳng từ acc_transaction */}
+      {sourceMode === "db" && (
+        <div className="rounded-xl border border-dashed border-muted p-4">
+          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+            <Field label="Từ thời điểm">
+              <Input
+                type="datetime-local"
+                value={dbFrom}
+                onChange={(e) => setDbFrom(e.target.value)}
+              />
+            </Field>
+            <Field label="Đến thời điểm">
+              <Input
+                type="datetime-local"
+                value={dbTo}
+                onChange={(e) => setDbTo(e.target.value)}
+              />
+            </Field>
+            <Button
+              onClick={loadFromDb}
+              disabled={phase === "inspecting" || !canRun}
+              title={canRun ? undefined : NO_PERM}
+            >
+              {phase === "inspecting" ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" /> Đang nạp...
+                </>
+              ) : (
+                <>
+                  <Database className="size-4" /> Nạp từ DB
+                </>
+              )}
+            </Button>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Đọc trực tiếp bảng <code>acc_transaction</code> của ZKBio. Sau khi xử lý,
+            bấm &quot;Áp vào DB&quot; để ghi giờ mới — chỉ dời giờ, không xóa dòng nào.
+          </p>
+        </div>
+      )}
+
+      {/* Vùng kéo thả (nguồn file) */}
+      {sourceMode === "file" && (
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -276,6 +457,7 @@ export function FaceidProcessor() {
           </>
         )}
       </div>
+      )}
 
       {inspection && (
         <>
@@ -382,39 +564,66 @@ export function FaceidProcessor() {
                   </Field>
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Tên file xuất</Label>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="flex items-center gap-2 text-sm">
-                      <input type="radio" checked={nameMode === "custom"} onChange={() => setNameMode("custom")} className="accent-primary" />
-                      Tên mới
-                    </label>
-                    {nameMode === "custom" && (
-                      <Input value={customName} onChange={(e) => setCustomName(e.target.value)} className="ml-6" />
-                    )}
-                    <label className="flex items-center gap-2 text-sm">
-                      <input type="radio" checked={nameMode === "same"} onChange={() => setNameMode("same")} className="accent-primary" />
-                      Giữ tên file gốc ({baseName(inspection.fileName)}.xlsx)
-                    </label>
-                  </div>
-                </div>
+                {inspection.source === "db" ? (
+                  <>
+                    <Button
+                      className="w-full"
+                      disabled={phase === "processing" || !canRun || exceptionIds.size === 0}
+                      title={canRun ? undefined : NO_PERM}
+                      onClick={applyToDb}
+                    >
+                      {phase === "processing" ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin" /> Đang ghi DB...
+                        </>
+                      ) : (
+                        <>
+                          <Save className="size-4" /> Áp vào DB (dời giờ)
+                        </>
+                      )}
+                    </Button>
+                    <p className="text-xs text-muted-foreground">
+                      Ghi thẳng giờ mới vào ZKBio theo các mốc &quot;dời giờ&quot; ở bảng
+                      xem trước (trừ dòng để nguyên). Có sao lưu giá trị cũ, không xóa dòng.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="space-y-2">
+                      <Label>Tên file xuất</Label>
+                      <div className="flex flex-col gap-1.5">
+                        <label className="flex items-center gap-2 text-sm">
+                          <input type="radio" checked={nameMode === "custom"} onChange={() => setNameMode("custom")} className="accent-primary" />
+                          Tên mới
+                        </label>
+                        {nameMode === "custom" && (
+                          <Input value={customName} onChange={(e) => setCustomName(e.target.value)} className="ml-6" />
+                        )}
+                        <label className="flex items-center gap-2 text-sm">
+                          <input type="radio" checked={nameMode === "same"} onChange={() => setNameMode("same")} className="accent-primary" />
+                          Giữ tên file gốc ({baseName(inspection.fileName)}.xlsx)
+                        </label>
+                      </div>
+                    </div>
 
-                <Button
-                  className="w-full"
-                  disabled={phase === "processing" || !canRun}
-                  title={canRun ? undefined : NO_PERM}
-                  onClick={process}
-                >
-                  {phase === "processing" ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" /> Đang xử lý...
-                    </>
-                  ) : (
-                    <>
-                      <Play className="size-4" /> Chạy xử lý
-                    </>
-                  )}
-                </Button>
+                    <Button
+                      className="w-full"
+                      disabled={phase === "processing" || !canRun}
+                      title={canRun ? undefined : NO_PERM}
+                      onClick={process}
+                    >
+                      {phase === "processing" ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin" /> Đang xử lý...
+                        </>
+                      ) : (
+                        <>
+                          <Play className="size-4" /> Chạy xử lý
+                        </>
+                      )}
+                    </Button>
+                  </>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -470,6 +679,20 @@ export function FaceidProcessor() {
                     <Download className="size-4" /> Tải xuống
                   </Button>
                 </a>
+              </div>
+            )}
+            {applyResult && (
+              <div className="mt-3 flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm">
+                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                  Đã ghi DB
+                </Badge>
+                <span className="min-w-0 flex-1">
+                  Cập nhật {applyResult.updated.toLocaleString("vi-VN")} dòng
+                  {applyResult.missing > 0
+                    ? ` · bỏ qua ${applyResult.missing.toLocaleString("vi-VN")}`
+                    : ""}
+                  . Bấm &quot;Làm mới&quot; trong ZKBio để thấy giờ mới.
+                </span>
               </div>
             )}
           </CardContent>
